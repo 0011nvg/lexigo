@@ -132,7 +132,7 @@ town=город
 very=очень
 want=хотеть
 
-Module 2|Gardens in the UK
+Module 1|Gardens in the UK
 birdhouse=скворечник
 gnome=гном
 greenhouse=теплица
@@ -145,7 +145,7 @@ Module 2|Food Favourites!
 dish=блюдо
 popular=популярный
 
-Module 2|Gardens in Russia
+Module 1|Gardens in Russia
 country house=загородный дом, дача
 fruit=фрукт, фрукты
 grow=расти, выращивать
@@ -288,11 +288,11 @@ town=город
 very=очень
 want=хотеть
 
-Module 5|Crazy about Animals!
+Module 3|Crazy about Animals!
 crazy about=быть без ума от кого-либо, чего-либо
 especially=особенно
 
-Module 5|Teddy Bear Shops
+Module 4|Teddy Bear Shops
 all kinds of=все виды
 clothes=одежда
 cute=симпатичный, славный
@@ -305,12 +305,12 @@ capital=столица
 bus=автобус
 cab=такси
 
-Module 5|Pets
+Module 3|Pets
 lie=лежать
 pet=домашний питомец
 sheepdog=овчарка
 
-Module 5|Russian souvenirs
+Module 4|Russian souvenirs
 souvenir=сувенир
 take=брать
 traditional=традиционный

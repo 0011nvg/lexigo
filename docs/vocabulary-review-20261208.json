@@ -1,0 +1,4683 @@
+{
+  "date": "2026-12-08",
+  "baselineCommit": "675100c",
+  "changes": [
+    {
+      "id": "w270",
+      "grade": 3,
+      "section": 2,
+      "before": {
+        "en": "PE",
+        "ru": "физическое воспитание"
+      },
+      "after": {
+        "en": "PE",
+        "ru": "физкультура"
+      }
+    },
+    {
+      "id": "w338",
+      "grade": 3,
+      "section": 10,
+      "before": {
+        "en": "add",
+        "ru": "добавлять"
+      },
+      "after": {
+        "en": "add",
+        "ru": "добавлять, складывать"
+      }
+    },
+    {
+      "id": "w368",
+      "grade": 3,
+      "section": 11,
+      "before": {
+        "en": "arm",
+        "ru": "рука"
+      },
+      "after": {
+        "en": "arm",
+        "ru": "рука (от плеча до кисти)"
+      }
+    },
+    {
+      "id": "w374",
+      "grade": 3,
+      "section": 11,
+      "before": {
+        "en": "How do you do?",
+        "ru": "приветствие при знакомстве"
+      },
+      "after": {
+        "en": "How do you do?",
+        "ru": "Здравствуйте! (при знакомстве)"
+      }
+    },
+    {
+      "id": "w384",
+      "grade": 3,
+      "section": 12,
+      "before": {
+        "en": "drop",
+        "ru": "бросать"
+      },
+      "after": {
+        "en": "drop",
+        "ru": "ронять, опускать"
+      }
+    },
+    {
+      "id": "w396",
+      "grade": 3,
+      "section": 13,
+      "before": {
+        "en": "Christmas pudding",
+        "ru": "рождественский пуддинг"
+      },
+      "after": {
+        "en": "Christmas pudding",
+        "ru": "рождественский пудинг"
+      }
+    },
+    {
+      "id": "w398",
+      "grade": 3,
+      "section": 13,
+      "before": {
+        "en": "mince pie",
+        "ru": "пирожок с мясом"
+      },
+      "after": {
+        "en": "mince pie",
+        "ru": "рождественский пирожок с сухофруктами и пряностями"
+      }
+    },
+    {
+      "id": "w443",
+      "grade": 3,
+      "section": 23,
+      "before": {
+        "en": "grandparent",
+        "ru": "дедушка и бабушка"
+      },
+      "after": {
+        "en": "grandparent",
+        "ru": "дедушка или бабушка"
+      }
+    },
+    {
+      "id": "w665",
+      "grade": 4,
+      "section": 0,
+      "before": {
+        "en": "same",
+        "ru": "так же, такой же"
+      },
+      "after": {
+        "en": "same",
+        "ru": "такой же, тот же самый"
+      }
+    },
+    {
+      "id": "w744",
+      "grade": 4,
+      "section": 5,
+      "before": {
+        "en": "beans",
+        "ru": "бобы, горох"
+      },
+      "after": {
+        "en": "beans",
+        "ru": "фасоль, бобы"
+      }
+    },
+    {
+      "id": "w745",
+      "grade": 4,
+      "section": 5,
+      "before": {
+        "en": "butter",
+        "ru": "масло"
+      },
+      "after": {
+        "en": "butter",
+        "ru": "сливочное масло"
+      }
+    },
+    {
+      "id": "w766",
+      "grade": 4,
+      "section": 6,
+      "before": {
+        "en": "carton",
+        "ru": "пакет"
+      },
+      "after": {
+        "en": "carton",
+        "ru": "картонная упаковка, пакет (молока или сока)"
+      }
+    },
+    {
+      "id": "w773",
+      "grade": 4,
+      "section": 6,
+      "before": {
+        "en": "lamb",
+        "ru": "мясо молодого барашка"
+      },
+      "after": {
+        "en": "lamb",
+        "ru": "ягнятина, баранина"
+      }
+    },
+    {
+      "id": "w790",
+      "grade": 4,
+      "section": 8,
+      "before": {
+        "en": "a whale of a time",
+        "ru": "особенно приятное время"
+      },
+      "after": {
+        "en": "a whale of a time",
+        "ru": "прекрасно проведённое время"
+      }
+    },
+    {
+      "id": "w836",
+      "grade": 4,
+      "section": 13,
+      "before": {
+        "en": "bread pudding",
+        "ru": "пудинг"
+      },
+      "after": {
+        "en": "bread pudding",
+        "ru": "хлебный пудинг"
+      }
+    },
+    {
+      "id": "w841",
+      "grade": 4,
+      "section": 13,
+      "before": {
+        "en": "lemon meringue",
+        "ru": "лимонная меринга"
+      },
+      "after": {
+        "en": "lemon meringue",
+        "ru": "лимонная меренга"
+      }
+    },
+    {
+      "id": "w854",
+      "grade": 4,
+      "section": 16,
+      "before": {
+        "en": "resolution",
+        "ru": "решение"
+      },
+      "after": {
+        "en": "resolution",
+        "ru": "решение, обещание себе (на Новый год)"
+      }
+    },
+    {
+      "id": "w896",
+      "grade": 4,
+      "section": 23,
+      "before": {
+        "en": "Italian",
+        "ru": "итальянец"
+      },
+      "after": {
+        "en": "Italian",
+        "ru": "итальянец, итальянка; итальянский"
+      }
+    },
+    {
+      "id": "w899",
+      "grade": 4,
+      "section": 23,
+      "before": {
+        "en": "Japanese",
+        "ru": "японец"
+      },
+      "after": {
+        "en": "Japanese",
+        "ru": "японец, японка; японский"
+      }
+    },
+    {
+      "id": "w1010",
+      "grade": 4,
+      "section": 41,
+      "before": {
+        "en": "April Fool's Day",
+        "ru": "День первого апреля"
+      },
+      "after": {
+        "en": "April Fool's Day",
+        "ru": "День смеха, 1 апреля"
+      }
+    },
+    {
+      "id": "s4_extra_36",
+      "grade": 4,
+      "section": 49,
+      "before": {
+        "en": "adopt",
+        "ru": "усыновлять, удочерять"
+      },
+      "after": {
+        "en": "adopt",
+        "ru": "брать под опеку (животное); усыновлять, удочерять"
+      }
+    },
+    {
+      "id": "w863",
+      "grade": 4,
+      "section": 49,
+      "before": {
+        "en": "raise",
+        "ru": "растить"
+      },
+      "after": {
+        "en": "raise",
+        "ru": "выращивать, растить; собирать (средства)"
+      }
+    },
+    {
+      "id": "s5_19",
+      "grade": 5,
+      "section": 0,
+      "before": {
+        "en": "crayon",
+        "ru": "цветной карандаш"
+      },
+      "after": {
+        "en": "crayon",
+        "ru": "восковой мелок, цветной мелок"
+      }
+    },
+    {
+      "id": "s5_44",
+      "grade": 5,
+      "section": 0,
+      "before": {
+        "en": "hand",
+        "ru": "рука"
+      },
+      "after": {
+        "en": "hand",
+        "ru": "кисть руки, рука"
+      }
+    },
+    {
+      "id": "s5_135",
+      "grade": 5,
+      "section": 1,
+      "before": {
+        "en": "physical education (PE)",
+        "ru": "физическое воспитание"
+      },
+      "after": {
+        "en": "physical education (PE)",
+        "ru": "физкультура, физическое воспитание"
+      }
+    },
+    {
+      "id": "s5_384",
+      "grade": 5,
+      "section": 13,
+      "before": {
+        "en": "wardrobe",
+        "ru": "гардероб"
+      },
+      "after": {
+        "en": "wardrobe",
+        "ru": "платяной шкаф, гардероб"
+      }
+    },
+    {
+      "id": "s5_550",
+      "grade": 5,
+      "section": 21,
+      "before": {
+        "en": "mule",
+        "ru": "мул, осёл"
+      },
+      "after": {
+        "en": "mule",
+        "ru": "мул"
+      }
+    },
+    {
+      "id": "s5_571",
+      "grade": 5,
+      "section": 22,
+      "before": {
+        "en": "cobra creature",
+        "ru": "создание, творение"
+      },
+      "after": {
+        "en": "creature",
+        "ru": "существо, создание"
+      }
+    },
+    {
+      "id": "s5_572",
+      "grade": 5,
+      "section": 22,
+      "before": {
+        "en": "crocodile",
+        "ru": "крокодил — кобра"
+      },
+      "after": {
+        "en": "crocodile",
+        "ru": "крокодил"
+      }
+    },
+    {
+      "id": "s5_604",
+      "grade": 5,
+      "section": 23,
+      "before": {
+        "en": "cute",
+        "ru": "умный, сообразительный"
+      },
+      "after": {
+        "en": "cute",
+        "ru": "милый, симпатичный"
+      }
+    },
+    {
+      "id": "s5_659",
+      "grade": 5,
+      "section": 24,
+      "before": {
+        "en": "cute",
+        "ru": "умный, сообразительный"
+      },
+      "after": {
+        "en": "cute",
+        "ru": "милый, симпатичный"
+      }
+    },
+    {
+      "id": "s5_678",
+      "grade": 5,
+      "section": 24,
+      "before": {
+        "en": "they don’t make good pets",
+        "ru": "они не поддаются приручению"
+      },
+      "after": {
+        "en": "they don’t make good pets",
+        "ru": "они не подходят на роль домашних питомцев"
+      }
+    },
+    {
+      "id": "s5_723",
+      "grade": 5,
+      "section": 27,
+      "before": {
+        "en": "action hero",
+        "ru": "главный герой"
+      },
+      "after": {
+        "en": "action hero",
+        "ru": "герой боевика"
+      }
+    },
+    {
+      "id": "s5_743",
+      "grade": 5,
+      "section": 27,
+      "before": {
+        "en": "do the/go shopping",
+        "ru": "ходить за покупками"
+      },
+      "after": {
+        "en": "do the shopping / go shopping",
+        "ru": "ходить за покупками"
+      }
+    },
+    {
+      "id": "s5_757",
+      "grade": 5,
+      "section": 27,
+      "before": {
+        "en": "work on computer",
+        "ru": "работать на компьютере"
+      },
+      "after": {
+        "en": "work on a computer",
+        "ru": "работать на компьютере"
+      }
+    },
+    {
+      "id": "s5_769",
+      "grade": 5,
+      "section": 28,
+      "before": {
+        "en": "Ms",
+        "ru": "мисс"
+      },
+      "after": {
+        "en": "Ms",
+        "ru": "госпожа (обращение к женщине независимо от семейного положения)"
+      }
+    },
+    {
+      "id": "s5_988",
+      "grade": 5,
+      "section": 35,
+      "before": {
+        "en": "Thank you",
+        "ru": "You’re welcome — Спасибо — Пожалуйста"
+      },
+      "after": {
+        "en": "Thank you",
+        "ru": "Спасибо"
+      }
+    },
+    {
+      "id": "s5_1040",
+      "grade": 5,
+      "section": 38,
+      "before": {
+        "en": "butter",
+        "ru": "масло"
+      },
+      "after": {
+        "en": "butter",
+        "ru": "сливочное масло"
+      }
+    },
+    {
+      "id": "s5_1109",
+      "grade": 5,
+      "section": 40,
+      "before": {
+        "en": "chips",
+        "ru": "чипсы"
+      },
+      "after": {
+        "en": "chips",
+        "ru": "картофель фри (брит.); чипсы (амер.)"
+      }
+    },
+    {
+      "id": "s5_1135",
+      "grade": 5,
+      "section": 41,
+      "before": {
+        "en": "PSHE (Personal Social & Health Education)",
+        "ru": "основы безопасности жизнедеятельности (ОБЖ)"
+      },
+      "after": {
+        "en": "PSHE (Personal Social & Health Education)",
+        "ru": "личностное и социальное развитие, основы здорового образа жизни (школьный предмет)"
+      }
+    },
+    {
+      "id": "s5_1217",
+      "grade": 5,
+      "section": 45,
+      "before": {
+        "en": "on one’s left/right",
+        "ru": "справа/слева от кого‑либо"
+      },
+      "after": {
+        "en": "on one’s left/right",
+        "ru": "слева/справа от кого-либо"
+      }
+    },
+    {
+      "id": "s5_1283",
+      "grade": 5,
+      "section": 48,
+      "before": {
+        "en": "jet skiing",
+        "ru": "катание на водных лыжах"
+      },
+      "after": {
+        "en": "jet skiing",
+        "ru": "катание на гидроцикле"
+      }
+    },
+    {
+      "id": "s5_1307",
+      "grade": 5,
+      "section": 49,
+      "before": {
+        "en": "put lotion",
+        "ru": "наносить мазь, лосьон"
+      },
+      "after": {
+        "en": "apply lotion",
+        "ru": "наносить лосьон"
+      }
+    },
+    {
+      "id": "s5_1309",
+      "grade": 5,
+      "section": 49,
+      "before": {
+        "en": "stay out of sun",
+        "ru": "не выходить на солнце"
+      },
+      "after": {
+        "en": "stay out of the sun",
+        "ru": "не выходить на солнце"
+      }
+    },
+    {
+      "id": "s5_1354",
+      "grade": 5,
+      "section": 52,
+      "before": {
+        "en": "Columbia",
+        "ru": "Колумбия"
+      },
+      "after": {
+        "en": "Colombia",
+        "ru": "Колумбия"
+      }
+    },
+    {
+      "id": "s6_33",
+      "grade": 6,
+      "section": 0,
+      "before": {
+        "en": "be in late thirties",
+        "ru": "быть немногим младше 40"
+      },
+      "after": {
+        "en": "be in one’s late thirties",
+        "ru": "быть немногим младше 40"
+      }
+    },
+    {
+      "id": "s6_34",
+      "grade": 6,
+      "section": 0,
+      "before": {
+        "en": "be in mid twenties",
+        "ru": "быть в возрасте 25 лет"
+      },
+      "after": {
+        "en": "be in one’s mid-twenties",
+        "ru": "быть примерно в возрасте 25 лет"
+      }
+    },
+    {
+      "id": "s6_124",
+      "grade": 6,
+      "section": 5,
+      "before": {
+        "en": "graduation",
+        "ru": "окончание высшего учебного заведения"
+      },
+      "after": {
+        "en": "graduation",
+        "ru": "окончание школы или вуза, выпуск"
+      }
+    },
+    {
+      "id": "s6_186",
+      "grade": 6,
+      "section": 6,
+      "before": {
+        "en": "move a house",
+        "ru": "переезжать"
+      },
+      "after": {
+        "en": "move house",
+        "ru": "переезжать"
+      }
+    },
+    {
+      "id": "s6_202",
+      "grade": 6,
+      "section": 7,
+      "before": {
+        "en": "bus station",
+        "ru": "автобусная остановка"
+      },
+      "after": {
+        "en": "bus station",
+        "ru": "автовокзал, автобусная станция"
+      }
+    },
+    {
+      "id": "s6_231",
+      "grade": 6,
+      "section": 9,
+      "before": {
+        "en": "requiring services",
+        "ru": "службы по вызову"
+      },
+      "after": {
+        "en": "requesting services",
+        "ru": "заказ услуг"
+      }
+    },
+    {
+      "id": "s6_245",
+      "grade": 6,
+      "section": 10,
+      "before": {
+        "en": "kerb",
+        "ru": "обочина"
+      },
+      "after": {
+        "en": "kerb",
+        "ru": "бордюр, край тротуара"
+      }
+    },
+    {
+      "id": "s6_265",
+      "grade": 6,
+      "section": 10,
+      "before": {
+        "en": "traffic warden",
+        "ru": "дорожный инспектор, регулировщик"
+      },
+      "after": {
+        "en": "traffic warden",
+        "ru": "инспектор по контролю парковки"
+      }
+    },
+    {
+      "id": "s6_316",
+      "grade": 6,
+      "section": 14,
+      "before": {
+        "en": "Go up/down the road.",
+        "ru": "Идите вниз/вверх по улице."
+      },
+      "after": {
+        "en": "Go up/down the road.",
+        "ru": "Идите вверх/вниз по улице."
+      }
+    },
+    {
+      "id": "s6_350",
+      "grade": 6,
+      "section": 15,
+      "before": {
+        "en": "magic tricks",
+        "ru": "волшебство"
+      },
+      "after": {
+        "en": "magic tricks",
+        "ru": "фокусы"
+      }
+    },
+    {
+      "id": "s6_375",
+      "grade": 6,
+      "section": 16,
+      "before": {
+        "en": "science fiction",
+        "ru": "фантастика"
+      },
+      "after": {
+        "en": "science fiction",
+        "ru": "научная фантастика"
+      }
+    },
+    {
+      "id": "s6_514",
+      "grade": 6,
+      "section": 23,
+      "before": {
+        "en": "pull over",
+        "ru": "перетягивать"
+      },
+      "after": {
+        "en": "pull over",
+        "ru": "останавливаться у обочины; натягивать, перетягивать (канат)"
+      }
+    },
+    {
+      "id": "s6_645",
+      "grade": 6,
+      "section": 28,
+      "before": {
+        "en": "the scene of crime",
+        "ru": "картина преступления"
+      },
+      "after": {
+        "en": "the scene of crime",
+        "ru": "место преступления"
+      }
+    },
+    {
+      "id": "s6_731",
+      "grade": 6,
+      "section": 33,
+      "before": {
+        "en": "cape",
+        "ru": "накидка с капюшоном"
+      },
+      "after": {
+        "en": "cape",
+        "ru": "плащ, накидка"
+      }
+    },
+    {
+      "id": "s6_761",
+      "grade": 6,
+      "section": 34,
+      "before": {
+        "en": "look inside",
+        "ru": "заглядывать (заходить)"
+      },
+      "after": {
+        "en": "look inside",
+        "ru": "заглядывать внутрь"
+      }
+    },
+    {
+      "id": "s6_771",
+      "grade": 6,
+      "section": 34,
+      "before": {
+        "en": "throughout the ages",
+        "ru": "через годы"
+      },
+      "after": {
+        "en": "throughout the ages",
+        "ru": "на протяжении веков"
+      }
+    },
+    {
+      "id": "s6_780",
+      "grade": 6,
+      "section": 35,
+      "before": {
+        "en": "premise",
+        "ru": "помещение"
+      },
+      "after": {
+        "en": "premises",
+        "ru": "помещение, помещения; территория здания"
+      }
+    },
+    {
+      "id": "s6_827",
+      "grade": 6,
+      "section": 38,
+      "before": {
+        "en": "observatory",
+        "ru": "смотровая площадка"
+      },
+      "after": {
+        "en": "observatory",
+        "ru": "обсерватория; смотровая площадка"
+      }
+    },
+    {
+      "id": "s6_868",
+      "grade": 6,
+      "section": 40,
+      "before": {
+        "en": "lamb",
+        "ru": "ягнёнок"
+      },
+      "after": {
+        "en": "lamb",
+        "ru": "баранина, ягнятина; ягнёнок"
+      }
+    },
+    {
+      "id": "s6_916",
+      "grade": 6,
+      "section": 41,
+      "before": {
+        "en": "grilled chicken",
+        "ru": "жареная курица"
+      },
+      "after": {
+        "en": "grilled chicken",
+        "ru": "курица на гриле"
+      }
+    },
+    {
+      "id": "s6_951",
+      "grade": 6,
+      "section": 44,
+      "before": {
+        "en": "fibre",
+        "ru": "мышечное волокно"
+      },
+      "after": {
+        "en": "fibre",
+        "ru": "клетчатка, пищевые волокна"
+      }
+    },
+    {
+      "id": "s6_969",
+      "grade": 6,
+      "section": 45,
+      "before": {
+        "en": "tomb",
+        "ru": "мавзолей"
+      },
+      "after": {
+        "en": "tomb",
+        "ru": "гробница, могила"
+      }
+    },
+    {
+      "id": "s6_1054",
+      "grade": 6,
+      "section": 49,
+      "before": {
+        "en": "grind",
+        "ru": "стирать в порошок"
+      },
+      "after": {
+        "en": "grind",
+        "ru": "молоть, измельчать, растирать в порошок"
+      }
+    },
+    {
+      "id": "s6_1061",
+      "grade": 6,
+      "section": 49,
+      "before": {
+        "en": "en suite bathroom",
+        "ru": "совмещённая ванная"
+      },
+      "after": {
+        "en": "en suite bathroom",
+        "ru": "собственная ванная комната при номере"
+      }
+    },
+    {
+      "id": "s7_58",
+      "grade": 7,
+      "section": 1,
+      "before": {
+        "en": "dusk to dawn",
+        "ru": "от зари до зари, от восхода до заката"
+      },
+      "after": {
+        "en": "dusk to dawn",
+        "ru": "от заката до рассвета"
+      }
+    },
+    {
+      "id": "s7_151",
+      "grade": 7,
+      "section": 6,
+      "before": {
+        "en": "cape",
+        "ru": "накидка, плащ с капюшоном"
+      },
+      "after": {
+        "en": "cape",
+        "ru": "плащ, накидка"
+      }
+    },
+    {
+      "id": "s7_283",
+      "grade": 7,
+      "section": 11,
+      "before": {
+        "en": "footstep",
+        "ru": "след"
+      },
+      "after": {
+        "en": "footstep",
+        "ru": "шаг, звук шагов"
+      }
+    },
+    {
+      "id": "s7_303",
+      "grade": 7,
+      "section": 12,
+      "before": {
+        "en": "artistic",
+        "ru": "артистичный"
+      },
+      "after": {
+        "en": "artistic",
+        "ru": "художественный, творчески одарённый"
+      }
+    },
+    {
+      "id": "s7_328",
+      "grade": 7,
+      "section": 12,
+      "before": {
+        "en": "go‑kart",
+        "ru": "картинг"
+      },
+      "after": {
+        "en": "go‑kart",
+        "ru": "карт (гоночный автомобиль)"
+      }
+    },
+    {
+      "id": "s7_580",
+      "grade": 7,
+      "section": 25,
+      "before": {
+        "en": "come off it",
+        "ru": "забыть о, отказаться от идеи"
+      },
+      "after": {
+        "en": "come off it",
+        "ru": "Да брось! Перестань! (выражение недоверия или несогласия)"
+      }
+    },
+    {
+      "id": "s7_694",
+      "grade": 7,
+      "section": 33,
+      "before": {
+        "en": "fly a plane",
+        "ru": "летать на самолёте"
+      },
+      "after": {
+        "en": "fly a plane",
+        "ru": "управлять самолётом"
+      }
+    },
+    {
+      "id": "s7_759",
+      "grade": 7,
+      "section": 37,
+      "before": {
+        "en": "according to",
+        "ru": "соответственно чему‑либо"
+      },
+      "after": {
+        "en": "according to",
+        "ru": "согласно, по словам, в соответствии с"
+      }
+    },
+    {
+      "id": "s7_778",
+      "grade": 7,
+      "section": 38,
+      "before": {
+        "en": "heavy metal",
+        "ru": "тяжёлый метал, хеви‑метал"
+      },
+      "after": {
+        "en": "heavy metal",
+        "ru": "хеви-метал, тяжёлый металл (музыкальный жанр)"
+      }
+    },
+    {
+      "id": "s7_893",
+      "grade": 7,
+      "section": 44,
+      "before": {
+        "en": "black bear",
+        "ru": "бурый медведь"
+      },
+      "after": {
+        "en": "black bear",
+        "ru": "чёрный медведь, барибал"
+      }
+    },
+    {
+      "id": "s7_917",
+      "grade": 7,
+      "section": 45,
+      "before": {
+        "en": "golden eagle",
+        "ru": "золотой орёл"
+      },
+      "after": {
+        "en": "golden eagle",
+        "ru": "беркут"
+      }
+    },
+    {
+      "id": "s7_921",
+      "grade": 7,
+      "section": 45,
+      "before": {
+        "en": "puffin",
+        "ru": "буревестник"
+      },
+      "after": {
+        "en": "puffin",
+        "ru": "тупик (морская птица)"
+      }
+    },
+    {
+      "id": "s7_935",
+      "grade": 7,
+      "section": 46,
+      "before": {
+        "en": "direct debit",
+        "ru": "денежный перевод"
+      },
+      "after": {
+        "en": "direct debit",
+        "ru": "прямое списание со счёта"
+      }
+    },
+    {
+      "id": "s7_942",
+      "grade": 7,
+      "section": 47,
+      "before": {
+        "en": "decomposer",
+        "ru": "вещество, разлагающее что‑либо"
+      },
+      "after": {
+        "en": "decomposer",
+        "ru": "организм-разлагатель, редуцент"
+      }
+    },
+    {
+      "id": "s7_960",
+      "grade": 7,
+      "section": 47,
+      "before": {
+        "en": "break down",
+        "ru": "ломать"
+      },
+      "after": {
+        "en": "break down",
+        "ru": "разлагаться, расщепляться; ломать(ся)"
+      }
+    },
+    {
+      "id": "s7_971",
+      "grade": 7,
+      "section": 48,
+      "before": {
+        "en": "chicken burger",
+        "ru": "куриная котлета"
+      },
+      "after": {
+        "en": "chicken burger",
+        "ru": "бургер с курицей"
+      }
+    },
+    {
+      "id": "s7_973",
+      "grade": 7,
+      "section": 48,
+      "before": {
+        "en": "chips",
+        "ru": "чипсы"
+      },
+      "after": {
+        "en": "chips",
+        "ru": "картофель фри (брит.); чипсы (амер.)"
+      }
+    },
+    {
+      "id": "s7_994",
+      "grade": 7,
+      "section": 48,
+      "before": {
+        "en": "jar",
+        "ru": "кувшин, стеклянная банка"
+      },
+      "after": {
+        "en": "jar",
+        "ru": "стеклянная банка"
+      }
+    },
+    {
+      "id": "s7_1027",
+      "grade": 7,
+      "section": 48,
+      "before": {
+        "en": "wholemeal bread",
+        "ru": "хлеб с отрубями"
+      },
+      "after": {
+        "en": "wholemeal bread",
+        "ru": "цельнозерновой хлеб"
+      }
+    },
+    {
+      "id": "s7_1103",
+      "grade": 7,
+      "section": 53,
+      "before": {
+        "en": "for a good cause",
+        "ru": "по веской причине"
+      },
+      "after": {
+        "en": "for a good cause",
+        "ru": "ради благого дела, на благотворительность"
+      }
+    },
+    {
+      "id": "s7_1135",
+      "grade": 7,
+      "section": 54,
+      "before": {
+        "en": "have an appointment",
+        "ru": "назначить встречу"
+      },
+      "after": {
+        "en": "have an appointment",
+        "ru": "иметь назначенную встречу, быть записанным на приём"
+      }
+    },
+    {
+      "id": "s7_1190",
+      "grade": 7,
+      "section": 57,
+      "before": {
+        "en": "non‑profit charity",
+        "ru": "безвозмездная помощь"
+      },
+      "after": {
+        "en": "non‑profit charity",
+        "ru": "некоммерческая благотворительная организация"
+      }
+    },
+    {
+      "id": "s8_73",
+      "grade": 8,
+      "section": 2,
+      "before": {
+        "en": "argument",
+        "ru": "доказательство, аргумент"
+      },
+      "after": {
+        "en": "argument",
+        "ru": "спор, ссора; аргумент, довод"
+      }
+    },
+    {
+      "id": "s8_87",
+      "grade": 8,
+      "section": 2,
+      "before": {
+        "en": "relationship",
+        "ru": "отношение"
+      },
+      "after": {
+        "en": "relationship",
+        "ru": "отношения, связь"
+      }
+    },
+    {
+      "id": "s8_135",
+      "grade": 8,
+      "section": 5,
+      "before": {
+        "en": "rather than",
+        "ru": "скорее, чем"
+      },
+      "after": {
+        "en": "rather than",
+        "ru": "а не, вместо того чтобы"
+      }
+    },
+    {
+      "id": "s8_227",
+      "grade": 8,
+      "section": 11,
+      "before": {
+        "en": "guv",
+        "ru": "парень (неформальное обращение)"
+      },
+      "after": {
+        "en": "guv",
+        "ru": "начальник, хозяин (неформальное обращение)"
+      }
+    },
+    {
+      "id": "s8_285",
+      "grade": 8,
+      "section": 13,
+      "before": {
+        "en": "show up",
+        "ru": "проявлять(ся), обнаруживаться"
+      },
+      "after": {
+        "en": "show up",
+        "ru": "появляться, приходить; обнаруживаться"
+      }
+    },
+    {
+      "id": "s8_308",
+      "grade": 8,
+      "section": 14,
+      "before": {
+        "en": "effort",
+        "ru": "попытка"
+      },
+      "after": {
+        "en": "effort",
+        "ru": "усилие, старание; попытка"
+      }
+    },
+    {
+      "id": "s8_323",
+      "grade": 8,
+      "section": 14,
+      "before": {
+        "en": "poached",
+        "ru": "в мешочек (о сваренном яйце)"
+      },
+      "after": {
+        "en": "poached",
+        "ru": "сваренный без скорлупы в воде (о яйце)"
+      }
+    },
+    {
+      "id": "s8_330",
+      "grade": 8,
+      "section": 14,
+      "before": {
+        "en": "scrambled",
+        "ru": "взбитый"
+      },
+      "after": {
+        "en": "scrambled",
+        "ru": "приготовленный в виде яичницы-болтуньи (о яйцах)"
+      }
+    },
+    {
+      "id": "s8_372",
+      "grade": 8,
+      "section": 16,
+      "before": {
+        "en": "hairdresser’s",
+        "ru": "парикмахерская (женская)"
+      },
+      "after": {
+        "en": "hairdresser’s",
+        "ru": "парикмахерская"
+      }
+    },
+    {
+      "id": "s8_487",
+      "grade": 8,
+      "section": 20,
+      "before": {
+        "en": "sprinkle",
+        "ru": "сбрызгивать"
+      },
+      "after": {
+        "en": "sprinkle",
+        "ru": "посыпать, сбрызгивать"
+      }
+    },
+    {
+      "id": "s8_567",
+      "grade": 8,
+      "section": 24,
+      "before": {
+        "en": "disinterested",
+        "ru": "незаинтересованный"
+      },
+      "after": {
+        "en": "disinterested",
+        "ru": "беспристрастный, незаинтересованный в личной выгоде"
+      }
+    },
+    {
+      "id": "s8_586",
+      "grade": 8,
+      "section": 26,
+      "before": {
+        "en": "cause",
+        "ru": "причина, мотив, повод"
+      },
+      "after": {
+        "en": "cause",
+        "ru": "дело, цель (например, благотворительная); причина"
+      }
+    },
+    {
+      "id": "s8_591",
+      "grade": 8,
+      "section": 26,
+      "before": {
+        "en": "disabled",
+        "ru": "нетрудоспособный"
+      },
+      "after": {
+        "en": "disabled",
+        "ru": "имеющий инвалидность, с инвалидностью"
+      }
+    },
+    {
+      "id": "s8_617",
+      "grade": 8,
+      "section": 27,
+      "before": {
+        "en": "fair trade",
+        "ru": "взаимовыгодная торговля"
+      },
+      "after": {
+        "en": "fair trade",
+        "ru": "справедливая торговля"
+      }
+    },
+    {
+      "id": "s8_701",
+      "grade": 8,
+      "section": 30,
+      "before": {
+        "en": "health science",
+        "ru": "валеология"
+      },
+      "after": {
+        "en": "health science",
+        "ru": "науки о здоровье"
+      }
+    },
+    {
+      "id": "s8_714",
+      "grade": 8,
+      "section": 30,
+      "before": {
+        "en": "manned",
+        "ru": "управляемый людьми"
+      },
+      "after": {
+        "en": "manned",
+        "ru": "пилотируемый, с экипажем на борту"
+      }
+    },
+    {
+      "id": "s8_782",
+      "grade": 8,
+      "section": 32,
+      "before": {
+        "en": "traffic warden",
+        "ru": "регулировщик дорожного движения"
+      },
+      "after": {
+        "en": "traffic warden",
+        "ru": "инспектор по контролю парковки"
+      }
+    },
+    {
+      "id": "s8_824",
+      "grade": 8,
+      "section": 34,
+      "before": {
+        "en": "substance",
+        "ru": "субстанция"
+      },
+      "after": {
+        "en": "substance",
+        "ru": "вещество, субстанция"
+      }
+    },
+    {
+      "id": "s8_879",
+      "grade": 8,
+      "section": 37,
+      "before": {
+        "en": "all in all",
+        "ru": "в итоге, полностью"
+      },
+      "after": {
+        "en": "all in all",
+        "ru": "в целом, в общем"
+      }
+    },
+    {
+      "id": "s8_884",
+      "grade": 8,
+      "section": 37,
+      "before": {
+        "en": "round and round",
+        "ru": "кругом, со всех сторон"
+      },
+      "after": {
+        "en": "round and round",
+        "ru": "кругом, по кругу"
+      }
+    },
+    {
+      "id": "s8_888",
+      "grade": 8,
+      "section": 38,
+      "before": {
+        "en": "apparently",
+        "ru": "явно, очевидно, несомненно"
+      },
+      "after": {
+        "en": "apparently",
+        "ru": "по-видимому, судя по всему; как выяснилось"
+      }
+    },
+    {
+      "id": "s8_918",
+      "grade": 8,
+      "section": 38,
+      "before": {
+        "en": "relieved",
+        "ru": "облегчённый"
+      },
+      "after": {
+        "en": "relieved",
+        "ru": "испытывающий облегчение"
+      }
+    },
+    {
+      "id": "s8_961",
+      "grade": 8,
+      "section": 40,
+      "before": {
+        "en": "refreshment",
+        "ru": "еда и напитки"
+      },
+      "after": {
+        "en": "refreshments",
+        "ru": "закуски и напитки"
+      }
+    },
+    {
+      "id": "s8_992",
+      "grade": 8,
+      "section": 43,
+      "before": {
+        "en": "deaf‑blind",
+        "ru": "слепоглухонемой"
+      },
+      "after": {
+        "en": "deaf‑blind",
+        "ru": "слепоглухой"
+      }
+    },
+    {
+      "id": "s8_1177",
+      "grade": 8,
+      "section": 50,
+      "before": {
+        "en": "sprain",
+        "ru": "растянуть (связки), вывихнуть (ногу)"
+      },
+      "after": {
+        "en": "sprain",
+        "ru": "растянуть связки"
+      }
+    },
+    {
+      "id": "s8_1214",
+      "grade": 8,
+      "section": 54,
+      "before": {
+        "en": "argument",
+        "ru": "аргумент, обстоятельство"
+      },
+      "after": {
+        "en": "argument",
+        "ru": "аргумент, довод; спор"
+      }
+    },
+    {
+      "id": "s8_1225",
+      "grade": 8,
+      "section": 54,
+      "before": {
+        "en": "improbable",
+        "ru": "невероятный, невозможный"
+      },
+      "after": {
+        "en": "improbable",
+        "ru": "маловероятный"
+      }
+    },
+    {
+      "id": "s8_1235",
+      "grade": 8,
+      "section": 54,
+      "before": {
+        "en": "probable",
+        "ru": "возможный"
+      },
+      "after": {
+        "en": "probable",
+        "ru": "вероятный"
+      }
+    },
+    {
+      "id": "s8_1243",
+      "grade": 8,
+      "section": 54,
+      "before": {
+        "en": "worthless",
+        "ru": "бесполезный"
+      },
+      "after": {
+        "en": "worthless",
+        "ru": "бесполезный, ничего не стоящий"
+      }
+    },
+    {
+      "id": "s8_1293",
+      "grade": 8,
+      "section": 58,
+      "before": {
+        "en": "give sth a try",
+        "ru": "дать попробовать, проверить/испытать"
+      },
+      "after": {
+        "en": "give sth a try",
+        "ru": "попробовать что-либо"
+      }
+    },
+    {
+      "id": "s8_1342",
+      "grade": 8,
+      "section": 60,
+      "before": {
+        "en": "in the early hours",
+        "ru": "утром"
+      },
+      "after": {
+        "en": "in the early hours",
+        "ru": "в первые часы после полуночи, предрассветные часы"
+      }
+    },
+    {
+      "id": "s8_1365",
+      "grade": 8,
+      "section": 62,
+      "before": {
+        "en": "ice cap",
+        "ru": "снежная шапка (вершина)"
+      },
+      "after": {
+        "en": "ice cap",
+        "ru": "ледниковый покров, ледяная шапка"
+      }
+    },
+    {
+      "id": "s8_1404",
+      "grade": 8,
+      "section": 64,
+      "before": {
+        "en": "anecdote",
+        "ru": "анекдот"
+      },
+      "after": {
+        "en": "anecdote",
+        "ru": "короткая история из жизни, забавный случай"
+      }
+    },
+    {
+      "id": "s8_1434",
+      "grade": 8,
+      "section": 65,
+      "before": {
+        "en": "be in for",
+        "ru": "остаться дома из‑за чего‑либо"
+      },
+      "after": {
+        "en": "be in for",
+        "ru": "ожидать чего-либо, быть на пороге чего-либо (обычно неприятного)"
+      }
+    },
+    {
+      "id": "s8_1493",
+      "grade": 8,
+      "section": 68,
+      "before": {
+        "en": "tip over",
+        "ru": "споткнуться (обо что‑либо)"
+      },
+      "after": {
+        "en": "tip over",
+        "ru": "опрокидываться, переворачиваться"
+      }
+    },
+    {
+      "id": "s8_1497",
+      "grade": 8,
+      "section": 70,
+      "before": {
+        "en": "breed",
+        "ru": "вид (животных), порода"
+      },
+      "after": {
+        "en": "breed",
+        "ru": "порода (животных)"
+      }
+    },
+    {
+      "id": "s8_1596",
+      "grade": 8,
+      "section": 77,
+      "before": {
+        "en": "probably",
+        "ru": "возможно"
+      },
+      "after": {
+        "en": "probably",
+        "ru": "вероятно, скорее всего"
+      }
+    },
+    {
+      "id": "s8_1615",
+      "grade": 8,
+      "section": 78,
+      "before": {
+        "en": "jet",
+        "ru": "сверхзвуковой самолёт"
+      },
+      "after": {
+        "en": "jet",
+        "ru": "реактивный самолёт"
+      }
+    },
+    {
+      "id": "s8_1617",
+      "grade": 8,
+      "section": 78,
+      "before": {
+        "en": "merchandise",
+        "ru": "торговать"
+      },
+      "after": {
+        "en": "merchandise",
+        "ru": "товары; торговать"
+      }
+    },
+    {
+      "id": "s8_1737",
+      "grade": 8,
+      "section": 85,
+      "before": {
+        "en": "particle",
+        "ru": "частица (часть речи)"
+      },
+      "after": {
+        "en": "particle",
+        "ru": "частица (вещества); частица (часть речи)"
+      }
+    },
+    {
+      "id": "s8_1751",
+      "grade": 8,
+      "section": 86,
+      "before": {
+        "en": "build up",
+        "ru": "постепенно создавать"
+      },
+      "after": {
+        "en": "build up",
+        "ru": "накапливаться; постепенно создавать"
+      }
+    },
+    {
+      "id": "s8_1800",
+      "grade": 8,
+      "section": 90,
+      "before": {
+        "en": "that’s the spirit!",
+        "ru": "ну и выдержка!"
+      },
+      "after": {
+        "en": "that’s the spirit!",
+        "ru": "Вот это настрой! Так держать!"
+      }
+    },
+    {
+      "id": "s8_1905",
+      "grade": 8,
+      "section": 101,
+      "before": {
+        "en": "resource",
+        "ru": "источник питания (для компьютера)"
+      },
+      "after": {
+        "en": "resource",
+        "ru": "ресурс, источник информации"
+      }
+    },
+    {
+      "id": "s8_1914",
+      "grade": 8,
+      "section": 103,
+      "before": {
+        "en": "axe",
+        "ru": "ледоруб"
+      },
+      "after": {
+        "en": "axe",
+        "ru": "топор; ледоруб (в альпинизме)"
+      }
+    },
+    {
+      "id": "s8_1970",
+      "grade": 8,
+      "section": 105,
+      "before": {
+        "en": "athletics",
+        "ru": "атлетика"
+      },
+      "after": {
+        "en": "athletics",
+        "ru": "лёгкая атлетика"
+      }
+    },
+    {
+      "id": "s8_1980",
+      "grade": 8,
+      "section": 105,
+      "before": {
+        "en": "hurdles",
+        "ru": "бег с препятствиями"
+      },
+      "after": {
+        "en": "hurdles",
+        "ru": "барьерный бег, бег с барьерами"
+      }
+    },
+    {
+      "id": "s8_2001",
+      "grade": 8,
+      "section": 106,
+      "before": {
+        "en": "free refreshments",
+        "ru": "бесплатные закуски"
+      },
+      "after": {
+        "en": "free refreshments",
+        "ru": "бесплатные закуски и напитки"
+      }
+    },
+    {
+      "id": "s8_2079",
+      "grade": 8,
+      "section": 111,
+      "before": {
+        "en": "transactional letter",
+        "ru": "ответное письмо"
+      },
+      "after": {
+        "en": "transactional letter",
+        "ru": "деловое письмо, письмо для решения практической задачи"
+      }
+    },
+    {
+      "id": "s8_2085",
+      "grade": 8,
+      "section": 113,
+      "before": {
+        "en": "insecure",
+        "ru": "небезопасный, ненадёжный"
+      },
+      "after": {
+        "en": "insecure",
+        "ru": "неуверенный в себе; небезопасный, ненадёжный"
+      }
+    },
+    {
+      "id": "s8_2087",
+      "grade": 8,
+      "section": 113,
+      "before": {
+        "en": "junk food",
+        "ru": "еда всухомятку, неполноценная пища"
+      },
+      "after": {
+        "en": "junk food",
+        "ru": "вредная, малополезная еда"
+      }
+    },
+    {
+      "id": "s8_2111",
+      "grade": 8,
+      "section": 115,
+      "before": {
+        "en": "kick‑off",
+        "ru": "вбрасывание, введение мяча в игру"
+      },
+      "after": {
+        "en": "kick‑off",
+        "ru": "начальный удар по мячу, начало матча"
+      }
+    },
+    {
+      "id": "s8_2121",
+      "grade": 8,
+      "section": 116,
+      "before": {
+        "en": "make appearance",
+        "ru": "появляться"
+      },
+      "after": {
+        "en": "make an appearance",
+        "ru": "появляться, показываться"
+      }
+    },
+    {
+      "id": "s8_2142",
+      "grade": 8,
+      "section": 118,
+      "before": {
+        "en": "stand for",
+        "ru": "выступать (за команду), представлять"
+      },
+      "after": {
+        "en": "stand for",
+        "ru": "означать, обозначать; выступать за, поддерживать"
+      }
+    },
+    {
+      "id": "s8_2144",
+      "grade": 8,
+      "section": 120,
+      "before": {
+        "en": "bring about",
+        "ru": "осуществлять"
+      },
+      "after": {
+        "en": "bring about",
+        "ru": "вызывать, приводить к"
+      }
+    },
+    {
+      "id": "s8_2179",
+      "grade": 8,
+      "section": 120,
+      "before": {
+        "en": "set in",
+        "ru": "устанавливать"
+      },
+      "after": {
+        "en": "set in",
+        "ru": "начинаться, устанавливаться (о погоде, состоянии)"
+      }
+    },
+    {
+      "id": "s8_2204",
+      "grade": 8,
+      "section": 121,
+      "before": {
+        "en": "in favour of",
+        "ru": "ради кого‑либо, в чью‑либо пользу"
+      },
+      "after": {
+        "en": "in favour of",
+        "ru": "в поддержку, в пользу"
+      }
+    },
+    {
+      "id": "s8_2234",
+      "grade": 8,
+      "section": 122,
+      "before": {
+        "en": "feel under the weather",
+        "ru": "быть унылым, в плохом настроении, неважно чувствовать себя"
+      },
+      "after": {
+        "en": "feel under the weather",
+        "ru": "нездоровиться, неважно себя чувствовать"
+      }
+    },
+    {
+      "id": "s9_25",
+      "grade": 9,
+      "section": 0,
+      "before": {
+        "en": "kidnap",
+        "ru": "похищение человека; похищать"
+      },
+      "after": {
+        "en": "kidnap",
+        "ru": "похищать человека"
+      }
+    },
+    {
+      "id": "s9_180",
+      "grade": 9,
+      "section": 4,
+      "before": {
+        "en": "pull a cracker",
+        "ru": "рождественский обычай в некоторых западных странах: двое берут крекер (кусочек печенья), внутри которого запечён подарок (листок бумаги с названием подарка), и тянут каждый на себя; тот, кому досталась большая половина крекера, получает этот подарок"
+      },
+      "after": {
+        "en": "pull a cracker",
+        "ru": "разорвать рождественскую хлопушку с сюрпризом (вдвоём, потянув за концы)"
+      }
+    },
+    {
+      "id": "s9_184",
+      "grade": 9,
+      "section": 4,
+      "before": {
+        "en": "seasons greetings",
+        "ru": "поздравления с праздником"
+      },
+      "after": {
+        "en": "season’s greetings",
+        "ru": "поздравления с праздником"
+      }
+    },
+    {
+      "id": "s9_217",
+      "grade": 9,
+      "section": 5,
+      "before": {
+        "en": "fruit cake",
+        "ru": "фруктовый торт"
+      },
+      "after": {
+        "en": "fruit cake",
+        "ru": "кекс с сухофруктами и цукатами"
+      }
+    },
+    {
+      "id": "s9_270",
+      "grade": 9,
+      "section": 6,
+      "before": {
+        "en": "volume",
+        "ru": "звук"
+      },
+      "after": {
+        "en": "volume",
+        "ru": "громкость; объём"
+      }
+    },
+    {
+      "id": "s9_308",
+      "grade": 9,
+      "section": 8,
+      "before": {
+        "en": "point out",
+        "ru": "заметить"
+      },
+      "after": {
+        "en": "point out",
+        "ru": "указывать, обращать внимание на"
+      }
+    },
+    {
+      "id": "s9_326",
+      "grade": 9,
+      "section": 9,
+      "before": {
+        "en": "airless",
+        "ru": "безвоздушный"
+      },
+      "after": {
+        "en": "airless",
+        "ru": "душный, непроветриваемый; безвоздушный"
+      }
+    },
+    {
+      "id": "s9_389",
+      "grade": 9,
+      "section": 10,
+      "before": {
+        "en": "dust the furniture",
+        "ru": "протирать мебель"
+      },
+      "after": {
+        "en": "dust the furniture",
+        "ru": "вытирать пыль с мебели"
+      }
+    },
+    {
+      "id": "s9_638",
+      "grade": 9,
+      "section": 17,
+      "before": {
+        "en": "probably",
+        "ru": "возможно"
+      },
+      "after": {
+        "en": "probably",
+        "ru": "вероятно, скорее всего"
+      }
+    },
+    {
+      "id": "s9_675",
+      "grade": 9,
+      "section": 19,
+      "before": {
+        "en": "get out of the wrong side of the bed",
+        "ru": "встать не с той ноги"
+      },
+      "after": {
+        "en": "get out of bed on the wrong side",
+        "ru": "встать не с той ноги"
+      }
+    },
+    {
+      "id": "s9_759",
+      "grade": 9,
+      "section": 23,
+      "before": {
+        "en": "fiercely",
+        "ru": "грубо"
+      },
+      "after": {
+        "en": "fiercely",
+        "ru": "яростно, свирепо"
+      }
+    },
+    {
+      "id": "s9_969",
+      "grade": 9,
+      "section": 31,
+      "before": {
+        "en": "email account",
+        "ru": "электронный почтовый адрес"
+      },
+      "after": {
+        "en": "email account",
+        "ru": "учётная запись электронной почты"
+      }
+    },
+    {
+      "id": "s9_1046",
+      "grade": 9,
+      "section": 34,
+      "before": {
+        "en": "air",
+        "ru": "транслировать в прямом эфире"
+      },
+      "after": {
+        "en": "air",
+        "ru": "передавать в эфир, транслировать"
+      }
+    },
+    {
+      "id": "s9_1061",
+      "grade": 9,
+      "section": 35,
+      "before": {
+        "en": "back up",
+        "ru": "поддержать"
+      },
+      "after": {
+        "en": "back up",
+        "ru": "создавать резервную копию; поддерживать"
+      }
+    },
+    {
+      "id": "s9_1121",
+      "grade": 9,
+      "section": 36,
+      "before": {
+        "en": "auction house",
+        "ru": "здание, где проходит аукцион"
+      },
+      "after": {
+        "en": "auction house",
+        "ru": "аукционный дом (компания, проводящая аукционы)"
+      }
+    },
+    {
+      "id": "s9_1237",
+      "grade": 9,
+      "section": 39,
+      "before": {
+        "en": "accurately",
+        "ru": "внимательно"
+      },
+      "after": {
+        "en": "accurately",
+        "ru": "точно, без ошибок"
+      }
+    },
+    {
+      "id": "s9_1286",
+      "grade": 9,
+      "section": 40,
+      "before": {
+        "en": "relationship",
+        "ru": "отношение (между людьми)"
+      },
+      "after": {
+        "en": "relationship",
+        "ru": "отношения (между людьми)"
+      }
+    },
+    {
+      "id": "s9_1325",
+      "grade": 9,
+      "section": 41,
+      "before": {
+        "en": "satisfying",
+        "ru": "удовлетворительный"
+      },
+      "after": {
+        "en": "satisfying",
+        "ru": "приносящий удовлетворение"
+      }
+    },
+    {
+      "id": "s9_1391",
+      "grade": 9,
+      "section": 44,
+      "before": {
+        "en": "fraction",
+        "ru": "частица"
+      },
+      "after": {
+        "en": "fraction",
+        "ru": "доля, часть; дробь"
+      }
+    },
+    {
+      "id": "s9_1429",
+      "grade": 9,
+      "section": 45,
+      "before": {
+        "en": "disabled",
+        "ru": "нетрудоспособный"
+      },
+      "after": {
+        "en": "disabled",
+        "ru": "имеющий инвалидность, с инвалидностью"
+      }
+    },
+    {
+      "id": "s9_1435",
+      "grade": 9,
+      "section": 45,
+      "before": {
+        "en": "foster home",
+        "ru": "приют"
+      },
+      "after": {
+        "en": "foster home",
+        "ru": "приёмная семья, временный дом для животного"
+      }
+    },
+    {
+      "id": "s9_1444",
+      "grade": 9,
+      "section": 45,
+      "before": {
+        "en": "lama",
+        "ru": "лама"
+      },
+      "after": {
+        "en": "llama",
+        "ru": "лама (животное)"
+      }
+    },
+    {
+      "id": "s9_1580",
+      "grade": 9,
+      "section": 48,
+      "before": {
+        "en": "practical",
+        "ru": "зд. практикующий"
+      },
+      "after": {
+        "en": "practical",
+        "ru": "практический, практичный"
+      }
+    },
+    {
+      "id": "s9_1586",
+      "grade": 9,
+      "section": 48,
+      "before": {
+        "en": "return ticket",
+        "ru": "обратный билет"
+      },
+      "after": {
+        "en": "return ticket",
+        "ru": "билет туда и обратно"
+      }
+    },
+    {
+      "id": "s9_1599",
+      "grade": 9,
+      "section": 49,
+      "before": {
+        "en": "altogether",
+        "ru": "вместе"
+      },
+      "after": {
+        "en": "altogether",
+        "ru": "всего, в общей сложности; совершенно"
+      }
+    },
+    {
+      "id": "s9_1654",
+      "grade": 9,
+      "section": 52,
+      "before": {
+        "en": "carpooling",
+        "ru": "поочерёдное использование личных автомобилей группой владельцев для общественных нужд"
+      },
+      "after": {
+        "en": "carpooling",
+        "ru": "совместные поездки на одном автомобиле"
+      }
+    },
+    {
+      "id": "s9_1710",
+      "grade": 9,
+      "section": 53,
+      "before": {
+        "en": "miss out on",
+        "ru": "зд. избегать"
+      },
+      "after": {
+        "en": "miss out on",
+        "ru": "упустить возможность, лишиться чего-либо"
+      }
+    },
+    {
+      "id": "s9_1716",
+      "grade": 9,
+      "section": 53,
+      "before": {
+        "en": "relieved",
+        "ru": "облегчённый"
+      },
+      "after": {
+        "en": "relieved",
+        "ru": "испытывающий облегчение"
+      }
+    },
+    {
+      "id": "s9_1720",
+      "grade": 9,
+      "section": 53,
+      "before": {
+        "en": "sound",
+        "ru": "зд. звучать; иметь отношение"
+      },
+      "after": {
+        "en": "sound",
+        "ru": "звучать, казаться на слух"
+      }
+    },
+    {
+      "id": "s9_1839",
+      "grade": 9,
+      "section": 58,
+      "before": {
+        "en": "identify with",
+        "ru": "зд. сопоставлять кого‑либо с чем/кем‑либо"
+      },
+      "after": {
+        "en": "identify with",
+        "ru": "отождествлять себя с кем-либо, узнавать себя в ком-либо"
+      }
+    },
+    {
+      "id": "s9_1849",
+      "grade": 9,
+      "section": 58,
+      "before": {
+        "en": "servey",
+        "ru": "опрос"
+      },
+      "after": {
+        "en": "survey",
+        "ru": "опрос, исследование"
+      }
+    },
+    {
+      "id": "s9_1981",
+      "grade": 9,
+      "section": 62,
+      "before": {
+        "en": "seriously bruised",
+        "ru": "получивший серьёзные повреждения, серьёзно раненый"
+      },
+      "after": {
+        "en": "seriously bruised",
+        "ru": "с сильными ушибами, сильно избитый"
+      }
+    },
+    {
+      "id": "s9_1986",
+      "grade": 9,
+      "section": 62,
+      "before": {
+        "en": "sprain",
+        "ru": "растянуть (связки, сустав), вывихнуть"
+      },
+      "after": {
+        "en": "sprain",
+        "ru": "растянуть связки"
+      }
+    },
+    {
+      "id": "s9_2059",
+      "grade": 9,
+      "section": 65,
+      "before": {
+        "en": "turn one’s nose up",
+        "ru": "задирать нос"
+      },
+      "after": {
+        "en": "turn one’s nose up",
+        "ru": "воротить нос, пренебрежительно отказываться"
+      }
+    },
+    {
+      "id": "s9_2067",
+      "grade": 9,
+      "section": 66,
+      "before": {
+        "en": "disability",
+        "ru": "бессилие, инвалидность"
+      },
+      "after": {
+        "en": "disability",
+        "ru": "инвалидность, ограничение возможностей"
+      }
+    },
+    {
+      "id": "s9_2091",
+      "grade": 9,
+      "section": 67,
+      "before": {
+        "en": "disability",
+        "ru": "бессилие, инвалидность"
+      },
+      "after": {
+        "en": "disability",
+        "ru": "инвалидность, ограничение возможностей"
+      }
+    },
+    {
+      "id": "s9_2152",
+      "grade": 9,
+      "section": 69,
+      "before": {
+        "en": "burst its banks",
+        "ru": "размывать берега (о реке)"
+      },
+      "after": {
+        "en": "burst its banks",
+        "ru": "выходить из берегов (о реке)"
+      }
+    },
+    {
+      "id": "s9_2198",
+      "grade": 9,
+      "section": 69,
+      "before": {
+        "en": "worrying",
+        "ru": "беспокойный, тревожный"
+      },
+      "after": {
+        "en": "worrying",
+        "ru": "вызывающий беспокойство, тревожный"
+      }
+    },
+    {
+      "id": "s10_43",
+      "grade": 10,
+      "section": 1,
+      "before": {
+        "en": "distant",
+        "ru": "отдалённый, неясный"
+      },
+      "after": {
+        "en": "distant",
+        "ru": "отстранённый, холодный в общении; далёкий"
+      }
+    },
+    {
+      "id": "s10_72",
+      "grade": 10,
+      "section": 2,
+      "before": {
+        "en": "dare",
+        "ru": "рисковать"
+      },
+      "after": {
+        "en": "dare",
+        "ru": "осмеливаться, отваживаться"
+      }
+    },
+    {
+      "id": "s10_82",
+      "grade": 10,
+      "section": 2,
+      "before": {
+        "en": "sunburnt",
+        "ru": "загорелый, обгоревший на солнце"
+      },
+      "after": {
+        "en": "sunburnt",
+        "ru": "обгоревший на солнце"
+      }
+    },
+    {
+      "id": "s10_189",
+      "grade": 10,
+      "section": 4,
+      "before": {
+        "en": "traffic",
+        "ru": "автомобильная пробка"
+      },
+      "after": {
+        "en": "traffic",
+        "ru": "дорожное движение, транспортный поток"
+      }
+    },
+    {
+      "id": "s10_197",
+      "grade": 10,
+      "section": 5,
+      "before": {
+        "en": "designer outfit",
+        "ru": "дорогая, стильная, цветная одежда"
+      },
+      "after": {
+        "en": "designer outfit",
+        "ru": "дизайнерский наряд"
+      }
+    },
+    {
+      "id": "s10_224",
+      "grade": 10,
+      "section": 5,
+      "before": {
+        "en": "hit the shops",
+        "ru": "опустошать магазины"
+      },
+      "after": {
+        "en": "hit the shops",
+        "ru": "отправиться по магазинам"
+      }
+    },
+    {
+      "id": "s10_251",
+      "grade": 10,
+      "section": 6,
+      "before": {
+        "en": "recycle",
+        "ru": "повторно использовать"
+      },
+      "after": {
+        "en": "recycle",
+        "ru": "перерабатывать отходы"
+      }
+    },
+    {
+      "id": "s10_252",
+      "grade": 10,
+      "section": 6,
+      "before": {
+        "en": "recycling bank",
+        "ru": "мусорное ведро для раздельного сбора"
+      },
+      "after": {
+        "en": "recycling bank",
+        "ru": "контейнер для раздельного сбора вторсырья"
+      }
+    },
+    {
+      "id": "s10_365",
+      "grade": 10,
+      "section": 8,
+      "before": {
+        "en": "live up",
+        "ru": "соответствовать"
+      },
+      "after": {
+        "en": "live up to",
+        "ru": "соответствовать, оправдывать (ожидания)"
+      }
+    },
+    {
+      "id": "s10_383",
+      "grade": 10,
+      "section": 9,
+      "before": {
+        "en": "brute",
+        "ru": "дикий"
+      },
+      "after": {
+        "en": "brute",
+        "ru": "зверь, грубиян; грубый, животный"
+      }
+    },
+    {
+      "id": "s10_620",
+      "grade": 10,
+      "section": 16,
+      "before": {
+        "en": "co-educational",
+        "ru": "совместное обучение"
+      },
+      "after": {
+        "en": "co-educational",
+        "ru": "совместный (для мальчиков и девочек, об обучении)"
+      }
+    },
+    {
+      "id": "s10_643",
+      "grade": 10,
+      "section": 16,
+      "before": {
+        "en": "sit an exam",
+        "ru": "готовиться к экзамену"
+      },
+      "after": {
+        "en": "sit an exam",
+        "ru": "сдавать экзамен"
+      }
+    },
+    {
+      "id": "s10_718",
+      "grade": 10,
+      "section": 19,
+      "before": {
+        "en": "superfluous",
+        "ru": "чрезмерный"
+      },
+      "after": {
+        "en": "superfluous",
+        "ru": "излишний, ненужный"
+      }
+    },
+    {
+      "id": "s10_719",
+      "grade": 10,
+      "section": 19,
+      "before": {
+        "en": "sympathy",
+        "ru": "симпатия"
+      },
+      "after": {
+        "en": "sympathy",
+        "ru": "сочувствие, сострадание; симпатия (в литературном контексте)"
+      }
+    },
+    {
+      "id": "s10_748",
+      "grade": 10,
+      "section": 21,
+      "before": {
+        "en": "cheerleading",
+        "ru": "поддерживать любимую команду"
+      },
+      "after": {
+        "en": "cheerleading",
+        "ru": "чирлидинг, выступления группы поддержки"
+      }
+    },
+    {
+      "id": "s10_821",
+      "grade": 10,
+      "section": 25,
+      "before": {
+        "en": "aluminium",
+        "ru": "алюминиевый"
+      },
+      "after": {
+        "en": "aluminium",
+        "ru": "алюминий; алюминиевый"
+      }
+    },
+    {
+      "id": "s10_848",
+      "grade": 10,
+      "section": 25,
+      "before": {
+        "en": "sheet",
+        "ru": "простыня"
+      },
+      "after": {
+        "en": "sheet",
+        "ru": "лист (бумаги); простыня"
+      }
+    },
+    {
+      "id": "s10_859",
+      "grade": 10,
+      "section": 26,
+      "before": {
+        "en": "adapt",
+        "ru": "принимать"
+      },
+      "after": {
+        "en": "adapt",
+        "ru": "приспосабливаться, адаптировать"
+      }
+    },
+    {
+      "id": "s10_960",
+      "grade": 10,
+      "section": 28,
+      "before": {
+        "en": "sapling",
+        "ru": "побег"
+      },
+      "after": {
+        "en": "sapling",
+        "ru": "молодое дерево, саженец"
+      }
+    },
+    {
+      "id": "s10_1005",
+      "grade": 10,
+      "section": 30,
+      "before": {
+        "en": "organ",
+        "ru": "организм"
+      },
+      "after": {
+        "en": "organ",
+        "ru": "орган"
+      }
+    },
+    {
+      "id": "s10_1007",
+      "grade": 10,
+      "section": 30,
+      "before": {
+        "en": "shellfish",
+        "ru": "моллюск"
+      },
+      "after": {
+        "en": "shellfish",
+        "ru": "моллюски и ракообразные"
+      }
+    },
+    {
+      "id": "s10_1123",
+      "grade": 10,
+      "section": 34,
+      "before": {
+        "en": "extend",
+        "ru": "длиться определенный период"
+      },
+      "after": {
+        "en": "extend",
+        "ru": "простираться, распространяться; продлевать"
+      }
+    },
+    {
+      "id": "s10_1131",
+      "grade": 10,
+      "section": 34,
+      "before": {
+        "en": "package holiday",
+        "ru": "отдых с полным пансионом"
+      },
+      "after": {
+        "en": "package holiday",
+        "ru": "пакетный тур (проезд и проживание в одном пакете)"
+      }
+    },
+    {
+      "id": "s10_1154",
+      "grade": 10,
+      "section": 35,
+      "before": {
+        "en": "fetch",
+        "ru": "сходить за"
+      },
+      "after": {
+        "en": "fetch",
+        "ru": "сходить и принести, привести"
+      }
+    },
+    {
+      "id": "s10_1165",
+      "grade": 10,
+      "section": 35,
+      "before": {
+        "en": "go on a cruise",
+        "ru": "отправиться в путешествие"
+      },
+      "after": {
+        "en": "go on a cruise",
+        "ru": "отправиться в круиз"
+      }
+    },
+    {
+      "id": "s10_1191",
+      "grade": 10,
+      "section": 36,
+      "before": {
+        "en": "sun glasses",
+        "ru": "солнцезащитные очки"
+      },
+      "after": {
+        "en": "sunglasses",
+        "ru": "солнцезащитные очки"
+      }
+    },
+    {
+      "id": "s10_1192",
+      "grade": 10,
+      "section": 36,
+      "before": {
+        "en": "sunburnt",
+        "ru": "загорелый"
+      },
+      "after": {
+        "en": "sunburnt",
+        "ru": "обгоревший на солнце"
+      }
+    },
+    {
+      "id": "s10_1245",
+      "grade": 10,
+      "section": 38,
+      "before": {
+        "en": "amused",
+        "ru": "удивленный, изумленный"
+      },
+      "after": {
+        "en": "amused",
+        "ru": "развеселённый, находящий что-либо забавным"
+      }
+    },
+    {
+      "id": "s10_1274",
+      "grade": 10,
+      "section": 38,
+      "before": {
+        "en": "relieved",
+        "ru": "облегченный"
+      },
+      "after": {
+        "en": "relieved",
+        "ru": "испытывающий облегчение"
+      }
+    },
+    {
+      "id": "s10_1285",
+      "grade": 10,
+      "section": 38,
+      "before": {
+        "en": "sunburnt",
+        "ru": "загорелый"
+      },
+      "after": {
+        "en": "sunburnt",
+        "ru": "обгоревший на солнце"
+      }
+    },
+    {
+      "id": "s10_1320",
+      "grade": 10,
+      "section": 39,
+      "before": {
+        "en": "great value for money",
+        "ru": "разумное использование средств"
+      },
+      "after": {
+        "en": "great value for money",
+        "ru": "отличное соотношение цены и качества"
+      }
+    },
+    {
+      "id": "s10_1529",
+      "grade": 10,
+      "section": 45,
+      "before": {
+        "en": "drawn",
+        "ru": "исчерпанный"
+      },
+      "after": {
+        "en": "drawn",
+        "ru": "осунувшийся, измождённый"
+      }
+    },
+    {
+      "id": "s10_1645",
+      "grade": 10,
+      "section": 47,
+      "before": {
+        "en": "be in for a treat",
+        "ru": "быть удачным"
+      },
+      "after": {
+        "en": "be in for a treat",
+        "ru": "предвкушать удовольствие; кого-либо ждёт приятный сюрприз"
+      }
+    },
+    {
+      "id": "s10_1689",
+      "grade": 10,
+      "section": 48,
+      "before": {
+        "en": "pulp",
+        "ru": "пульпа, мягкость зуба"
+      },
+      "after": {
+        "en": "pulp",
+        "ru": "пульпа, мягкая ткань зуба"
+      }
+    },
+    {
+      "id": "s10_1781",
+      "grade": 10,
+      "section": 51,
+      "before": {
+        "en": "square-eyed",
+        "ru": "с квадратными глазами"
+      },
+      "after": {
+        "en": "square-eyed",
+        "ru": "проводящий слишком много времени перед телевизором или экраном"
+      }
+    },
+    {
+      "id": "s10_1814",
+      "grade": 10,
+      "section": 52,
+      "before": {
+        "en": "be about to",
+        "ru": "собираться, намереваться"
+      },
+      "after": {
+        "en": "be about to",
+        "ru": "вот-вот сделать что-либо"
+      }
+    },
+    {
+      "id": "s10_1980",
+      "grade": 10,
+      "section": 58,
+      "before": {
+        "en": "the ins and the lows",
+        "ru": "достоинства и недостатки"
+      },
+      "after": {
+        "en": "the ins and outs",
+        "ru": "все тонкости, подробности"
+      }
+    },
+    {
+      "id": "s10_2138",
+      "grade": 10,
+      "section": 63,
+      "before": {
+        "en": "show off",
+        "ru": "демонстрировать"
+      },
+      "after": {
+        "en": "show off",
+        "ru": "хвастаться, красоваться; демонстрировать"
+      }
+    },
+    {
+      "id": "s10_2140",
+      "grade": 10,
+      "section": 63,
+      "before": {
+        "en": "in case of emergency",
+        "ru": "при крайней необходимости"
+      },
+      "after": {
+        "en": "in case of emergency",
+        "ru": "в чрезвычайной ситуации, в экстренном случае"
+      }
+    },
+    {
+      "id": "s10_2261",
+      "grade": 10,
+      "section": 68,
+      "before": {
+        "en": "in the end",
+        "ru": "в конце"
+      },
+      "after": {
+        "en": "in the end",
+        "ru": "в конце концов, в итоге"
+      }
+    },
+    {
+      "id": "s11_66",
+      "grade": 11,
+      "section": 0,
+      "before": {
+        "en": "reflect on",
+        "ru": "отражаться на, бросать тень на"
+      },
+      "after": {
+        "en": "reflect on",
+        "ru": "размышлять о; отражаться на репутации"
+      }
+    },
+    {
+      "id": "s11_591",
+      "grade": 11,
+      "section": 16,
+      "before": {
+        "en": "deny",
+        "ru": "не допускать, препятствовать"
+      },
+      "after": {
+        "en": "deny",
+        "ru": "отказывать в чём-либо; отрицать"
+      }
+    },
+    {
+      "id": "s11_752",
+      "grade": 11,
+      "section": 21,
+      "before": {
+        "en": "deny",
+        "ru": "препятствовать, не допускать"
+      },
+      "after": {
+        "en": "deny",
+        "ru": "отказывать в чём-либо; отрицать"
+      }
+    },
+    {
+      "id": "s11_770",
+      "grade": 11,
+      "section": 22,
+      "before": {
+        "en": "ground",
+        "ru": "гуща (кофейная)"
+      },
+      "after": {
+        "en": "ground",
+        "ru": "кофейная гуща (обычно во множественном числе: grounds)"
+      }
+    },
+    {
+      "id": "s11_804",
+      "grade": 11,
+      "section": 24,
+      "before": {
+        "en": "blow",
+        "ru": "прочищать нос, сморкаться"
+      },
+      "after": {
+        "en": "blow",
+        "ru": "дуть; сморкаться (blow one’s nose)"
+      }
+    },
+    {
+      "id": "s11_852",
+      "grade": 11,
+      "section": 25,
+      "before": {
+        "en": "lawn",
+        "ru": "луг, лужайка"
+      },
+      "after": {
+        "en": "lawn",
+        "ru": "газон, лужайка"
+      }
+    },
+    {
+      "id": "s11_894",
+      "grade": 11,
+      "section": 26,
+      "before": {
+        "en": "track out",
+        "ru": "выслеживать"
+      },
+      "after": {
+        "en": "track down",
+        "ru": "разыскивать, выслеживать"
+      }
+    },
+    {
+      "id": "s11_1037",
+      "grade": 11,
+      "section": 31,
+      "before": {
+        "en": "bow",
+        "ru": "лук (для стрельбы)"
+      },
+      "after": {
+        "en": "bow",
+        "ru": "поклон; лук (оружие)"
+      }
+    },
+    {
+      "id": "s11_1456",
+      "grade": 11,
+      "section": 48,
+      "before": {
+        "en": "disabled",
+        "ru": "с ограниченными возможностями, нетрудоспособный"
+      },
+      "after": {
+        "en": "disabled",
+        "ru": "имеющий инвалидность, с инвалидностью"
+      }
+    },
+    {
+      "id": "s11_1481",
+      "grade": 11,
+      "section": 49,
+      "before": {
+        "en": "gymnasium",
+        "ru": "тренажерный зал"
+      },
+      "after": {
+        "en": "gymnasium",
+        "ru": "гимнастический зал, спортивный зал"
+      }
+    },
+    {
+      "id": "s11_1561",
+      "grade": 11,
+      "section": 52,
+      "before": {
+        "en": "flake",
+        "ru": "хлопья; снежинка"
+      },
+      "after": {
+        "en": "flake",
+        "ru": "хлопья, чешуйка; снежинка"
+      }
+    },
+    {
+      "id": "s11_1634",
+      "grade": 11,
+      "section": 54,
+      "before": {
+        "en": "convention",
+        "ru": "собрание, съезд"
+      },
+      "after": {
+        "en": "convention",
+        "ru": "обычай, общепринятая норма; съезд, собрание"
+      }
+    },
+    {
+      "id": "s11_1645",
+      "grade": 11,
+      "section": 54,
+      "before": {
+        "en": "valued",
+        "ru": "ценный"
+      },
+      "after": {
+        "en": "valued",
+        "ru": "ценимый, уважаемый"
+      }
+    }
+  ],
+  "removed": [
+    {
+      "grade": 5,
+      "section": 9,
+      "en": "Module 2d",
+      "ru": "Culture Corner",
+      "id": "s5_289",
+      "reason": "Заголовок раздела был импортирован как слово"
+    },
+    {
+      "grade": 5,
+      "section": 14,
+      "en": "Module 3d",
+      "ru": "Culture corner",
+      "id": "s5_399",
+      "reason": "Заголовок раздела был импортирован как слово"
+    },
+    {
+      "grade": 5,
+      "section": 19,
+      "en": "Module 4d",
+      "ru": "Culture corner",
+      "id": "s5_524",
+      "reason": "Заголовок раздела был импортирован как слово"
+    },
+    {
+      "grade": 5,
+      "section": 24,
+      "en": "Module 5d",
+      "ru": "Culture corner",
+      "id": "s5_656",
+      "reason": "Заголовок раздела был импортирован как слово"
+    },
+    {
+      "grade": 5,
+      "section": 29,
+      "en": "Module 6d",
+      "ru": "Culture corner",
+      "id": "s5_801",
+      "reason": "Заголовок раздела был импортирован как слово"
+    },
+    {
+      "grade": 5,
+      "section": 34,
+      "en": "Module 7d",
+      "ru": "Culture corner",
+      "id": "s5_961",
+      "reason": "Заголовок раздела был импортирован как слово"
+    },
+    {
+      "grade": 5,
+      "section": 39,
+      "en": "Module 8d",
+      "ru": "Culture corner",
+      "id": "s5_1095",
+      "reason": "Заголовок раздела был импортирован как слово"
+    },
+    {
+      "grade": 5,
+      "section": 44,
+      "en": "Module 9d",
+      "ru": "Culture corner",
+      "id": "s5_1201",
+      "reason": "Заголовок раздела был импортирован как слово"
+    },
+    {
+      "grade": 5,
+      "section": 49,
+      "en": "Module 10d",
+      "ru": "Culture corner",
+      "id": "s5_1310",
+      "reason": "Заголовок раздела был импортирован как слово"
+    },
+    {
+      "grade": 10,
+      "section": 68,
+      "en": "beautiful at",
+      "ru": "красивый в",
+      "id": "s10_2243",
+      "reason": "Несуществующая модель управления beautiful at; без исходного контекста не заменяем выдуманной фразой"
+    }
+  ],
+  "added": [
+    {
+      "grade": 5,
+      "section": 22,
+      "word": {
+        "en": "cobra",
+        "ru": "кобра",
+        "id": "s5_review_20261208_cobra"
+      }
+    },
+    {
+      "grade": 5,
+      "section": 35,
+      "word": {
+        "en": "You’re welcome",
+        "ru": "Пожалуйста (ответ на благодарность)",
+        "id": "s5_review_20261208_welcome"
+      }
+    }
+  ],
+  "moves": [
+    {
+      "id": "w114",
+      "grade": 2,
+      "fromSection": 11,
+      "toSection": 11,
+      "fromModule": "Module 2",
+      "toModule": "Module 1"
+    },
+    {
+      "id": "w115",
+      "grade": 2,
+      "fromSection": 11,
+      "toSection": 11,
+      "fromModule": "Module 2",
+      "toModule": "Module 1"
+    },
+    {
+      "id": "w116",
+      "grade": 2,
+      "fromSection": 11,
+      "toSection": 11,
+      "fromModule": "Module 2",
+      "toModule": "Module 1"
+    },
+    {
+      "id": "w117",
+      "grade": 2,
+      "fromSection": 11,
+      "toSection": 11,
+      "fromModule": "Module 2",
+      "toModule": "Module 1"
+    },
+    {
+      "id": "w118",
+      "grade": 2,
+      "fromSection": 11,
+      "toSection": 11,
+      "fromModule": "Module 2",
+      "toModule": "Module 1"
+    },
+    {
+      "id": "w119",
+      "grade": 2,
+      "fromSection": 11,
+      "toSection": 11,
+      "fromModule": "Module 2",
+      "toModule": "Module 1"
+    },
+    {
+      "id": "w120",
+      "grade": 2,
+      "fromSection": 11,
+      "toSection": 11,
+      "fromModule": "Module 2",
+      "toModule": "Module 1"
+    },
+    {
+      "id": "w123",
+      "grade": 2,
+      "fromSection": 14,
+      "toSection": 14,
+      "fromModule": "Module 2",
+      "toModule": "Module 1"
+    },
+    {
+      "id": "w124",
+      "grade": 2,
+      "fromSection": 14,
+      "toSection": 14,
+      "fromModule": "Module 2",
+      "toModule": "Module 1"
+    },
+    {
+      "id": "w125",
+      "grade": 2,
+      "fromSection": 14,
+      "toSection": 14,
+      "fromModule": "Module 2",
+      "toModule": "Module 1"
+    },
+    {
+      "id": "w126",
+      "grade": 2,
+      "fromSection": 14,
+      "toSection": 14,
+      "fromModule": "Module 2",
+      "toModule": "Module 1"
+    },
+    {
+      "id": "w127",
+      "grade": 2,
+      "fromSection": 14,
+      "toSection": 14,
+      "fromModule": "Module 2",
+      "toModule": "Module 1"
+    },
+    {
+      "id": "w128",
+      "grade": 2,
+      "fromSection": 14,
+      "toSection": 14,
+      "fromModule": "Module 2",
+      "toModule": "Module 1"
+    },
+    {
+      "id": "s2_20261111_28_0",
+      "grade": 2,
+      "fromSection": 28,
+      "toSection": 28,
+      "fromModule": "Module 5",
+      "toModule": "Module 3"
+    },
+    {
+      "id": "s2_20261111_28_1",
+      "grade": 2,
+      "fromSection": 28,
+      "toSection": 28,
+      "fromModule": "Module 5",
+      "toModule": "Module 3"
+    },
+    {
+      "id": "s2_20261111_29_0",
+      "grade": 2,
+      "fromSection": 29,
+      "toSection": 29,
+      "fromModule": "Module 5",
+      "toModule": "Module 4"
+    },
+    {
+      "id": "s2_20261111_29_1",
+      "grade": 2,
+      "fromSection": 29,
+      "toSection": 29,
+      "fromModule": "Module 5",
+      "toModule": "Module 4"
+    },
+    {
+      "id": "s2_20261111_29_2",
+      "grade": 2,
+      "fromSection": 29,
+      "toSection": 29,
+      "fromModule": "Module 5",
+      "toModule": "Module 4"
+    },
+    {
+      "id": "s2_20261111_29_3",
+      "grade": 2,
+      "fromSection": 29,
+      "toSection": 29,
+      "fromModule": "Module 5",
+      "toModule": "Module 4"
+    },
+    {
+      "id": "s2_20261111_29_4",
+      "grade": 2,
+      "fromSection": 29,
+      "toSection": 29,
+      "fromModule": "Module 5",
+      "toModule": "Module 4"
+    },
+    {
+      "id": "s2_20261111_29_5",
+      "grade": 2,
+      "fromSection": 29,
+      "toSection": 29,
+      "fromModule": "Module 5",
+      "toModule": "Module 4"
+    },
+    {
+      "id": "w233",
+      "grade": 2,
+      "fromSection": 32,
+      "toSection": 32,
+      "fromModule": "Module 5",
+      "toModule": "Module 3"
+    },
+    {
+      "id": "w234",
+      "grade": 2,
+      "fromSection": 32,
+      "toSection": 32,
+      "fromModule": "Module 5",
+      "toModule": "Module 3"
+    },
+    {
+      "id": "w235",
+      "grade": 2,
+      "fromSection": 32,
+      "toSection": 32,
+      "fromModule": "Module 5",
+      "toModule": "Module 3"
+    },
+    {
+      "id": "s2_extra_1",
+      "grade": 2,
+      "fromSection": 33,
+      "toSection": 33,
+      "fromModule": "Module 5",
+      "toModule": "Module 4"
+    },
+    {
+      "id": "s2_extra_2",
+      "grade": 2,
+      "fromSection": 33,
+      "toSection": 33,
+      "fromModule": "Module 5",
+      "toModule": "Module 4"
+    },
+    {
+      "id": "s2_extra_3",
+      "grade": 2,
+      "fromSection": 33,
+      "toSection": 33,
+      "fromModule": "Module 5",
+      "toModule": "Module 4"
+    },
+    {
+      "id": "s2_extra_4",
+      "grade": 2,
+      "fromSection": 33,
+      "toSection": 33,
+      "fromModule": "Module 5",
+      "toModule": "Module 4"
+    },
+    {
+      "id": "w403",
+      "grade": 3,
+      "fromSection": 15,
+      "toSection": 15,
+      "fromModule": "Module 4",
+      "toModule": "Module 1"
+    },
+    {
+      "id": "w404",
+      "grade": 3,
+      "fromSection": 15,
+      "toSection": 15,
+      "fromModule": "Module 4",
+      "toModule": "Module 1"
+    },
+    {
+      "id": "w405",
+      "grade": 3,
+      "fromSection": 15,
+      "toSection": 15,
+      "fromModule": "Module 4",
+      "toModule": "Module 1"
+    },
+    {
+      "id": "w406",
+      "grade": 3,
+      "fromSection": 15,
+      "toSection": 15,
+      "fromModule": "Module 4",
+      "toModule": "Module 1"
+    },
+    {
+      "id": "w407",
+      "grade": 3,
+      "fromSection": 15,
+      "toSection": 15,
+      "fromModule": "Module 4",
+      "toModule": "Module 1"
+    },
+    {
+      "id": "w408",
+      "grade": 3,
+      "fromSection": 15,
+      "toSection": 15,
+      "fromModule": "Module 4",
+      "toModule": "Module 1"
+    },
+    {
+      "id": "w409",
+      "grade": 3,
+      "fromSection": 16,
+      "toSection": 16,
+      "fromModule": "Module 4",
+      "toModule": "Module 2"
+    },
+    {
+      "id": "w410",
+      "grade": 3,
+      "fromSection": 17,
+      "toSection": 17,
+      "fromModule": "Module 4",
+      "toModule": "Module 3"
+    },
+    {
+      "id": "w411",
+      "grade": 3,
+      "fromSection": 17,
+      "toSection": 17,
+      "fromModule": "Module 4",
+      "toModule": "Module 3"
+    },
+    {
+      "id": "w412",
+      "grade": 3,
+      "fromSection": 17,
+      "toSection": 17,
+      "fromModule": "Module 4",
+      "toModule": "Module 3"
+    },
+    {
+      "id": "w413",
+      "grade": 3,
+      "fromSection": 17,
+      "toSection": 17,
+      "fromModule": "Module 4",
+      "toModule": "Module 3"
+    },
+    {
+      "id": "w421",
+      "grade": 3,
+      "fromSection": 20,
+      "toSection": 20,
+      "fromModule": "Module 4",
+      "toModule": "Module 1"
+    },
+    {
+      "id": "w422",
+      "grade": 3,
+      "fromSection": 20,
+      "toSection": 20,
+      "fromModule": "Module 4",
+      "toModule": "Module 1"
+    },
+    {
+      "id": "w423",
+      "grade": 3,
+      "fromSection": 20,
+      "toSection": 20,
+      "fromModule": "Module 4",
+      "toModule": "Module 1"
+    },
+    {
+      "id": "w424",
+      "grade": 3,
+      "fromSection": 20,
+      "toSection": 20,
+      "fromModule": "Module 4",
+      "toModule": "Module 1"
+    },
+    {
+      "id": "w425",
+      "grade": 3,
+      "fromSection": 20,
+      "toSection": 20,
+      "fromModule": "Module 4",
+      "toModule": "Module 1"
+    },
+    {
+      "id": "w426",
+      "grade": 3,
+      "fromSection": 20,
+      "toSection": 20,
+      "fromModule": "Module 4",
+      "toModule": "Module 1"
+    },
+    {
+      "id": "w427",
+      "grade": 3,
+      "fromSection": 20,
+      "toSection": 20,
+      "fromModule": "Module 4",
+      "toModule": "Module 1"
+    },
+    {
+      "id": "w428",
+      "grade": 3,
+      "fromSection": 20,
+      "toSection": 20,
+      "fromModule": "Module 4",
+      "toModule": "Module 1"
+    },
+    {
+      "id": "w429",
+      "grade": 3,
+      "fromSection": 20,
+      "toSection": 20,
+      "fromModule": "Module 4",
+      "toModule": "Module 1"
+    },
+    {
+      "id": "w430",
+      "grade": 3,
+      "fromSection": 20,
+      "toSection": 20,
+      "fromModule": "Module 4",
+      "toModule": "Module 1"
+    },
+    {
+      "id": "w431",
+      "grade": 3,
+      "fromSection": 20,
+      "toSection": 20,
+      "fromModule": "Module 4",
+      "toModule": "Module 1"
+    },
+    {
+      "id": "w432",
+      "grade": 3,
+      "fromSection": 20,
+      "toSection": 20,
+      "fromModule": "Module 4",
+      "toModule": "Module 1"
+    },
+    {
+      "id": "w433",
+      "grade": 3,
+      "fromSection": 21,
+      "toSection": 21,
+      "fromModule": "Module 4",
+      "toModule": "Module 2"
+    },
+    {
+      "id": "w434",
+      "grade": 3,
+      "fromSection": 21,
+      "toSection": 21,
+      "fromModule": "Module 4",
+      "toModule": "Module 2"
+    },
+    {
+      "id": "w435",
+      "grade": 3,
+      "fromSection": 21,
+      "toSection": 21,
+      "fromModule": "Module 4",
+      "toModule": "Module 2"
+    },
+    {
+      "id": "w436",
+      "grade": 3,
+      "fromSection": 21,
+      "toSection": 21,
+      "fromModule": "Module 4",
+      "toModule": "Module 2"
+    },
+    {
+      "id": "w437",
+      "grade": 3,
+      "fromSection": 22,
+      "toSection": 22,
+      "fromModule": "Module 4",
+      "toModule": "Module 3"
+    },
+    {
+      "id": "w438",
+      "grade": 3,
+      "fromSection": 22,
+      "toSection": 22,
+      "fromModule": "Module 4",
+      "toModule": "Module 3"
+    },
+    {
+      "id": "w439",
+      "grade": 3,
+      "fromSection": 22,
+      "toSection": 22,
+      "fromModule": "Module 4",
+      "toModule": "Module 3"
+    },
+    {
+      "id": "w440",
+      "grade": 3,
+      "fromSection": 22,
+      "toSection": 22,
+      "fromModule": "Module 4",
+      "toModule": "Module 3"
+    },
+    {
+      "id": "w441",
+      "grade": 3,
+      "fromSection": 22,
+      "toSection": 22,
+      "fromModule": "Module 4",
+      "toModule": "Module 3"
+    },
+    {
+      "id": "w442",
+      "grade": 3,
+      "fromSection": 22,
+      "toSection": 22,
+      "fromModule": "Module 4",
+      "toModule": "Module 3"
+    },
+    {
+      "id": "w830",
+      "grade": 4,
+      "fromSection": 11,
+      "toSection": 11,
+      "fromModule": "Module 4",
+      "toModule": "Module 1"
+    },
+    {
+      "id": "w831",
+      "grade": 4,
+      "fromSection": 12,
+      "toSection": 12,
+      "fromModule": "Module 4",
+      "toModule": "Module 2"
+    },
+    {
+      "id": "w832",
+      "grade": 4,
+      "fromSection": 12,
+      "toSection": 12,
+      "fromModule": "Module 4",
+      "toModule": "Module 2"
+    },
+    {
+      "id": "w833",
+      "grade": 4,
+      "fromSection": 12,
+      "toSection": 12,
+      "fromModule": "Module 4",
+      "toModule": "Module 2"
+    },
+    {
+      "id": "w834",
+      "grade": 4,
+      "fromSection": 13,
+      "toSection": 13,
+      "fromModule": "Module 4",
+      "toModule": "Module 3"
+    },
+    {
+      "id": "w835",
+      "grade": 4,
+      "fromSection": 13,
+      "toSection": 13,
+      "fromModule": "Module 4",
+      "toModule": "Module 3"
+    },
+    {
+      "id": "w836",
+      "grade": 4,
+      "fromSection": 13,
+      "toSection": 13,
+      "fromModule": "Module 4",
+      "toModule": "Module 3"
+    },
+    {
+      "id": "w837",
+      "grade": 4,
+      "fromSection": 13,
+      "toSection": 13,
+      "fromModule": "Module 4",
+      "toModule": "Module 3"
+    },
+    {
+      "id": "w838",
+      "grade": 4,
+      "fromSection": 13,
+      "toSection": 13,
+      "fromModule": "Module 4",
+      "toModule": "Module 3"
+    },
+    {
+      "id": "w839",
+      "grade": 4,
+      "fromSection": 13,
+      "toSection": 13,
+      "fromModule": "Module 4",
+      "toModule": "Module 3"
+    },
+    {
+      "id": "w840",
+      "grade": 4,
+      "fromSection": 13,
+      "toSection": 13,
+      "fromModule": "Module 4",
+      "toModule": "Module 3"
+    },
+    {
+      "id": "w841",
+      "grade": 4,
+      "fromSection": 13,
+      "toSection": 13,
+      "fromModule": "Module 4",
+      "toModule": "Module 3"
+    },
+    {
+      "id": "w842",
+      "grade": 4,
+      "fromSection": 13,
+      "toSection": 13,
+      "fromModule": "Module 4",
+      "toModule": "Module 3"
+    },
+    {
+      "id": "w855",
+      "grade": 4,
+      "fromSection": 18,
+      "toSection": 18,
+      "fromModule": "Module 4",
+      "toModule": "Module 1"
+    },
+    {
+      "id": "w856",
+      "grade": 4,
+      "fromSection": 18,
+      "toSection": 18,
+      "fromModule": "Module 4",
+      "toModule": "Module 1"
+    },
+    {
+      "id": "w857",
+      "grade": 4,
+      "fromSection": 18,
+      "toSection": 18,
+      "fromModule": "Module 4",
+      "toModule": "Module 1"
+    },
+    {
+      "id": "w858",
+      "grade": 4,
+      "fromSection": 18,
+      "toSection": 18,
+      "fromModule": "Module 4",
+      "toModule": "Module 1"
+    },
+    {
+      "id": "w859",
+      "grade": 4,
+      "fromSection": 19,
+      "toSection": 19,
+      "fromModule": "Module 4",
+      "toModule": "Module 2"
+    },
+    {
+      "id": "w860",
+      "grade": 4,
+      "fromSection": 19,
+      "toSection": 19,
+      "fromModule": "Module 4",
+      "toModule": "Module 2"
+    },
+    {
+      "id": "s4_extra_31",
+      "grade": 4,
+      "fromSection": 19,
+      "toSection": 19,
+      "fromModule": "Module 4",
+      "toModule": "Module 2"
+    },
+    {
+      "id": "w927",
+      "grade": 4,
+      "fromSection": 27,
+      "toSection": 27,
+      "fromModule": "Module 8",
+      "toModule": "Module 5"
+    },
+    {
+      "id": "w928",
+      "grade": 4,
+      "fromSection": 27,
+      "toSection": 27,
+      "fromModule": "Module 8",
+      "toModule": "Module 5"
+    },
+    {
+      "id": "w929",
+      "grade": 4,
+      "fromSection": 27,
+      "toSection": 27,
+      "fromModule": "Module 8",
+      "toModule": "Module 5"
+    },
+    {
+      "id": "w930",
+      "grade": 4,
+      "fromSection": 27,
+      "toSection": 27,
+      "fromModule": "Module 8",
+      "toModule": "Module 5"
+    },
+    {
+      "id": "w931",
+      "grade": 4,
+      "fromSection": 27,
+      "toSection": 27,
+      "fromModule": "Module 8",
+      "toModule": "Module 5"
+    },
+    {
+      "id": "w932",
+      "grade": 4,
+      "fromSection": 27,
+      "toSection": 27,
+      "fromModule": "Module 8",
+      "toModule": "Module 5"
+    },
+    {
+      "id": "w933",
+      "grade": 4,
+      "fromSection": 27,
+      "toSection": 27,
+      "fromModule": "Module 8",
+      "toModule": "Module 5"
+    },
+    {
+      "id": "w923",
+      "grade": 4,
+      "fromSection": 25,
+      "toSection": 31,
+      "fromModule": "Module 5",
+      "toModule": "Module 7"
+    },
+    {
+      "id": "w926",
+      "grade": 4,
+      "fromSection": 26,
+      "toSection": 31,
+      "fromModule": "Module 5",
+      "toModule": "Module 7"
+    },
+    {
+      "id": "w947",
+      "grade": 4,
+      "fromSection": 32,
+      "toSection": 32,
+      "fromModule": "Module 7",
+      "toModule": "Module 8"
+    },
+    {
+      "id": "w948",
+      "grade": 4,
+      "fromSection": 32,
+      "toSection": 32,
+      "fromModule": "Module 7",
+      "toModule": "Module 8"
+    },
+    {
+      "id": "w949",
+      "grade": 4,
+      "fromSection": 32,
+      "toSection": 32,
+      "fromModule": "Module 7",
+      "toModule": "Module 8"
+    },
+    {
+      "id": "w950",
+      "grade": 4,
+      "fromSection": 32,
+      "toSection": 32,
+      "fromModule": "Module 7",
+      "toModule": "Module 8"
+    },
+    {
+      "id": "w951",
+      "grade": 4,
+      "fromSection": 33,
+      "toSection": 33,
+      "fromModule": "Module 7",
+      "toModule": "Module 8"
+    },
+    {
+      "id": "w952",
+      "grade": 4,
+      "fromSection": 33,
+      "toSection": 33,
+      "fromModule": "Module 7",
+      "toModule": "Module 8"
+    },
+    {
+      "id": "w953",
+      "grade": 4,
+      "fromSection": 33,
+      "toSection": 33,
+      "fromModule": "Module 7",
+      "toModule": "Module 8"
+    },
+    {
+      "id": "w954",
+      "grade": 4,
+      "fromSection": 33,
+      "toSection": 33,
+      "fromModule": "Module 7",
+      "toModule": "Module 8"
+    },
+    {
+      "id": "w955",
+      "grade": 4,
+      "fromSection": 33,
+      "toSection": 33,
+      "fromModule": "Module 7",
+      "toModule": "Module 8"
+    },
+    {
+      "id": "w956",
+      "grade": 4,
+      "fromSection": 33,
+      "toSection": 33,
+      "fromModule": "Module 7",
+      "toModule": "Module 8"
+    },
+    {
+      "id": "w957",
+      "grade": 4,
+      "fromSection": 33,
+      "toSection": 33,
+      "fromModule": "Module 7",
+      "toModule": "Module 8"
+    },
+    {
+      "id": "w958",
+      "grade": 4,
+      "fromSection": 33,
+      "toSection": 33,
+      "fromModule": "Module 7",
+      "toModule": "Module 8"
+    },
+    {
+      "id": "w959",
+      "grade": 4,
+      "fromSection": 33,
+      "toSection": 33,
+      "fromModule": "Module 7",
+      "toModule": "Module 8"
+    },
+    {
+      "id": "w960",
+      "grade": 4,
+      "fromSection": 33,
+      "toSection": 33,
+      "fromModule": "Module 7",
+      "toModule": "Module 8"
+    },
+    {
+      "id": "w961",
+      "grade": 4,
+      "fromSection": 34,
+      "toSection": 34,
+      "fromModule": "Module 7",
+      "toModule": "Module 8"
+    },
+    {
+      "id": "w962",
+      "grade": 4,
+      "fromSection": 34,
+      "toSection": 34,
+      "fromModule": "Module 7",
+      "toModule": "Module 8"
+    },
+    {
+      "id": "w963",
+      "grade": 4,
+      "fromSection": 34,
+      "toSection": 34,
+      "fromModule": "Module 7",
+      "toModule": "Module 8"
+    },
+    {
+      "id": "w964",
+      "grade": 4,
+      "fromSection": 34,
+      "toSection": 34,
+      "fromModule": "Module 7",
+      "toModule": "Module 8"
+    },
+    {
+      "id": "w965",
+      "grade": 4,
+      "fromSection": 34,
+      "toSection": 34,
+      "fromModule": "Module 7",
+      "toModule": "Module 8"
+    },
+    {
+      "id": "w966",
+      "grade": 4,
+      "fromSection": 34,
+      "toSection": 34,
+      "fromModule": "Module 7",
+      "toModule": "Module 8"
+    },
+    {
+      "id": "w967",
+      "grade": 4,
+      "fromSection": 34,
+      "toSection": 34,
+      "fromModule": "Module 7",
+      "toModule": "Module 8"
+    },
+    {
+      "id": "w968",
+      "grade": 4,
+      "fromSection": 34,
+      "toSection": 34,
+      "fromModule": "Module 7",
+      "toModule": "Module 8"
+    },
+    {
+      "id": "w969",
+      "grade": 4,
+      "fromSection": 34,
+      "toSection": 34,
+      "fromModule": "Module 7",
+      "toModule": "Module 8"
+    },
+    {
+      "id": "w970",
+      "grade": 4,
+      "fromSection": 34,
+      "toSection": 34,
+      "fromModule": "Module 7",
+      "toModule": "Module 8"
+    },
+    {
+      "id": "w971",
+      "grade": 4,
+      "fromSection": 34,
+      "toSection": 34,
+      "fromModule": "Module 7",
+      "toModule": "Module 8"
+    },
+    {
+      "id": "w972",
+      "grade": 4,
+      "fromSection": 34,
+      "toSection": 34,
+      "fromModule": "Module 7",
+      "toModule": "Module 8"
+    },
+    {
+      "id": "w973",
+      "grade": 4,
+      "fromSection": 34,
+      "toSection": 34,
+      "fromModule": "Module 7",
+      "toModule": "Module 8"
+    },
+    {
+      "id": "w974",
+      "grade": 4,
+      "fromSection": 34,
+      "toSection": 34,
+      "fromModule": "Module 7",
+      "toModule": "Module 8"
+    },
+    {
+      "id": "w975",
+      "grade": 4,
+      "fromSection": 34,
+      "toSection": 34,
+      "fromModule": "Module 7",
+      "toModule": "Module 8"
+    },
+    {
+      "id": "w976",
+      "grade": 4,
+      "fromSection": 34,
+      "toSection": 34,
+      "fromModule": "Module 7",
+      "toModule": "Module 8"
+    },
+    {
+      "id": "w977",
+      "grade": 4,
+      "fromSection": 34,
+      "toSection": 34,
+      "fromModule": "Module 7",
+      "toModule": "Module 8"
+    },
+    {
+      "id": "w978",
+      "grade": 4,
+      "fromSection": 34,
+      "toSection": 34,
+      "fromModule": "Module 7",
+      "toModule": "Module 8"
+    },
+    {
+      "id": "w979",
+      "grade": 4,
+      "fromSection": 34,
+      "toSection": 34,
+      "fromModule": "Module 7",
+      "toModule": "Module 8"
+    },
+    {
+      "id": "w980",
+      "grade": 4,
+      "fromSection": 34,
+      "toSection": 34,
+      "fromModule": "Module 7",
+      "toModule": "Module 8"
+    },
+    {
+      "id": "w981",
+      "grade": 4,
+      "fromSection": 34,
+      "toSection": 34,
+      "fromModule": "Module 7",
+      "toModule": "Module 8"
+    },
+    {
+      "id": "w982",
+      "grade": 4,
+      "fromSection": 34,
+      "toSection": 34,
+      "fromModule": "Module 7",
+      "toModule": "Module 8"
+    },
+    {
+      "id": "w983",
+      "grade": 4,
+      "fromSection": 34,
+      "toSection": 34,
+      "fromModule": "Module 7",
+      "toModule": "Module 8"
+    },
+    {
+      "id": "w984",
+      "grade": 4,
+      "fromSection": 34,
+      "toSection": 34,
+      "fromModule": "Module 7",
+      "toModule": "Module 8"
+    },
+    {
+      "id": "w985",
+      "grade": 4,
+      "fromSection": 34,
+      "toSection": 34,
+      "fromModule": "Module 7",
+      "toModule": "Module 8"
+    },
+    {
+      "id": "w986",
+      "grade": 4,
+      "fromSection": 34,
+      "toSection": 34,
+      "fromModule": "Module 7",
+      "toModule": "Module 8"
+    },
+    {
+      "id": "w987",
+      "grade": 4,
+      "fromSection": 36,
+      "toSection": 36,
+      "fromModule": "Module 7",
+      "toModule": "Module 5"
+    },
+    {
+      "id": "w988",
+      "grade": 4,
+      "fromSection": 36,
+      "toSection": 36,
+      "fromModule": "Module 7",
+      "toModule": "Module 5"
+    },
+    {
+      "id": "w989",
+      "grade": 4,
+      "fromSection": 36,
+      "toSection": 36,
+      "fromModule": "Module 7",
+      "toModule": "Module 5"
+    },
+    {
+      "id": "w990",
+      "grade": 4,
+      "fromSection": 37,
+      "toSection": 37,
+      "fromModule": "Module 7",
+      "toModule": "Module 6"
+    },
+    {
+      "id": "w991",
+      "grade": 4,
+      "fromSection": 37,
+      "toSection": 37,
+      "fromModule": "Module 7",
+      "toModule": "Module 6"
+    },
+    {
+      "id": "w992",
+      "grade": 4,
+      "fromSection": 37,
+      "toSection": 37,
+      "fromModule": "Module 7",
+      "toModule": "Module 6"
+    },
+    {
+      "id": "w999",
+      "grade": 4,
+      "fromSection": 39,
+      "toSection": 39,
+      "fromModule": "Module 7",
+      "toModule": "Module 8"
+    },
+    {
+      "id": "w1000",
+      "grade": 4,
+      "fromSection": 39,
+      "toSection": 39,
+      "fromModule": "Module 7",
+      "toModule": "Module 8"
+    },
+    {
+      "id": "w1001",
+      "grade": 4,
+      "fromSection": 40,
+      "toSection": 40,
+      "fromModule": "Module 7",
+      "toModule": "Module 8"
+    },
+    {
+      "id": "w1002",
+      "grade": 4,
+      "fromSection": 40,
+      "toSection": 40,
+      "fromModule": "Module 7",
+      "toModule": "Module 8"
+    },
+    {
+      "id": "w1003",
+      "grade": 4,
+      "fromSection": 40,
+      "toSection": 40,
+      "fromModule": "Module 7",
+      "toModule": "Module 8"
+    },
+    {
+      "id": "w1004",
+      "grade": 4,
+      "fromSection": 40,
+      "toSection": 40,
+      "fromModule": "Module 7",
+      "toModule": "Module 8"
+    },
+    {
+      "id": "w1005",
+      "grade": 4,
+      "fromSection": 40,
+      "toSection": 40,
+      "fromModule": "Module 7",
+      "toModule": "Module 8"
+    },
+    {
+      "id": "w1006",
+      "grade": 4,
+      "fromSection": 40,
+      "toSection": 40,
+      "fromModule": "Module 7",
+      "toModule": "Module 8"
+    },
+    {
+      "id": "w1007",
+      "grade": 4,
+      "fromSection": 40,
+      "toSection": 40,
+      "fromModule": "Module 7",
+      "toModule": "Module 8"
+    },
+    {
+      "id": "w1008",
+      "grade": 4,
+      "fromSection": 40,
+      "toSection": 40,
+      "fromModule": "Module 7",
+      "toModule": "Module 8"
+    },
+    {
+      "id": "w1009",
+      "grade": 4,
+      "fromSection": 40,
+      "toSection": 40,
+      "fromModule": "Module 7",
+      "toModule": "Module 8"
+    },
+    {
+      "id": "w1010",
+      "grade": 4,
+      "fromSection": 41,
+      "toSection": 41,
+      "fromModule": "Module 7",
+      "toModule": "Module 8"
+    },
+    {
+      "id": "w1011",
+      "grade": 4,
+      "fromSection": 41,
+      "toSection": 41,
+      "fromModule": "Module 7",
+      "toModule": "Module 8"
+    },
+    {
+      "id": "w1012",
+      "grade": 4,
+      "fromSection": 43,
+      "toSection": 43,
+      "fromModule": "Module 7",
+      "toModule": "Module 5"
+    },
+    {
+      "id": "w1013",
+      "grade": 4,
+      "fromSection": 43,
+      "toSection": 43,
+      "fromModule": "Module 7",
+      "toModule": "Module 5"
+    },
+    {
+      "id": "w1014",
+      "grade": 4,
+      "fromSection": 43,
+      "toSection": 43,
+      "fromModule": "Module 7",
+      "toModule": "Module 5"
+    },
+    {
+      "id": "w1015",
+      "grade": 4,
+      "fromSection": 43,
+      "toSection": 43,
+      "fromModule": "Module 7",
+      "toModule": "Module 5"
+    },
+    {
+      "id": "w1016",
+      "grade": 4,
+      "fromSection": 43,
+      "toSection": 43,
+      "fromModule": "Module 7",
+      "toModule": "Module 5"
+    },
+    {
+      "id": "w1017",
+      "grade": 4,
+      "fromSection": 43,
+      "toSection": 43,
+      "fromModule": "Module 7",
+      "toModule": "Module 5"
+    },
+    {
+      "id": "w1018",
+      "grade": 4,
+      "fromSection": 44,
+      "toSection": 44,
+      "fromModule": "Module 7",
+      "toModule": "Module 6"
+    },
+    {
+      "id": "w1019",
+      "grade": 4,
+      "fromSection": 44,
+      "toSection": 44,
+      "fromModule": "Module 7",
+      "toModule": "Module 6"
+    },
+    {
+      "id": "w1020",
+      "grade": 4,
+      "fromSection": 44,
+      "toSection": 44,
+      "fromModule": "Module 7",
+      "toModule": "Module 6"
+    },
+    {
+      "id": "w1021",
+      "grade": 4,
+      "fromSection": 44,
+      "toSection": 44,
+      "fromModule": "Module 7",
+      "toModule": "Module 6"
+    },
+    {
+      "id": "w1025",
+      "grade": 4,
+      "fromSection": 46,
+      "toSection": 46,
+      "fromModule": "Module 7",
+      "toModule": "Module 8"
+    },
+    {
+      "id": "w1026",
+      "grade": 4,
+      "fromSection": 46,
+      "toSection": 46,
+      "fromModule": "Module 7",
+      "toModule": "Module 8"
+    },
+    {
+      "id": "w1027",
+      "grade": 4,
+      "fromSection": 47,
+      "toSection": 47,
+      "fromModule": "Module 7",
+      "toModule": "Module 8"
+    },
+    {
+      "id": "w1028",
+      "grade": 4,
+      "fromSection": 47,
+      "toSection": 47,
+      "fromModule": "Module 7",
+      "toModule": "Module 8"
+    },
+    {
+      "id": "w1029",
+      "grade": 4,
+      "fromSection": 47,
+      "toSection": 47,
+      "fromModule": "Module 7",
+      "toModule": "Module 8"
+    },
+    {
+      "id": "w1030",
+      "grade": 4,
+      "fromSection": 47,
+      "toSection": 47,
+      "fromModule": "Module 7",
+      "toModule": "Module 8"
+    },
+    {
+      "id": "w1031",
+      "grade": 4,
+      "fromSection": 47,
+      "toSection": 47,
+      "fromModule": "Module 7",
+      "toModule": "Module 8"
+    },
+    {
+      "id": "w1032",
+      "grade": 4,
+      "fromSection": 47,
+      "toSection": 47,
+      "fromModule": "Module 7",
+      "toModule": "Module 8"
+    },
+    {
+      "id": "w1033",
+      "grade": 4,
+      "fromSection": 47,
+      "toSection": 47,
+      "fromModule": "Module 7",
+      "toModule": "Module 8"
+    },
+    {
+      "id": "w1034",
+      "grade": 4,
+      "fromSection": 47,
+      "toSection": 47,
+      "fromModule": "Module 7",
+      "toModule": "Module 8"
+    },
+    {
+      "id": "s4_extra_32",
+      "grade": 4,
+      "fromSection": 48,
+      "toSection": 48,
+      "fromModule": "Module 4",
+      "toModule": "Module 3"
+    },
+    {
+      "id": "s4_extra_33",
+      "grade": 4,
+      "fromSection": 48,
+      "toSection": 48,
+      "fromModule": "Module 4",
+      "toModule": "Module 3"
+    },
+    {
+      "id": "s4_extra_34",
+      "grade": 4,
+      "fromSection": 48,
+      "toSection": 48,
+      "fromModule": "Module 4",
+      "toModule": "Module 3"
+    },
+    {
+      "id": "s4_extra_35",
+      "grade": 4,
+      "fromSection": 48,
+      "toSection": 48,
+      "fromModule": "Module 4",
+      "toModule": "Module 3"
+    },
+    {
+      "id": "w861",
+      "grade": 4,
+      "fromSection": 20,
+      "toSection": 49,
+      "fromModule": "Module 4",
+      "toModule": "Module 4"
+    },
+    {
+      "id": "w862",
+      "grade": 4,
+      "fromSection": 20,
+      "toSection": 49,
+      "fromModule": "Module 4",
+      "toModule": "Module 4"
+    },
+    {
+      "id": "w863",
+      "grade": 4,
+      "fromSection": 20,
+      "toSection": 49,
+      "fromModule": "Module 4",
+      "toModule": "Module 4"
+    },
+    {
+      "id": "w864",
+      "grade": 4,
+      "fromSection": 20,
+      "toSection": 49,
+      "fromModule": "Module 4",
+      "toModule": "Module 4"
+    },
+    {
+      "id": "w865",
+      "grade": 4,
+      "fromSection": 20,
+      "toSection": 49,
+      "fromModule": "Module 4",
+      "toModule": "Module 4"
+    }
+  ],
+  "counts": [
+    {
+      "grade": 2,
+      "words": 274
+    },
+    {
+      "grade": 3,
+      "words": 436
+    },
+    {
+      "grade": 4,
+      "words": 384
+    },
+    {
+      "grade": 5,
+      "words": 1507
+    },
+    {
+      "grade": 6,
+      "words": 1148
+    },
+    {
+      "grade": 7,
+      "words": 1222
+    },
+    {
+      "grade": 8,
+      "words": 2261
+    },
+    {
+      "grade": 9,
+      "words": 2199
+    },
+    {
+      "grade": 10,
+      "words": 2280
+    },
+    {
+      "grade": 11,
+      "words": 1658
+    }
+  ]
+}

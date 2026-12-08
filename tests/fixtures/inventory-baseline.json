@@ -17,75 +17,75 @@
    "sections": 36,
    "modules": 7,
    "words": 274,
-   "hash": "d7f7bf67186815fe1e3dbd24f5a35aec4b829cb69258dbb6c374ffdb99f44504"
+   "hash": "7f9e62f69c350a8dec78514ca6065694d83ea490970422c5cd71315e74a20b32"
   },
   {
    "grade": 3,
    "sections": 51,
    "modules": 9,
    "words": 436,
-   "hash": "11ad9b6d4e8cfcc2d2828994613ddc2fdab32863a0949c388f242fc469d93dd3"
+   "hash": "2a371531d66a2938ae016757e91d5210a52dde84e6b9ea4d58422d81fd263916"
   },
   {
    "grade": 4,
    "sections": 50,
    "modules": 9,
    "words": 384,
-   "hash": "1d631234ceacc23a3c1d904f7fef5c70beb3ff56362ca81f42c68f9f69ca964f"
+   "hash": "69cbd8e8ae70a8f7d8c4325b1ab16a7df073e3bbf243e6899dc1a2760d2efb15"
   },
   {
    "grade": 5,
    "sections": 64,
    "modules": 12,
-   "words": 1514,
-   "hash": "ef0ed2d18f11f0be0b71cbfda8220785740a279ccfaf0622beb59bcf2214f8ef"
+   "words": 1507,
+   "hash": "8d3327fe74d89ebdcc921f78a90bf5f598bc48426a2310862e50537ca74f6123"
   },
   {
    "grade": 6,
    "sections": 52,
    "modules": 11,
    "words": 1148,
-   "hash": "3378e0b97279e0836d4a9dccf73f0d7d5296ad62a0964e762a93d443345e8c60"
+   "hash": "32c3a03b8dd5a2aff0eec8c84f87c64c75a82e562ced1c793163f999de5ccae6"
   },
   {
    "grade": 7,
    "sections": 60,
    "modules": 10,
    "words": 1222,
-   "hash": "a6e462ef64bd74576b2896d92f9899988d2a950d8cf87638e2bdbd6a35c9dd20"
+   "hash": "929627494944053cd840c3a4f9d48eaaebdbebf477afa41a08d422be33679400"
   },
   {
    "grade": 8,
    "sections": 123,
    "modules": 9,
    "words": 2261,
-   "hash": "5b02a377abca101199b3408159add3e87724da214747aa96f789f6c948711d9c"
+   "hash": "a9c796f83d643959a95bf52b8019a569652fe66eee3a90bff9474fd25f326c5a"
   },
   {
    "grade": 9,
    "sections": 70,
    "modules": 8,
    "words": 2199,
-   "hash": "1c586c7f8fd0081bd685c130f1f419d283e136ca714c8048c8bcad31add69a02"
+   "hash": "cc0fb79351777d8917278ca82d8d81ae0b6cd7d064f6350688b688b1045bf93d"
   },
   {
    "grade": 10,
    "sections": 69,
    "modules": 9,
-   "words": 2281,
-   "hash": "48c148b9091d345a52a3106c97864b988b20e7538ae100ae6e783f31717ccb7f"
+   "words": 2280,
+   "hash": "1dc58f5fd05efe984ca77817808c0d75e7068a201d4f662262796bd2cb9ac39b"
   },
   {
    "grade": 11,
    "sections": 56,
    "modules": 8,
    "words": 1658,
-   "hash": "f21e4b1c5ef2861e734230d744b94a1500ee2f4abfaadf82184923d7bdc8194e"
+   "hash": "01e73275a8ac02e89d973a746f8d9d9606873ad56c3c453d7c2aa63ae63c79ee"
   }
  ],
- "totalWords": 13377,
+ "totalWords": 13369,
  "totalSections": 631,
- "ids": "62d3e0505d8bc63ee0a5f17ef8b8892b015f36171ed7a52f18081f90568929da",
+ "ids": "3090a9ff3b97c294e70fcd98b15e1b8c7ec2dd5c56045df4d5ae3c3dde586fc2",
  "modes": [
   "cards",
   "quiz",

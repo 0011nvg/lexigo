@@ -1,0 +1,471 @@
+Вводный раздел|Starter Unit
+activity=деятельность
+back together=снова вместе
+feel=чувствовать
+hope=надеяться
+join=присоединяться
+remember=помнить
+same=такой же, тот же самый
+
+Module 1|Unit 1: One big happy family!
+camera=фотоаппарат
+CD=компакт-диск
+friendly=дружелюбный
+glove=перчатка
+guitar=гитара
+hairbrush=расческа
+key=ключ
+kind=добрый
+mobile phone=мобильный телефон
+roller blades=роликовые коньки
+slim=стройный
+sporty=спортивный
+vet=ветеринар
+watch=часы
+What does he look like?=Как он выглядит?
+What's he like?=Какой у него характер?
+
+Module 1|Unit 2: My best friend!
+best friend=лучший друг
+both=оба
+crew=команда
+dive=нырять
+glue=клей
+play the violin=играть на скрипке
+plump=полный, пухлый
+quite=довольно
+skate=кататься на коньках
+ski=кататься на лыжах
+sound=звук
+stick together=держаться вместе
+surf=заниматься серфингом
+
+Module 2|Unit 3: The Animal Hospital
+always=всегда
+bake=выпекать
+baker=пекарь, булочник
+baker's=булочная
+carry=носить
+clean=убирать(ся)
+curtain=штора
+fix=чинить, ремонтировать
+garage=гараж
+go shopping=ходить по магазинам
+greengrocer=продавец овощей и фруктов
+greengrocer's=овощной магазин
+hospital=больница
+injection=укол
+mechanic=механик
+never=никогда
+nurse=медсестра
+play sports=заниматься спортом
+post office=почта
+postman=почтальон
+serve=подавать на стол, обслуживать
+sick=больной
+sometimes=иногда
+station=вокзал, станция
+usually=обычно
+waiter=официант
+wake (up)=просыпаться
+wash the dishes=мыть посуду
+
+Module 2|Unit 4: Work and play!
+badminton=бадминтон
+baseball=бейсбол
+doctor=врач
+firefighter=пожарный
+free time=свободное время
+hockey=хоккей
+meal=приём пищи
+parcel=посылка
+police officer=полицейский
+polite=вежливый
+postcard=почтовая открытка
+sports centre=спортивный центр
+surprise=сюрприз
+take care of=заботиться о
+taxi driver=водитель такси
+volleyball=волейбол
+wait=ждать
+week=неделя
+whistle=свистеть
+zoo keeper=смотритель зоопарка
+
+Module 3|Unit 5: Pirate's fruit salad!
+basket=корзина
+beans=фасоль, бобы
+butter=сливочное масло
+coconut=кокос
+easy=легкий, простой
+flour=мука
+lemon=лимон
+make sure=убедиться
+mango=манго
+olive oil=оливковое масло
+pass=передавать
+pepper=перец
+pineapple=ананас
+put=класть
+salt=соль
+sugar=сахар
+tasty=вкусный
+tomato=помидор
+treat=угощение, угощать
+
+Module 3|Unit 6: Make a meal of it!
+bar=плитка (шоколада)
+barbecue=барбекю
+beef=говядина
+bottle=бутылка
+carton=картонная упаковка, пакет (молока или сока)
+cherry=вишня
+cookie=печенье
+dairy=молочный
+French fries=картофель фри
+jar=банка
+kilo=килограмм
+lamb=ягнятина, баранина
+loaf=батон, буханка
+onion=лук
+packet=коробка, пакет, пачка
+paella=паэлья (испанское блюдо)
+snack=закуска
+sushi=суши
+taste=пробовать
+tin=жестяная банка
+world=мир
+yogurt=йогурт
+
+Module 4|Unit 7: Funny animals!
+cookery book=кулинарная книга
+giraffe=жираф
+lazy=ленивый
+lunchtime=время обеда
+seal=тюлень
+zoo=зоопарк
+
+Module 4|Unit 8: Wild about animals!
+a whale of a time=прекрасно проведённое время
+amazing=удивительный
+carnivore=плотоядное животное
+cuckoo=кукушка
+elephant seal=морской слон
+herbivore=травоядное животное
+journey=путешествие
+omnivore=всеядное животное
+panda=панда
+passport=паспорт
+plant=растение
+rubbish=мусор
+suitcase=чемодан
+ticket=билет
+
+Module 4|Goldilocks and the Three Bears
+break a rule=нарушать правило
+check=проверять
+curl=завиток
+fair=честный, справедливый
+golden=золотистый
+horrid=страшный, ужасный
+in a hurry=в спешке
+inside=внутри
+knock=стучать
+luck=удача
+mine=мой
+mistake=ошибка
+naughty=непослушный
+never mind=неважно, не беда
+oats=овес
+on my way=по пути
+outside=снаружи
+porridge=каша
+pot=горшок
+remind=напоминать
+return=возвращаться
+share=делиться
+soft=мягкий
+tune=мелодия
+wood=лес
+worry=беспокоиться
+
+Module 1|English-speaking countries of the world
+capital (city)=столица
+
+Module 2|A day in my life!
+for a while=на время
+is called=называется
+project=проект
+
+Module 3|What's for pudding?
+almost=почти
+at least=по крайней мере
+bread pudding=хлебный пудинг
+dessert=десерт
+dinner=ужин
+ingredients=ингредиенты, состав
+jam tart=пирог с джемом
+lemon meringue=лимонная меренга
+simple=простой
+
+Module 4|A walk in the wild
+fun-loving=веселый
+hug=обнимать
+river=река
+
+Module 4|Arthur & Rascal
+bark=лаять
+busy=занятой
+celebrate=праздновать
+fast food=еда, которая быстро готовится
+hate=ненавидеть
+hungry=голодный
+kitten=котенок
+programme=программа
+scary film=фильм ужасов
+
+Module 4|Special Days!
+resolution=решение, обещание себе (на Новый год)
+
+Module 1|Russian millionaire cities
+church=церковь, храм
+millionaire=миллионер
+monument=памятник
+sight=достопримечательность
+
+Module 2|What Russian children want to be
+astronaut=астронавт, космонавт
+scientist=ученый
+spaceship=космический корабль
+
+Module 3|What would you like for your tea?
+cheap=дешёвый
+hiking=поход
+last a long time=храниться долго
+oval=овальный
+
+Module 4|Animals need our help!
+adopt=брать под опеку (животное); усыновлять, удочерять
+bison=зубр
+donate=жертвовать, дарить
+national park=национальный парк
+raise=выращивать, растить; собирать (средства)
+reserve=заповедник
+save=спасать
+
+Module 4|Months
+April=апрель
+August=август
+December=декабрь
+February=февраль
+January=январь
+July=июль
+June=июнь
+March=март
+May=май
+November=ноябрь
+October=октябрь
+September=сентябрь
+
+Module 4|Numbers
+eighty=восемьдесят
+first=первый
+hundred=сто
+ninety=девяносто
+second=второй
+seventy=семьдесят
+sixty=шестьдесят
+third=третий
+
+Module 4|Geographical Names and Nationalities
+Athens=Афины
+Australia=Австралия
+Canada=Канада
+China=Китай
+England=Англия
+Florida=Флорида
+France=Франция
+Germany=Германия
+Greece=Греция
+Ireland=Ирландия
+Italian=итальянец, итальянка; итальянский
+Italy=Италия
+Japan=Япония
+Japanese=японец, японка; японский
+London=Лондон
+Madrid=Мадрид
+Mexico=Мексика
+Moscow=Москва
+New Zealand=Новая Зеландия
+Paris=Париж
+Poland=Польша
+Portugal=Португалия
+Rome=Рим
+Russia=Россия
+Russian=русский
+Scotland=Шотландия
+Spain=Испания
+Turkey=Турция
+
+Module 4|Useful English
+Bon voyage!=Счастливого пути!
+Congratulations!=Поздравляю!
+Excuse me, where's ...?=Извините, где находится...?
+Happy New Year!=С Новым годом!
+It's your turn=Теперь твоя очередь
+Nice to meet you=Рад с Вами познакомиться
+See you later=Увидимся. Пока
+Thank you=Спасибо
+You're welcome=Пожалуйста
+
+Module 5|Unit 9: Tea party!
+delicious=очень вкусный
+yesterday=вчера
+
+Module 5|Unit 10: All our yesterdays!
+angry=злой
+bored=скучающий
+dream=сон, мечта
+calendar=календарь
+dancer=танцор
+scared=испуганный
+tired=уставший
+
+Module 6|Unit 11: The Hare and the Tortoise
+finish line=финишная линия
+hare=заяц
+pass=проходить
+soon=скоро
+
+Module 6|Unit 12: Once upon a time!
+beanstalk=бобовый стебель
+bumblebee=шмель
+discover=обнаруживать
+saxophone=саксофон
+
+Module 7|Unit 13: The best of times!
+camel=верблюд
+dinosaur=динозавр
+funfair=ярмарка с аттракционами
+
+Module 7|Unit 14: Magic moments!
+drum=барабан
+loud=громкий
+shy=застенчивый, робкий
+trumpet=труба
+
+Module 8|Unit 15: Good times ahead!
+go camping=отдыхать на природе в палатках
+go to the lake=ходить/ездить на озеро
+go to the mountains=ходить/ездить в горы
+go to the seaside=ездить на море
+
+Module 8|Unit 16: Hello, sunshine!
+boots=ботинки, сапоги
+cloudy=облачный
+Coliseum=Колизей
+flippers=ласты
+rainy=дождливый
+sleeping bag=спальный мешок
+sunglasses=солнечные очки
+swimming trunks=плавки
+swimsuit=купальник
+tent=палатка
+
+Module 8|Goldilocks and the Three Bears
+break a rule=нарушать правило
+check=проверять
+curl=завиток
+fair=честный, справедливый
+golden=золотистый
+horrid=страшный, ужасный
+in a hurry=в спешке
+inside=внутри
+knock=стучать
+luck=удача
+mine=мой
+mistake=ошибка
+naughty=непослушный
+never mind=неважно, не беда
+oats=овес
+on my way=на пути
+outside=снаружи
+porridge=каша
+pot=горшок
+remind=напоминать
+return=возвращаться
+share=делиться
+soft=мягкий
+tune=мелодия
+wood=лес
+worry=беспокоиться
+
+Module 5|Birthday wishes!
+balloon=воздушный шар
+birthday boy=именинник
+birthday girl=именинница
+
+Module 6|The story behind the rhyme
+fleece=овечья шерсть
+lamb=овечка, ягнёнок
+pull down=разрушать, сносить
+
+Module 7|Alton Towers
+brilliant=замечательный
+it is worth it=это того стоит
+ride=аттракцион, поездка
+rollercoaster=американские горки
+theme park=тематический парк развлечений
+young=молодой
+
+Module 8|Florida fun!
+rest=отдых
+sandy=песчаный
+
+Module 8|Arthur & Rascal
+bark=лаять
+busy=занятой
+celebrate=праздновать
+fast food=еда, которая быстро готовится
+hate=ненавидеть
+hungry=голодный
+kitten=котёнок
+programme=программа
+scary film=фильм ужасов
+
+Module 8|Special Days!
+April Fool's Day=День смеха, 1 апреля
+throw=бросать
+
+Module 5|The Day of the City
+carnival=карнавал
+competition=соревнование
+decoration=украшение
+fireworks=фейерверк, салют
+parade=парад
+street performer=уличный артист
+
+Module 6|The world of fairy tales
+character=персонаж
+geese=гуси
+thief=вор
+wolf=волк
+
+Module 7|The days we remember
+diploma=диплом
+pancake=блин
+performance=представление
+
+Module 8|Travelling is fun
+travel=путешествовать
+diary=дневник
+
+Module 8|Useful English
+Bon voyage!=Счастливого пути!
+Congratulations!=Поздравляю!
+Excuse me, where's ...?=Извините, где находится...?
+Happy New Year!=С Новым годом!
+Nice to meet you=Рад с Вами познакомиться
+See you later=Увидимся. Пока
+Thank you=Спасибо
+You're welcome=Пожалуйста

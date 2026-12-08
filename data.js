@@ -649,7 +649,7 @@ window.LEXIGO_DATA = {
           "words": []
         },
         {
-          "module": "Module 2",
+          "module": "Module 1",
           "title": "Gardens in the UK",
           "words": [
             {
@@ -713,7 +713,7 @@ window.LEXIGO_DATA = {
           "words": []
         },
         {
-          "module": "Module 2",
+          "module": "Module 1",
           "title": "Gardens in Russia",
           "words": [
             {
@@ -1394,7 +1394,7 @@ window.LEXIGO_DATA = {
           "words": []
         },
         {
-          "module": "Module 5",
+          "module": "Module 3",
           "title": "Crazy about Animals!",
           "words": [
             {
@@ -1411,7 +1411,7 @@ window.LEXIGO_DATA = {
           "sourceOrder": 25
         },
         {
-          "module": "Module 5",
+          "module": "Module 4",
           "title": "Teddy Bear Shops",
           "words": [
             {
@@ -1475,7 +1475,7 @@ window.LEXIGO_DATA = {
           "words": []
         },
         {
-          "module": "Module 5",
+          "module": "Module 3",
           "title": "Pets",
           "words": [
             {
@@ -1497,7 +1497,7 @@ window.LEXIGO_DATA = {
           "sourceOrder": 28
         },
         {
-          "module": "Module 5",
+          "module": "Module 4",
           "title": "Russian souvenirs",
           "words": [
             {
@@ -1810,7 +1810,7 @@ window.LEXIGO_DATA = {
             },
             {
               "en": "PE",
-              "ru": "физическое воспитание",
+              "ru": "физкультура",
               "id": "w270"
             },
             {
@@ -2198,7 +2198,7 @@ window.LEXIGO_DATA = {
           "words": [
             {
               "en": "add",
-              "ru": "добавлять",
+              "ru": "добавлять, складывать",
               "id": "w338"
             },
             {
@@ -2354,7 +2354,7 @@ window.LEXIGO_DATA = {
           "words": [
             {
               "en": "arm",
-              "ru": "рука",
+              "ru": "рука (от плеча до кисти)",
               "id": "w368"
             },
             {
@@ -2384,7 +2384,7 @@ window.LEXIGO_DATA = {
             },
             {
               "en": "How do you do?",
-              "ru": "приветствие при знакомстве",
+              "ru": "Здравствуйте! (при знакомстве)",
               "id": "w374"
             },
             {
@@ -2440,7 +2440,7 @@ window.LEXIGO_DATA = {
             },
             {
               "en": "drop",
-              "ru": "бросать",
+              "ru": "ронять, опускать",
               "id": "w384"
             },
             {
@@ -2506,7 +2506,7 @@ window.LEXIGO_DATA = {
             },
             {
               "en": "Christmas pudding",
-              "ru": "рождественский пуддинг",
+              "ru": "рождественский пудинг",
               "id": "w396"
             },
             {
@@ -2516,7 +2516,7 @@ window.LEXIGO_DATA = {
             },
             {
               "en": "mince pie",
-              "ru": "пирожок с мясом",
+              "ru": "рождественский пирожок с сухофруктами и пряностями",
               "id": "w398"
             },
             {
@@ -2547,7 +2547,7 @@ window.LEXIGO_DATA = {
           "words": []
         },
         {
-          "module": "Module 4",
+          "module": "Module 1",
           "title": "Schools in the UK!",
           "words": [
             {
@@ -2583,7 +2583,7 @@ window.LEXIGO_DATA = {
           ]
         },
         {
-          "module": "Module 4",
+          "module": "Module 2",
           "title": "Families near and far!",
           "words": [
             {
@@ -2594,7 +2594,7 @@ window.LEXIGO_DATA = {
           ]
         },
         {
-          "module": "Module 4",
+          "module": "Module 3",
           "title": "A bite to eat!",
           "words": [
             {
@@ -2666,7 +2666,7 @@ window.LEXIGO_DATA = {
           "words": []
         },
         {
-          "module": "Module 4",
+          "module": "Module 1",
           "title": "Primary Schools in Russia",
           "words": [
             {
@@ -2732,7 +2732,7 @@ window.LEXIGO_DATA = {
           ]
         },
         {
-          "module": "Module 4",
+          "module": "Module 2",
           "title": "Families in Russia",
           "words": [
             {
@@ -2758,7 +2758,7 @@ window.LEXIGO_DATA = {
           ]
         },
         {
-          "module": "Module 4",
+          "module": "Module 3",
           "title": "I scream for ice cream!",
           "words": [
             {
@@ -2799,7 +2799,7 @@ window.LEXIGO_DATA = {
           "words": [
             {
               "en": "grandparent",
-              "ru": "дедушка и бабушка",
+              "ru": "дедушка или бабушка",
               "id": "w443"
             },
             {
@@ -4167,10 +4167,11 @@ window.LEXIGO_DATA = {
             },
             {
               "en": "same",
-              "ru": "так же, такой же",
+              "ru": "такой же, тот же самый",
               "id": "w665"
             }
-          ]
+          ],
+          "sourceOrder": 0
         },
         {
           "module": "Module 1",
@@ -4256,7 +4257,8 @@ window.LEXIGO_DATA = {
               "ru": "Какой у него характер?",
               "id": "w681"
             }
-          ]
+          ],
+          "sourceOrder": 1
         },
         {
           "module": "Module 1",
@@ -4327,7 +4329,8 @@ window.LEXIGO_DATA = {
               "ru": "заниматься серфингом",
               "id": "w694"
             }
-          ]
+          ],
+          "sourceOrder": 2
         },
         {
           "module": "Module 2",
@@ -4473,7 +4476,8 @@ window.LEXIGO_DATA = {
               "ru": "мыть посуду",
               "id": "w722"
             }
-          ]
+          ],
+          "sourceOrder": 3
         },
         {
           "module": "Module 2",
@@ -4579,7 +4583,8 @@ window.LEXIGO_DATA = {
               "ru": "смотритель зоопарка",
               "id": "w742"
             }
-          ]
+          ],
+          "sourceOrder": 4
         },
         {
           "module": "Module 3",
@@ -4592,12 +4597,12 @@ window.LEXIGO_DATA = {
             },
             {
               "en": "beans",
-              "ru": "бобы, горох",
+              "ru": "фасоль, бобы",
               "id": "w744"
             },
             {
               "en": "butter",
-              "ru": "масло",
+              "ru": "сливочное масло",
               "id": "w745"
             },
             {
@@ -4680,7 +4685,8 @@ window.LEXIGO_DATA = {
               "ru": "угощение, угощать",
               "id": "w761"
             }
-          ]
+          ],
+          "sourceOrder": 5
         },
         {
           "module": "Module 3",
@@ -4708,7 +4714,7 @@ window.LEXIGO_DATA = {
             },
             {
               "en": "carton",
-              "ru": "пакет",
+              "ru": "картонная упаковка, пакет (молока или сока)",
               "id": "w766"
             },
             {
@@ -4743,7 +4749,7 @@ window.LEXIGO_DATA = {
             },
             {
               "en": "lamb",
-              "ru": "мясо молодого барашка",
+              "ru": "ягнятина, баранина",
               "id": "w773"
             },
             {
@@ -4796,7 +4802,8 @@ window.LEXIGO_DATA = {
               "ru": "йогурт",
               "id": "w783"
             }
-          ]
+          ],
+          "sourceOrder": 6
         },
         {
           "module": "Module 4",
@@ -4832,7 +4839,8 @@ window.LEXIGO_DATA = {
               "ru": "зоопарк",
               "id": "w789"
             }
-          ]
+          ],
+          "sourceOrder": 7
         },
         {
           "module": "Module 4",
@@ -4840,7 +4848,7 @@ window.LEXIGO_DATA = {
           "words": [
             {
               "en": "a whale of a time",
-              "ru": "особенно приятное время",
+              "ru": "прекрасно проведённое время",
               "id": "w790"
             },
             {
@@ -4908,7 +4916,8 @@ window.LEXIGO_DATA = {
               "ru": "билет",
               "id": "w803"
             }
-          ]
+          ],
+          "sourceOrder": 8
         },
         {
           "module": "Module 4",
@@ -5044,7 +5053,8 @@ window.LEXIGO_DATA = {
               "ru": "беспокоиться",
               "id": "w829"
             }
-          ]
+          ],
+          "sourceOrder": 9
         },
         {
           "module": "Module 4",
@@ -5052,7 +5062,7 @@ window.LEXIGO_DATA = {
           "words": []
         },
         {
-          "module": "Module 4",
+          "module": "Module 1",
           "title": "English-speaking countries of the world",
           "words": [
             {
@@ -5060,10 +5070,11 @@ window.LEXIGO_DATA = {
               "ru": "столица",
               "id": "w830"
             }
-          ]
+          ],
+          "sourceOrder": 10
         },
         {
-          "module": "Module 4",
+          "module": "Module 2",
           "title": "A day in my life!",
           "words": [
             {
@@ -5081,10 +5092,11 @@ window.LEXIGO_DATA = {
               "ru": "проект",
               "id": "w833"
             }
-          ]
+          ],
+          "sourceOrder": 11
         },
         {
-          "module": "Module 4",
+          "module": "Module 3",
           "title": "What's for pudding?",
           "words": [
             {
@@ -5099,7 +5111,7 @@ window.LEXIGO_DATA = {
             },
             {
               "en": "bread pudding",
-              "ru": "пудинг",
+              "ru": "хлебный пудинг",
               "id": "w836"
             },
             {
@@ -5124,7 +5136,7 @@ window.LEXIGO_DATA = {
             },
             {
               "en": "lemon meringue",
-              "ru": "лимонная меринга",
+              "ru": "лимонная меренга",
               "id": "w841"
             },
             {
@@ -5132,7 +5144,8 @@ window.LEXIGO_DATA = {
               "ru": "простой",
               "id": "w842"
             }
-          ]
+          ],
+          "sourceOrder": 12
         },
         {
           "module": "Module 4",
@@ -5147,8 +5160,14 @@ window.LEXIGO_DATA = {
               "en": "hug",
               "ru": "обнимать",
               "id": "w844"
+            },
+            {
+              "en": "river",
+              "ru": "река",
+              "id": "s4_extra_30"
             }
-          ]
+          ],
+          "sourceOrder": 13
         },
         {
           "module": "Module 4",
@@ -5199,7 +5218,8 @@ window.LEXIGO_DATA = {
               "ru": "фильм ужасов",
               "id": "w853"
             }
-          ]
+          ],
+          "sourceOrder": 14
         },
         {
           "module": "Module 4",
@@ -5207,10 +5227,11 @@ window.LEXIGO_DATA = {
           "words": [
             {
               "en": "resolution",
-              "ru": "решение",
+              "ru": "решение, обещание себе (на Новый год)",
               "id": "w854"
             }
-          ]
+          ],
+          "sourceOrder": 15
         },
         {
           "module": "Module 4",
@@ -5218,7 +5239,7 @@ window.LEXIGO_DATA = {
           "words": []
         },
         {
-          "module": "Module 4",
+          "module": "Module 1",
           "title": "Russian millionaire cities",
           "words": [
             {
@@ -5241,10 +5262,11 @@ window.LEXIGO_DATA = {
               "ru": "достопримечательность",
               "id": "w858"
             }
-          ]
+          ],
+          "sourceOrder": 16
         },
         {
-          "module": "Module 4",
+          "module": "Module 2",
           "title": "What Russian children want to be",
           "words": [
             {
@@ -5256,39 +5278,19 @@ window.LEXIGO_DATA = {
               "en": "scientist",
               "ru": "ученый",
               "id": "w860"
+            },
+            {
+              "en": "spaceship",
+              "ru": "космический корабль",
+              "id": "s4_extra_31"
             }
-          ]
+          ],
+          "sourceOrder": 17
         },
         {
           "module": "Module 4",
           "title": "spaces",
-          "words": [
-            {
-              "en": "donate",
-              "ru": "жертвовать, дарить",
-              "id": "w861"
-            },
-            {
-              "en": "national park",
-              "ru": "национальный парк",
-              "id": "w862"
-            },
-            {
-              "en": "raise",
-              "ru": "растить",
-              "id": "w863"
-            },
-            {
-              "en": "reserve",
-              "ru": "заповедник",
-              "id": "w864"
-            },
-            {
-              "en": "save",
-              "ru": "спасать",
-              "id": "w865"
-            }
-          ]
+          "words": []
         },
         {
           "module": "Module 4",
@@ -5354,7 +5356,8 @@ window.LEXIGO_DATA = {
               "ru": "сентябрь",
               "id": "w877"
             }
-          ]
+          ],
+          "sourceOrder": 20
         },
         {
           "module": "Module 4",
@@ -5400,7 +5403,8 @@ window.LEXIGO_DATA = {
               "ru": "третий",
               "id": "w885"
             }
-          ]
+          ],
+          "sourceOrder": 21
         },
         {
           "module": "Module 4",
@@ -5458,7 +5462,7 @@ window.LEXIGO_DATA = {
             },
             {
               "en": "Italian",
-              "ru": "итальянец",
+              "ru": "итальянец, итальянка; итальянский",
               "id": "w896"
             },
             {
@@ -5473,7 +5477,7 @@ window.LEXIGO_DATA = {
             },
             {
               "en": "Japanese",
-              "ru": "японец",
+              "ru": "японец, японка; японский",
               "id": "w899"
             },
             {
@@ -5546,7 +5550,8 @@ window.LEXIGO_DATA = {
               "ru": "Турция",
               "id": "w913"
             }
-          ]
+          ],
+          "sourceOrder": 22
         },
         {
           "module": "Module 4",
@@ -5597,18 +5602,13 @@ window.LEXIGO_DATA = {
               "ru": "Пожалуйста",
               "id": "w922"
             }
-          ]
+          ],
+          "sourceOrder": 23
         },
         {
           "module": "Module 5",
           "title": "Дополнительные слова",
-          "words": [
-            {
-              "en": "shy",
-              "ru": "застенчивый, робкий",
-              "id": "w923"
-            }
-          ]
+          "words": []
         },
         {
           "module": "Module 5",
@@ -5623,16 +5623,12 @@ window.LEXIGO_DATA = {
               "en": "yesterday",
               "ru": "вчера",
               "id": "w925"
-            },
-            {
-              "en": "trumpet",
-              "ru": "труба",
-              "id": "w926"
             }
-          ]
+          ],
+          "sourceOrder": 24
         },
         {
-          "module": "Module 8",
+          "module": "Module 5",
           "title": "Unit 10: All our yesterdays!",
           "words": [
             {
@@ -5670,7 +5666,8 @@ window.LEXIGO_DATA = {
               "ru": "уставший",
               "id": "w933"
             }
-          ]
+          ],
+          "sourceOrder": 25
         },
         {
           "module": "Module 6",
@@ -5696,7 +5693,8 @@ window.LEXIGO_DATA = {
               "ru": "скоро",
               "id": "w937"
             }
-          ]
+          ],
+          "sourceOrder": 26
         },
         {
           "module": "Module 6",
@@ -5722,7 +5720,8 @@ window.LEXIGO_DATA = {
               "ru": "саксофон",
               "id": "w941"
             }
-          ]
+          ],
+          "sourceOrder": 27
         },
         {
           "module": "Module 7",
@@ -5743,7 +5742,8 @@ window.LEXIGO_DATA = {
               "ru": "ярмарка с аттракционами",
               "id": "w944"
             }
-          ]
+          ],
+          "sourceOrder": 28
         },
         {
           "module": "Module 7",
@@ -5758,11 +5758,22 @@ window.LEXIGO_DATA = {
               "en": "loud",
               "ru": "громкий",
               "id": "w946"
+            },
+            {
+              "en": "shy",
+              "ru": "застенчивый, робкий",
+              "id": "w923"
+            },
+            {
+              "en": "trumpet",
+              "ru": "труба",
+              "id": "w926"
             }
-          ]
+          ],
+          "sourceOrder": 29
         },
         {
-          "module": "Module 7",
+          "module": "Module 8",
           "title": "Unit 15: Good times ahead!",
           "words": [
             {
@@ -5785,10 +5796,11 @@ window.LEXIGO_DATA = {
               "ru": "ездить на море",
               "id": "w950"
             }
-          ]
+          ],
+          "sourceOrder": 30
         },
         {
-          "module": "Module 7",
+          "module": "Module 8",
           "title": "Unit 16: Hello, sunshine!",
           "words": [
             {
@@ -5841,10 +5853,11 @@ window.LEXIGO_DATA = {
               "ru": "палатка",
               "id": "w960"
             }
-          ]
+          ],
+          "sourceOrder": 31
         },
         {
-          "module": "Module 7",
+          "module": "Module 8",
           "title": "Goldilocks and the Three Bears",
           "words": [
             {
@@ -5977,7 +5990,8 @@ window.LEXIGO_DATA = {
               "ru": "беспокоиться",
               "id": "w986"
             }
-          ]
+          ],
+          "sourceOrder": 32
         },
         {
           "module": "Module 7",
@@ -5985,7 +5999,7 @@ window.LEXIGO_DATA = {
           "words": []
         },
         {
-          "module": "Module 7",
+          "module": "Module 5",
           "title": "Birthday wishes!",
           "words": [
             {
@@ -6003,10 +6017,11 @@ window.LEXIGO_DATA = {
               "ru": "именинница",
               "id": "w989"
             }
-          ]
+          ],
+          "sourceOrder": 33
         },
         {
-          "module": "Module 7",
+          "module": "Module 6",
           "title": "The story behind the rhyme",
           "words": [
             {
@@ -6024,7 +6039,8 @@ window.LEXIGO_DATA = {
               "ru": "разрушать, сносить",
               "id": "w992"
             }
-          ]
+          ],
+          "sourceOrder": 34
         },
         {
           "module": "Module 7",
@@ -6060,10 +6076,11 @@ window.LEXIGO_DATA = {
               "ru": "молодой",
               "id": "w998"
             }
-          ]
+          ],
+          "sourceOrder": 35
         },
         {
-          "module": "Module 7",
+          "module": "Module 8",
           "title": "Florida fun!",
           "words": [
             {
@@ -6076,10 +6093,11 @@ window.LEXIGO_DATA = {
               "ru": "песчаный",
               "id": "w1000"
             }
-          ]
+          ],
+          "sourceOrder": 36
         },
         {
-          "module": "Module 7",
+          "module": "Module 8",
           "title": "Arthur & Rascal",
           "words": [
             {
@@ -6127,15 +6145,16 @@ window.LEXIGO_DATA = {
               "ru": "фильм ужасов",
               "id": "w1009"
             }
-          ]
+          ],
+          "sourceOrder": 37
         },
         {
-          "module": "Module 7",
+          "module": "Module 8",
           "title": "Special Days!",
           "words": [
             {
               "en": "April Fool's Day",
-              "ru": "День первого апреля",
+              "ru": "День смеха, 1 апреля",
               "id": "w1010"
             },
             {
@@ -6143,7 +6162,8 @@ window.LEXIGO_DATA = {
               "ru": "бросать",
               "id": "w1011"
             }
-          ]
+          ],
+          "sourceOrder": 38
         },
         {
           "module": "Module 7",
@@ -6151,7 +6171,7 @@ window.LEXIGO_DATA = {
           "words": []
         },
         {
-          "module": "Module 7",
+          "module": "Module 5",
           "title": "The Day of the City",
           "words": [
             {
@@ -6184,10 +6204,11 @@ window.LEXIGO_DATA = {
               "ru": "уличный артист",
               "id": "w1017"
             }
-          ]
+          ],
+          "sourceOrder": 39
         },
         {
-          "module": "Module 7",
+          "module": "Module 6",
           "title": "The world of fairy tales",
           "words": [
             {
@@ -6210,7 +6231,8 @@ window.LEXIGO_DATA = {
               "ru": "волк",
               "id": "w1021"
             }
-          ]
+          ],
+          "sourceOrder": 40
         },
         {
           "module": "Module 7",
@@ -6231,10 +6253,11 @@ window.LEXIGO_DATA = {
               "ru": "представление",
               "id": "w1024"
             }
-          ]
+          ],
+          "sourceOrder": 41
         },
         {
-          "module": "Module 7",
+          "module": "Module 8",
           "title": "Travelling is fun",
           "words": [
             {
@@ -6247,10 +6270,11 @@ window.LEXIGO_DATA = {
               "ru": "дневник",
               "id": "w1026"
             }
-          ]
+          ],
+          "sourceOrder": 42
         },
         {
-          "module": "Module 7",
+          "module": "Module 8",
           "title": "Useful English",
           "words": [
             {
@@ -6293,7 +6317,77 @@ window.LEXIGO_DATA = {
               "ru": "Пожалуйста",
               "id": "w1034"
             }
-          ]
+          ],
+          "sourceOrder": 43
+        },
+        {
+          "module": "Module 3",
+          "title": "What would you like for your tea?",
+          "words": [
+            {
+              "en": "cheap",
+              "ru": "дешёвый",
+              "id": "s4_extra_32"
+            },
+            {
+              "en": "hiking",
+              "ru": "поход",
+              "id": "s4_extra_33"
+            },
+            {
+              "en": "last a long time",
+              "ru": "храниться долго",
+              "id": "s4_extra_34"
+            },
+            {
+              "en": "oval",
+              "ru": "овальный",
+              "id": "s4_extra_35"
+            }
+          ],
+          "sourceOrder": 18
+        },
+        {
+          "module": "Module 4",
+          "title": "Animals need our help!",
+          "words": [
+            {
+              "en": "adopt",
+              "ru": "брать под опеку (животное); усыновлять, удочерять",
+              "id": "s4_extra_36"
+            },
+            {
+              "en": "bison",
+              "ru": "зубр",
+              "id": "s4_extra_37"
+            },
+            {
+              "en": "donate",
+              "ru": "жертвовать, дарить",
+              "id": "w861"
+            },
+            {
+              "en": "national park",
+              "ru": "национальный парк",
+              "id": "w862"
+            },
+            {
+              "en": "raise",
+              "ru": "выращивать, растить; собирать (средства)",
+              "id": "w863"
+            },
+            {
+              "en": "reserve",
+              "ru": "заповедник",
+              "id": "w864"
+            },
+            {
+              "en": "save",
+              "ru": "спасать",
+              "id": "w865"
+            }
+          ],
+          "sourceOrder": 19
         }
       ]
     }

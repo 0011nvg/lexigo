@@ -84,3 +84,72 @@ body.calm .pp-g,body.calm #lexiHome .lexi-personal-progress{animation:none}
 #courseCards .course-card:not(.course-coming) .course-caption>span.my-class-badge{display:inline-flex!important;align-items:center;gap:4px;width:auto!important;height:auto!important;min-height:0!important;margin:0 0 8px!important;padding:4px 10px!important;border-radius:999px!important;background:var(--w-lime,#b4ef3a)!important;color:#20380a!important;font-size:12px!important;font-weight:900!important;line-height:1.2!important;letter-spacing:0;box-shadow:none!important;border:0!important;order:-1;align-self:flex-start;justify-self:start;max-width:max-content!important;pointer-events:none}
 #courseCards .course-card:not(.course-coming) .course-caption>span.my-class-badge::after,#courseCards .course-card:not(.course-coming) .course-caption>span.my-class-badge::before{content:none!important}
 #courseCards .course-coming{pointer-events:none}
+
+/* Compact home catalog and personal shortcuts; keep the welcome illustration intact. */
+#homePage #courseCards{grid-template-columns:repeat(3,minmax(0,1fr))!important;gap:12px!important}
+#homePage #courseCards .course-card{aspect-ratio:1.85/1!important;min-height:144px!important;border-radius:18px!important}
+#homePage #courseCards .course-caption{padding:16px!important;justify-content:center;gap:4px}
+#homePage #courseCards .course-caption h3{font-size:20px!important;line-height:1.2!important;max-width:none!important}
+#homePage #courseCards .course-caption p{font-size:13px!important;line-height:1.3!important;margin:0!important;max-width:none!important}
+#homePage #courseCards .book-meter{margin-top:5px;gap:3px;max-width:65%;width:180px}
+#homePage #courseCards .book-meter span{font-size:12px;line-height:1.25}
+#homePage #courseCards .my-class-badge{margin-bottom:3px!important;padding:3px 8px!important;font-size:11px!important}
+#lexiHome>.lexi-desk{grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;align-items:start}
+#lexiHome .desk-card{padding:12px 14px;gap:6px;border-radius:16px;box-shadow:none}
+#lexiHome .desk-title{font-size:14px!important;letter-spacing:0;text-transform:none;line-height:1.25}
+#lexiHome .desk-big{font-size:20px;line-height:1.25}
+#lexiHome .desk-note,#lexiHome .desk-hint{font-size:13px;line-height:1.35}
+#lexiHome .desk-card .btn.small{min-height:44px;padding:8px 10px!important;font-size:13px!important}
+#lexiHome .desk-card .text-button{min-height:44px;padding:6px 0;font-size:13px}
+#lexiHome .fav-list,#lexiHome .hard-list{gap:4px;max-height:176px;overflow-y:auto;overscroll-behavior-y:contain}
+#lexiHome .fav-link{padding:6px 8px;gap:6px;min-height:44px;font-size:13px}
+#lexiHome .fav-x{width:44px;height:44px}
+#lexiHome .hard-list li{font-size:13px}
+#lexiHome .desk-device{font-size:12px;line-height:1.3}
+@media(max-width:700px){
+ #homePage #courseCards{grid-template-columns:repeat(2,minmax(0,1fr))!important;gap:10px!important}
+ #homePage #courseCards .course-card{aspect-ratio:1.3/1!important;min-height:132px!important;border-radius:16px!important}
+ #homePage #courseCards .course-caption{padding:12px!important;gap:3px;background:linear-gradient(90deg,rgba(255,255,255,.92),rgba(255,255,255,.65) 65%,rgba(255,255,255,.12))!important}
+ #homePage #courseCards .course-caption h3{font-size:18px!important}
+ #homePage #courseCards .book-meter{max-width:100%;width:100%;margin-top:4px}
+ #lexiHome>.lexi-desk{grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+ #lexiHome .desk-class{grid-column:1/-1;display:grid;grid-template-columns:minmax(0,1fr) auto;column-gap:12px;align-items:center}
+ #lexiHome .desk-class>.desk-title{grid-column:1}
+ #lexiHome .desk-class>.desk-row{grid-column:1/-1;grid-row:2;flex-wrap:nowrap}
+ #lexiHome .desk-class>.desk-note{grid-column:1;grid-row:3}
+ #lexiHome .desk-class>.text-button{grid-column:2;grid-row:3;justify-self:end}
+ #lexiHome .desk-class>.class-picker{grid-column:1/-1}
+ #lexiHome .desk-card{padding:10px 12px}
+ #lexiHome .desk-title{font-size:13px!important}
+ #lexiHome .desk-row{gap:8px}
+ #lexiHome .hard-list li{flex-wrap:wrap;gap:4px}
+ #lexiHome .desk-device{text-align:left}
+}
+/* Prevent legacy card grid tracks from imposing a minimum width. */
+#homePage #courseCards .course-card{display:block!important;min-width:0!important;width:100%!important}
+#homePage #courseCards .course-caption{box-sizing:border-box;min-width:0}
+#lexiHome .lexi-panel{gap:10px;min-width:0}
+#lexiHome .lexi-level,#lexiHome .lexi-streak,#lexiHome .lexi-missions{padding:12px 14px;border-radius:16px;min-width:0}
+#lexiHome .lexi-missions ul{gap:8px}
+#lexiHome .lexi-missions h3{margin-bottom:8px}
+#lexiHome .lexi-chest{padding:8px 10px;margin-top:8px;font-size:12px}
+@media(max-width:900px){
+ #lexiHome .lexi-panel{grid-template-columns:repeat(2,minmax(0,1fr));align-items:stretch}
+ #lexiHome .lexi-missions{grid-column:1/-1}
+ #lexiHome .lexi-level{gap:8px}
+ #lexiHome .lvl-num{width:36px;height:36px;border-radius:11px;font-size:18px}
+ #lexiHome .lvl-title{font-size:13px}
+ #lexiHome .lvl-xp{font-size:12px;line-height:1.2;display:block}
+ #lexiHome .lvl-track{height:6px;margin:5px 0}
+ #lexiHome .lexi-streak{gap:8px;font-size:13px;line-height:1.3}
+ #lexiHome .lexi-streak b{min-width:36px;height:36px;font-size:22px;border-radius:11px}
+}
+@media(max-width:420px){
+ #lexiHome>.lexi-desk{grid-template-columns:minmax(0,1fr)}
+ #lexiHome .desk-class{grid-column:auto}
+ #lexiHome .desk-favs .fav-list{display:grid;grid-template-columns:minmax(0,1fr)}
+ #lexiHome .desk-hard .desk-note{max-width:none}
+}
+/* Crop the existing scenes to the smaller cards without stretching the artwork. */
+#homePage #courseCards .course-card.teen{background-size:cover!important}
+#homePage #courseCards .course-card.grade-2,#homePage #courseCards .course-card.grade-3,#homePage #courseCards .course-card.grade-4{background-size:auto 300%!important}

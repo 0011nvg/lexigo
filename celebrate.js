@@ -85,7 +85,7 @@
     [523.25,659.25,783.99,1046.5].forEach((frequency,i)=>{
       const oscillator=audio.createOscillator(),gain=audio.createGain(),at=start+i*.14;
       oscillator.type='triangle';oscillator.frequency.value=frequency;
-      gain.gain.setValueAtTime(0,at);gain.gain.linearRampToValueAtTime(.14,at+.018);gain.gain.exponentialRampToValueAtTime(.001,at+.32);
+      gain.gain.setValueAtTime(0,at);gain.gain.linearRampToValueAtTime(.12,at+.025);gain.gain.exponentialRampToValueAtTime(.001,at+.32);
       oscillator.connect(gain);gain.connect(audio.destination);oscillator.start(at);oscillator.stop(at+.34);oscillator.onended=()=>{oscillator.disconnect();gain.disconnect();};playing.push(oscillator);
     });
     const voice=audio.createOscillator(),v=audio.createGain(),filter=audio.createBiquadFilter(),at=start+.72;voice.type='sawtooth';voice.frequency.setValueAtTime(740,at);voice.frequency.exponentialRampToValueAtTime(1100,at+.10);voice.frequency.exponentialRampToValueAtTime(420,at+.48);filter.type='bandpass';filter.frequency.value=1350;filter.Q.value=1.8;v.gain.setValueAtTime(.001,at);v.gain.linearRampToValueAtTime(.10,at+.08);v.gain.exponentialRampToValueAtTime(.001,at+.52);voice.connect(filter);filter.connect(v);v.connect(audio.destination);voice.start(at);voice.stop(at+.54);voice.onended=()=>{voice.disconnect();filter.disconnect();v.disconnect();};playing.push(voice);
@@ -103,11 +103,11 @@
     const layer = el('div', 'lxc-confetti'+(full?' lxc-fullscreen':'')); layer.setAttribute('aria-hidden', 'true');
     for (let i = 0; i < count; i++) {
       const p = el('i'); const x = Math.random() * 100, drift = (Math.random() * 2 - 1) * 60;
-      p.style.cssText = `left:${x.toFixed(1)}%;background:${COLORS[i % COLORS.length]};--dx:${drift.toFixed(0)}px;--rot:${(Math.random() * 720 - 360).toFixed(0)}deg;animation-delay:${(Math.random() * .25).toFixed(2)}s;animation-duration:${(1.4 + Math.random() * .8).toFixed(2)}s;` + (i % 3 === 0 ? 'border-radius:50%;width:8px;height:8px' : '');
+      p.style.cssText = `left:${x.toFixed(1)}%;background-color:${COLORS[i % COLORS.length]};--dx:${drift.toFixed(0)}px;--rot:${(Math.random() * 720 - 360).toFixed(0)}deg;animation-delay:${(Math.random() * (full ? .35 : .25)).toFixed(2)}s;animation-duration:${(full ? 2.65 : 1.4 + Math.random() * .8).toFixed(2)}s;` + (i % 3 === 0 ? 'border-radius:50%;width:8px;height:8px' : '');
       layer.append(p);
     }
     host.append(layer);
-    setTimeout(() => layer.remove(), 2600);
+    setTimeout(() => layer.remove(), full ? 3100 : 2600);
   }
 
   /* ---------- оформление карточки результата ---------- */
@@ -124,8 +124,8 @@
     const bubble = el('p', 'lxc-phrase', phrase(tier));
     stage.append(cat, bubble);
     card.prepend(stage);
-    if (tier === 'perfect' || tier === 'boss' && r.ratio === 1) { confetti(document.body, 100, true); fanfare(); }
-    else if (happy) { confetti(document.body, 80, true); fanfare(); }
+    if (tier === 'perfect' || tier === 'boss' && r.ratio === 1) { confetti(document.body, 180, true); fanfare(); }
+    else if (happy) { confetti(document.body, 150, true); fanfare(); }
     if(tier !== 'preview'){const sound=el('button','lxc-sound');sound.type='button';const label=()=>{sound.textContent=muted()?'🔇 Звук победы выключен':'🔊 Звук победы включён';sound.setAttribute('aria-pressed',String(!muted()));};label();sound.onclick=()=>{write(SOUND_KEY,!muted());label();if(muted())stopSound();else{unlock();if(happy)fanfare();}};stage.append(sound);}
     // счёт и кнопки — рядом, чтобы продолжить можно было сразу
     const metrics = card.querySelector('.result-metrics') || card.querySelector('.cq-res-stats');

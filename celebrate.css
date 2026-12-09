@@ -30,7 +30,8 @@ body.calm .lxc-confetti{display:none}
 @media (max-width:600px){body[data-page="play"] .lexi-toasts{bottom:auto;top:calc(78px + env(safe-area-inset-top))}}
 /* A short page-wide celebration leaves every control clickable. */
 .lxc-confetti.lxc-fullscreen{position:fixed;inset:0;width:100vw;height:100dvh;z-index:10000;overflow:hidden;pointer-events:none}
-.lxc-fullscreen i{width:10px;height:15px;animation-name:lxcPageFall}
+.lxc-fullscreen i{width:11px;height:17px;animation-name:lxcPageFall;background-image:linear-gradient(135deg,#ffffffed 0%,#ffffff18 35%,transparent 55%,#ffffff99 80%,transparent);box-shadow:0 0 5px #ffffff90,inset 0 1px 1px #fff;border:1px solid #ffffff50;box-sizing:border-box}
+.lxc-fullscreen i:nth-child(5n){width:14px;height:14px;clip-path:polygon(50% 0,62% 35%,100% 50%,62% 65%,50% 100%,38% 65%,0 50%,38% 35%)}
 .lxc-sound{font:700 12px/1.3 inherit;border:1px solid #dfe7f7;border-radius:20px;padding:8px 12px;background:#fff;color:#344975;cursor:pointer;margin:0 0 8px;min-height:36px}
 .lxc-sound:focus-visible{outline:3px solid #80a5ff;outline-offset:3px}
 .lxc-sad{animation:lxcSad 2.5s ease-in-out 2;filter:saturate(.75)}

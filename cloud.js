@@ -152,6 +152,18 @@
     flush();
     return true;
   }
+  async function refreshCompanion() {
+    if(!window.LexiCompanion||!sb||!user||user.id!==Hint.uid())return;
+    const uid=user.id;
+    try{
+      const [stats,todaySessions]=await Promise.all([
+        sb.from('user_stats').select('perfect_games,streak_last').eq('user_id',uid).maybeSingle(),
+        sb.from('sessions').select('first_correct,mode').eq('user_id',uid).eq('local_day',C.localDay()).eq('finished',true).limit(1000)
+      ]);
+      if(user?.id!==uid||Hint.uid()!==uid||stats.error||todaySessions.error)return;
+      LexiCompanion.sync({stars:stats.data?.perfect_games,lastDay:stats.data?.streak_last,todayAnswers:(todaySessions.data||[]).filter(s=>s.mode!=='cards').reduce((n,s)=>n+Math.max(0,Number(s.first_correct)||0),0)});
+    }catch{ /* Keep the last confirmed balance while offline. */ }
+  }
   let flushing = false;
   async function flush() {
     if (flushing || !sb || !user || user.id !== Hint.uid()) return; flushing = true;
@@ -169,21 +181,23 @@
         if (!writeQueue(queue)) break;
       }
       if (last && window.LexiQuest) window.LexiQuest.syncCloud({ xp: last.xp, streak: last.streak, streakLast: C.localDay() });
-      if (last) window.LexigoMyLessons?.dirty();
+      if (last) { window.LexigoMyLessons?.dirty(); await refreshCompanion(); }
     } catch (e) { console.warn('LEXI cloud: offline, results kept on this device', e); }
     finally { flushing = false; }
   }
   window.addEventListener('online', flush);
-  window.addEventListener('focus', flush);
+  window.addEventListener('focus', () => { flush(); refreshCompanion(); pullProgress().catch(()=>{}); });
   setInterval(flush, 30000);
 
   /* ---------- pull cloud progress into this device ---------- */
   async function pullProgress() {
-    const rows = [];
+    if(!sb||!user||user.id!==Hint.uid())return;
+    const uid=user.id, rows = [];
     for (let page = 0; page < 12; page++) {
       const { data, error } = await sb.from('word_progress').select('word_id,right_count,wrong_count,recall_count,streak,last_at,due_at').eq('user_id', user.id).range(page * 1000, page * 1000 + 999);
       if (error) throw error; rows.push(...data); if (data.length < 1000) break;
     }
+    if(user?.id!==uid||Hint.uid()!==uid)return;
     if (typeof progress === 'undefined' || !rows.length) return;
     for (const r of rows) {
       const local = progress[r.word_id] || { right: 0, wrong: 0 };
@@ -295,13 +309,14 @@
       }
       const [{ data: p }, { data: st }, { data: last }] = await Promise.all([
         sb.from('profiles').select('display_name,avatar,role').eq('id', user.id).maybeSingle(),
-        sb.from('user_stats').select('xp,streak_count,streak_best,streak_last').eq('user_id', user.id).maybeSingle(),
+        sb.from('user_stats').select('xp,streak_count,streak_best,streak_last,perfect_games').eq('user_id', user.id).maybeSingle(),
         sb.from('sessions').select('route').eq('user_id', user.id).not('route', 'is', null).order('created_at', { ascending: false }).limit(1)
       ]);
       profile = p || null;
       if (p && p.display_name !== Hint.name()) Hint.set({ uid: user.id, name: p.display_name, role: p.role });
       headerButton(); emit();
-      if (st && window.LexiQuest) window.LexiQuest.syncCloud({ xp: st.xp, streak: st.streak_last && (C.localDay() === st.streak_last || C.localDay(new Date(Date.now() - 864e5)) === st.streak_last) ? st.streak_count : 0, best: st.streak_best, streakLast: st.streak_last || '', lastLesson: last && last[0] ? last[0].route : '' });
+      if (st && window.LexiQuest) window.LexiQuest.syncCloud({ perfectGames: st.perfect_games, xp: st.xp, streak: st.streak_last && (C.localDay() === st.streak_last || C.localDay(new Date(Date.now() - 864e5)) === st.streak_last) ? st.streak_count : 0, best: st.streak_best, streakLast: st.streak_last || '', lastLesson: last && last[0] ? last[0].route : '' });
+      await refreshCompanion();
       await pullProgress().catch(e => console.warn('LEXI cloud: progress not loaded', e));
       flush();
       done({ sb, user, profile });

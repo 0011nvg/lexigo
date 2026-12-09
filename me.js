@@ -161,7 +161,7 @@
     const uid = me.id;
     const [stats, sessions, wp, memberships] = await Promise.all([
       sb.from('user_stats').select('*').eq('user_id', uid).maybeSingle().then(r => r.data || { xp: 0, streak_count: 0, streak_best: 0, perfect_games: 0, missions_total: 0, bosses: 0, guest_imported: false }),
-      sb.from('sessions').select('id,mode,title,route,grade,scope,accuracy,correct,wrong,total,first_correct,xp,finished,created_at,assignment_id').eq('user_id', uid).order('created_at', { ascending: false }).limit(300).then(r => r.data || []),
+      sb.from('sessions').select('id,mode,title,route,grade,scope,accuracy,correct,wrong,total,first_correct,xp,finished,local_day,created_at,assignment_id').eq('user_id', uid).order('created_at', { ascending: false }).limit(300).then(r => r.data || []),
       allRows(() => sb.from('word_progress').select('word_id,right_count,wrong_count,recall_count,streak,due_at').eq('user_id', uid)),
       sb.from('group_members').select('group_id,joined_at,groups(id,name,teacher_id)').eq('student_id', uid).then(r => r.data || [])
     ]);
@@ -264,6 +264,7 @@
 
     root.replaceChildren(head('Ученик · ' + lv.title), h('div', { class: 'cab-grid' },
       importBox, hero,
+      ...(window.LexiCompanion ? [(()=>{const s=LexiCompanion.model({crystals:LexiCompanion.wallet(wp),stars:stats.perfect_games,lastDay:stats.streak_last,todayAnswers:sessions.filter(s=>s.finished&&s.mode!=='cards'&&s.local_day===LexiCompanion.day()).reduce((n,s)=>n+(s.first_correct||0),0)});const p=LexiCompanion.panel(s);p.classList.add('span-12');return p;})()] : []),
       h('section', { class: 'acc-card span-12 st-lessons', id: 'lessons', 'aria-labelledby': 'tTasks' }, h('div', { class: 'sec-title' }, h('h2', { id: 'tTasks', text: 'Уроки от учителя' }),
         myLessons.length ? h('span', { class: 'chip ' + (openLessons ? 'blue' : 'ok'), text: openLessons ? 'не завершено: ' + openLessons : 'все пройдены' }) : null), taskList, moreLessons),
       tiles,

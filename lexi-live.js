@@ -22,7 +22,7 @@
   const PHRASES = {
     morning: [['Good morning!', 'Доброе утро! Начнём с пары слов?', 'wave'], ['Hello! Ready to play?', 'Привет! Поиграем?', 'wave']],
     day: [['Hey there!', 'Привет! Готов к маленькому приключению?', 'wave'], ['Ready to play?', 'Пять минут — и пара новых слов твоя!', 'hop']],
-    evening: [['Good evening!', 'Повторим слова перед сном?', 'wave'], ['Let’s learn!', 'Вечером слова запоминаются особенно хорошо.', 'hop']],
+    evening: [['Good evening!', 'Повторим слова перед сном?', 'wave'], ['Let’s learn!', 'Повторим знакомые слова вместе?', 'hop']],
     night: [['Good night!', 'Одну короткую тренировку — и спать!', 'wave'], ['Sleepy time…', 'Уже поздно. Завтра продолжим!', 'tilt']],
     back: [['Welcome back!', 'С возвращением! Продолжим?', 'hop'], ['Hi again!', 'Рад тебя видеть! Продолжим учить слова?', 'wave']],
     poke: [['Hello, I’m Lexi!', 'Привет! Я Лекси, твой помощник в английском.', 'wave'], ['Let’s learn!', 'Давай учить слова вместе!', 'hop'], ['Ready to play?', 'Готов поиграть?', 'hop'],
@@ -75,7 +75,8 @@
       if (!reduced() && !calm() && !document.hidden) { body.classList.remove('blink'); void body.offsetWidth; body.classList.add('blink'); if (Math.random() < .25) setTimeout(() => { body.classList.remove('blink'); void body.offsetWidth; body.classList.add('blink'); }, 260); }
       blinkTimer = setTimeout(blink, 2600 + Math.random() * 3200);
     }
-    hit.addEventListener('click', () => say(pick(PHRASES.poke)));
+    hit.addEventListener('click', () => { const s=window.LexiCompanion?.state(); say(s?[...s.line,s.mood==='happy'?'hop':'wave']:pick(PHRASES.poke)); });
+    if(window.LexiCompanion)LexiCompanion.decorateArt(wrap);
     hit.addEventListener('pointerenter', e => { if (e.pointerType === 'mouse') play('wave'); });
     body.addEventListener('animationend', e => { if (['lx-hop', 'lx-wave', 'lx-tilt'].includes(e.animationName)) body.classList.remove('hop', 'wave', 'tilt'); });
     // first hello: a wave and a time-of-day line, once per page view
@@ -89,7 +90,8 @@
         else if (gap === 1) line = ['Ready for today?', 'Вчера мы занимались вместе. Продолжим?', 'wave'];
         else if (gap > 1) line = ['Welcome back!', 'Рад снова тебя видеть! Начнём с пары слов?', 'wave'];
       }
-      say(line || pick(back ? PHRASES.back : PHRASES[partOfDay()]), 4600);
+      const pet=window.LexiCompanion?.state();
+      say(pet?[...pet.line,pet.mood==='happy'?'hop':'wave']:line || pick(back ? PHRASES.back : PHRASES[partOfDay()]), 4600);
     } else play('wave'); }, 900);
     blinkTimer = setTimeout(blink, 1800);
     return wrap;

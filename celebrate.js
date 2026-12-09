@@ -43,8 +43,8 @@
   function assess(g, card) {
     if (isPreview(g)) return { tier: 'preview' };
     if (card.classList.contains('crystal-result')) {
-      const m = /(\d)\s*из\s*3/.exec(card.querySelector('.cq-res-stars')?.getAttribute('aria-label') || ''), stars = m ? Number(m[1]) : 0;
-      return { tier: !card.classList.contains('won') ? 'low' : stars >= 3 ? 'perfect' : stars === 2 ? 'good' : 'ok', crystals: true };
+      const stars = (card.querySelector('.cq-res-stars')?.textContent.match(/★/g)||[]).length;
+      return { tier: card.classList.contains('lost') ? 'low' : stars >= 3 ? 'perfect' : stars === 2 ? 'good' : 'ok', crystals: true };
     }
     if (g.mode === 'cards') return { tier: 'cards' };
     if (g.mode === 'pairs') { const m = g.pairMistakes || 0, n = g.words.length || 1; return { tier: m === 0 ? 'perfect' : m <= Math.max(1, Math.round(n * .25)) ? 'good' : m <= n ? 'ok' : 'low', pairs: true }; }
@@ -73,11 +73,32 @@
     return out.slice(0, 3);
   }
 
+  const SOUND_KEY='lexigo_celebration_sound_v1';
+  const muted=()=>read(SOUND_KEY,false)===true;
+  let audio=null,playing=[],soundTimer;
+  function unlock(){try{const Audio=window.AudioContext||window.webkitAudioContext;if(!Audio)return;audio=audio||new Audio();if(audio.state==='suspended')audio.resume().catch(()=>{});}catch{}}
+  function stopSound(){clearTimeout(soundTimer);for(const node of playing){try{node.stop();}catch{}}playing=[];}
+  function fanfare(){
+    if(muted()||document.hidden)return;
+    unlock();if(!audio||audio.state!=='running')return;
+    stopSound();const start=audio.currentTime;
+    [523.25,659.25,783.99,1046.5].forEach((frequency,i)=>{
+      const oscillator=audio.createOscillator(),gain=audio.createGain(),at=start+i*.14;
+      oscillator.type='triangle';oscillator.frequency.value=frequency;
+      gain.gain.setValueAtTime(0,at);gain.gain.linearRampToValueAtTime(.14,at+.018);gain.gain.exponentialRampToValueAtTime(.001,at+.32);
+      oscillator.connect(gain);gain.connect(audio.destination);oscillator.start(at);oscillator.stop(at+.34);oscillator.onended=()=>{oscillator.disconnect();gain.disconnect();};playing.push(oscillator);
+    });soundTimer=setTimeout(()=>{playing=[];},1000);
+  }
+  function clearEffects(){document.querySelectorAll('.lxc-fullscreen').forEach(n=>n.remove());stopSound();}
+  window.addEventListener('pointerdown',unlock,{passive:true});window.addEventListener('keydown',unlock,{passive:true});
+  window.addEventListener('hashchange',clearEffects);
+  document.addEventListener('visibilitychange',()=>{if(document.hidden)clearEffects();});
   /* ---------- конфетти ---------- */
   const COLORS = ['#2c56f5', '#b4ef3a', '#ffc83a', '#ff6a55', '#1fc497', '#7a5cff'];
-  function confetti(host, count) {
+  function confetti(host, count, full = false) {
+    if(full)clearEffects();
     if (reduced() || !count) return;
-    const layer = el('div', 'lxc-confetti'); layer.setAttribute('aria-hidden', 'true');
+    const layer = el('div', 'lxc-confetti'+(full?' lxc-fullscreen':'')); layer.setAttribute('aria-hidden', 'true');
     for (let i = 0; i < count; i++) {
       const p = el('i'); const x = Math.random() * 100, drift = (Math.random() * 2 - 1) * 60;
       p.style.cssText = `left:${x.toFixed(1)}%;background:${COLORS[i % COLORS.length]};--dx:${drift.toFixed(0)}px;--rot:${(Math.random() * 720 - 360).toFixed(0)}deg;animation-delay:${(Math.random() * .25).toFixed(2)}s;animation-duration:${(1.4 + Math.random() * .8).toFixed(2)}s;` + (i % 3 === 0 ? 'border-radius:50%;width:8px;height:8px' : '');
@@ -97,11 +118,13 @@
     if (!img) { img = el('img', 'result-mascot'); img.alt = ''; }
     img.src = happy || tier === 'preview' ? 'assets/lexi-hero.webp' : 'assets/lexi-wave.webp';
     img.width = 220; img.height = 220; img.decoding = 'async';
-    const cat = el('div', 'lxc-cat' + (reduced() ? '' : happy ? ' lxc-jump' : ' lxc-wave')); cat.append(img);
+    const cat = el('div', 'lxc-cat' + (reduced() ? '' : tier === 'low' ? ' lxc-sad' : happy ? ' lxc-jump' : ' lxc-wave')); cat.append(img);
     const bubble = el('p', 'lxc-phrase', phrase(tier));
     stage.append(cat, bubble);
     card.prepend(stage);
-    if (happy && !r.crystals || tier === 'perfect') confetti(stage, tier === 'perfect' || tier === 'boss' ? 28 : 16);
+    if (tier === 'perfect' || tier === 'boss' && r.ratio === 1) { confetti(document.body, 100, true); fanfare(); }
+    else if (happy) confetti(stage, 22);
+    if(tier !== 'preview'){const sound=el('button','lxc-sound');sound.type='button';const label=()=>{sound.textContent=muted()?'🔇 Звук победы выключен':'🔊 Звук победы включён';sound.setAttribute('aria-pressed',String(!muted()));};label();sound.onclick=()=>{write(SOUND_KEY,!muted());label();if(muted())stopSound();else{unlock();if(happy)fanfare();}};stage.append(sound);}
     // счёт и кнопки — рядом, чтобы продолжить можно было сразу
     const metrics = card.querySelector('.result-metrics') || card.querySelector('.cq-res-stats');
     const actions = card.querySelector(':scope > .result-actions');
@@ -122,11 +145,11 @@
   }
 
   function scan() {
-    const card = document.querySelector('#play .lesson-result');
+    const card = document.querySelector('#play .lesson-result, #play .crystal-result');
     if (!card || card.dataset.lxc || typeof game === 'undefined' || !game) return;
     try { enhance(card, game); } catch (e) { console.warn('LEXI celebrate', e); }
   }
   const play = $('play');
-  if (play) new MutationObserver(() => requestAnimationFrame(scan)).observe(play, { childList: true });
+  if (play) new MutationObserver(() => requestAnimationFrame(scan)).observe(play, { childList: true, subtree: true });
   window.LexiCelebrate = Object.freeze({ phrase, assess, PHRASES, confetti });
 })();

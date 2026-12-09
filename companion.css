@@ -1,0 +1,55 @@
+/* A real illustration column: speech participates in layout above the cat. */
+#lexiHome.lexi-home{align-items:start;gap:14px}
+#lexiHome .lexi-hero{display:grid!important;grid-template-columns:minmax(0,1fr) 190px!important;grid-template-rows:auto!important;grid-template-areas:none!important;align-items:center!important;padding:20px!important;gap:14px!important;min-height:0!important;height:auto!important}
+#lexiHome .lexi-hero>.lexi-hero-text{display:block!important;grid-area:auto!important;grid-column:1!important;grid-row:1!important;padding:0!important;min-width:0}
+#lexiHome .lexi-hero-title,#lexiHome .lexi-hero-sub{max-width:100%!important}
+#lexiHome .lexi-hero-title{font-size:clamp(23px,2.1vw,30px)!important}
+#lexiHome .lexi-hero>.lexi-hero-art{position:relative!important;grid-area:auto!important;grid-column:2!important;grid-row:1!important;inset:auto!important;margin:0!important;transform:none!important;width:190px!important;align-self:center!important}
+#lexiHome .lexi-hero>.lexi-hero-art .lexi-live{display:flex!important;flex-direction:column;align-items:center;width:100%!important;max-width:none!important;aspect-ratio:auto!important;margin:0!important;transform:none!important}
+#lexiHome .lexi-hero .lexi-live-bubble{position:relative!important;inset:auto!important;order:0;box-sizing:border-box;width:100%!important;max-width:100%!important;margin:0 0 8px!important;min-height:66px;padding:10px 12px!important;font-size:12px!important;transform:none!important;border-radius:16px!important;z-index:4}
+#lexiHome .lexi-hero .lexi-live-body{position:relative!important;inset:auto!important;width:100%;aspect-ratio:1;order:1}
+#lexiHome .lexi-hero .lexi-live-body img{animation:none!important}
+#lexiHome .lexi-hero .lexi-live-hit{inset:auto 0 0!important;height:190px!important;z-index:3}
+#lexiHome .lexi-hero .lexi-live-shadow{bottom:0}
+#lexiHome .lexi-panel{gap:10px}
+#lexiHome .lexi-panel .companion-card{grid-column:1/-1}
+.companion-card{padding:16px 18px;border-radius:18px;border:1px solid #dfe7f7;background:#f6f9ff;color:#203366;min-width:0;box-sizing:border-box}
+.companion-heading,.companion-counts,.companion-goal{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap}
+.companion-heading h2{font-size:18px!important;line-height:1.3;margin:0!important}.companion-mood{font-size:12px;color:#52658c}
+.companion-counts{justify-content:flex-start;margin:12px 0;font-size:25px}.companion-counts b{font-variant-numeric:tabular-nums}
+.companion-stars{color:#8e5c00}.companion-goal{font-size:13px;font-weight:700;gap:6px}
+.companion-goal progress{flex-basis:100%;width:100%;height:8px;accent-color:#3869e9;border:0;border-radius:10px;overflow:hidden}
+.companion-rule,.companion-next{font-size:13px;line-height:1.5;margin:10px 0;color:#52658c}
+.companion-link{font-size:13px;font-weight:800;display:inline-flex;align-items:center;min-height:36px;color:#274fb7}
+.companion-collection{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;margin-top:12px}
+.companion-item{font:inherit;text-align:center;padding:12px 8px;border:1px solid #d9e3f6;border-radius:14px;background:#fff;color:#5a6784;display:flex;flex-direction:column;align-items:center;gap:5px;min-width:0;min-height:110px}
+.companion-item>span{font-size:30px}.companion-item>b{font-size:13px}.companion-item>small{font-size:11px}
+.companion-item:disabled>span{filter:grayscale(1);opacity:.5}.companion-item.unlocked{cursor:pointer;color:#203366}.companion-item[aria-pressed=true]{border:2px solid #3764df;background:#eaf1ff}.companion-item:focus-visible{outline:3px solid #7d9fff;outline-offset:3px}
+.companion-accessory{position:absolute;bottom:3%;right:2%;font-size:38px;z-index:2;pointer-events:none;filter:drop-shadow(0 3px 4px #172b6440)}
+.lexi-live[data-mood=missing] .lexi-live-body{animation:companion-wait 6s ease-in-out infinite!important;filter:saturate(.8)}
+.lexi-live[data-mood=sleepy] .lexi-live-body{animation:companion-wait 8s ease-in-out infinite!important;filter:saturate(.75)}
+.lexi-live[data-mood=happy] .lexi-live-body{animation:companion-joy 3s ease-in-out infinite!important}
+@keyframes companion-wait{50%{transform:translateY(3px) rotate(-3deg)}}
+@keyframes companion-joy{0%,85%,100%{transform:translateY(0)}90%{transform:translateY(-9px)}95%{transform:translateY(-3px)}}
+@media(min-width:901px){#lexiHome .lexi-hero .hero-go span{font-size:19px!important}#lexiHome .companion-card.compact{padding:12px 14px}#lexiHome .companion-heading h2{font-size:15px!important}#lexiHome .companion-counts{font-size:21px;margin:6px 0}}
+@media(max-width:640px){
+ #lexiHome .lexi-hero{grid-template-columns:minmax(0,1fr) 110px!important;padding:16px!important;gap:10px!important}
+ #lexiHome .lexi-hero>.lexi-hero-art{width:110px!important;align-self:center!important}
+ #lexiHome .lexi-hero .lexi-live-bubble{display:none!important}
+ #lexiHome .lexi-hero .lexi-live-hit{height:110px!important}
+ #lexiHome .lexi-hero .hero-go{width:100%;max-width:100%!important;padding:10px!important}
+ #lexiHome .lexi-hero .hero-go span{white-space:normal!important;font-size:17px!important}
+ #lexiHome .lexi-hero-title{font-size:23px!important}#lexiHome .lexi-hero-sub{font-size:13px!important}
+ #lexiHome .lexi-personal-progress.has-number .pp-text small{display:none}
+ .companion-card{padding:14px}.companion-collection{grid-template-columns:repeat(2,minmax(0,1fr))}
+ .companion-accessory{font-size:25px}
+}
+@media(max-width:370px){#lexiHome .lexi-hero{grid-template-columns:minmax(0,1fr) 88px!important}#lexiHome .lexi-hero>.lexi-hero-art{width:88px!important}#lexiHome .lexi-hero-title{font-size:21px!important}}
+@media(prefers-reduced-motion:reduce){.lexi-live[data-mood] .lexi-live-body{animation:none!important}}
+#lexiHome>.companion-card.compact{grid-column:1/-1;display:grid;grid-template-columns:1fr auto;gap:6px 24px;padding:12px 18px}
+#lexiHome>.companion-card.compact .companion-counts{grid-column:2;grid-row:1;margin:0;font-size:23px}
+#lexiHome>.companion-card.compact .companion-goal{grid-column:1;grid-row:2}
+#lexiHome>.companion-card.compact .companion-next{grid-column:1;grid-row:3;margin:0}
+#lexiHome>.companion-card.compact .companion-link{grid-column:2;grid-row:2/4;align-self:center}
+#lexiHome>.companion-card.compact .companion-heading{justify-content:flex-start}
+@media(max-width:640px){#lexiHome>.companion-card.compact{gap:6px 12px;padding:12px}#lexiHome>.companion-card.compact .companion-mood{display:none}#lexiHome>.companion-card.compact .companion-next{font-size:11px}#lexiHome>.companion-card.compact .companion-link{font-size:11px}}

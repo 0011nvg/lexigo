@@ -28,3 +28,13 @@
 body.calm .lxc-confetti{display:none}
 /* на телефоне во время игры уведомления Лекси — сверху, чтобы не закрывать кнопки ответа и «Следующий раунд» */
 @media (max-width:600px){body[data-page="play"] .lexi-toasts{bottom:auto;top:calc(78px + env(safe-area-inset-top))}}
+/* A short page-wide celebration leaves every control clickable. */
+.lxc-confetti.lxc-fullscreen{position:fixed;inset:0;width:100vw;height:100dvh;z-index:10000;overflow:hidden;pointer-events:none}
+.lxc-fullscreen i{width:10px;height:15px;animation-name:lxcPageFall}
+.lxc-sound{font:700 12px/1.3 inherit;border:1px solid #dfe7f7;border-radius:20px;padding:8px 12px;background:#fff;color:#344975;cursor:pointer;margin:0 0 8px;min-height:36px}
+.lxc-sound:focus-visible{outline:3px solid #80a5ff;outline-offset:3px}
+.lxc-sad{animation:lxcSad 2.5s ease-in-out 2;filter:saturate(.75)}
+@keyframes lxcSad{0%,100%{transform:rotate(-5deg) translateY(3px)}50%{transform:rotate(0) translateY(6px)}}
+@keyframes lxcPageFall{0%{opacity:1;transform:translate3d(0,-20px,0) rotate(0)}80%{opacity:1}100%{opacity:0;transform:translate3d(var(--dx,0),105dvh,0) rotate(var(--rot,360deg))}}
+@media(prefers-reduced-motion:reduce){.lxc-sad{animation:none!important}}
+body.calm .lxc-sad{animation:none!important}

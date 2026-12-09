@@ -374,7 +374,8 @@
     const art = el('div', 'lexi-hero-art');
     if (window.LexiLive) art.append(window.LexiLive.art());
     else { const img = el('img'); img.src = 'assets/lexi-wave.webp'; img.alt = 'Котёнок Лекси в синей толстовке с кристаллом'; img.width = 520; img.height = 520; img.decoding = 'async'; art.append(img); }
-    hero.append(art, txt); host.append(hero);
+    hero.append(txt, art); host.append(hero);
+    if(window.LexiCompanion) hero.dataset.mood=LexiCompanion.state().mood;
     const panel = el('section', 'lexi-panel'); panel.setAttribute('aria-labelledby', 'missionsTitle');
     const lv = levelOf(quest.xp);
     const level = el('div', 'lexi-level'); level.innerHTML = '<span class="lvl-num"></span><div><b class="lvl-title"></b><div class="lvl-track"><i></i></div><small class="lvl-xp"></small></div>';
@@ -389,7 +390,7 @@
     const chest = el('div', 'lexi-chest' + (d.chest ? ' open' : '')); chest.append(el('span', 'chest-icon'), el('span', null, d.chest ? 'Сундук открыт: +40 XP' : 'Выполни 3 миссии — откроется сундук дня (+40 XP)')); missions.append(chest);
     const streak = el('div', 'lexi-streak'); const alive = quest.streak.last && dayDiff(quest.streak.last, today()) <= 1 ? quest.streak.count : 0;
     streak.append(el('b', null, alive), el('span', null, alive ? (alive === 1 ? 'день подряд' : 'дней подряд') + ' · рекорд ' + quest.streak.best : 'Начни серию сегодня'));
-    panel.append(level, streak, missions); host.append(panel);
+    panel.append(level, streak, missions); host.append(panel); if(window.LexiCompanion)host.append(LexiCompanion.panel(undefined,true));
     decorateCourseCards();
   }
   function lessonLabel(path) {
@@ -474,11 +475,12 @@
       sec.append(lvl, ladder, el('p', 'dashboard-note', 'XP начисляется только за верные ответы: 2 XP за узнавание, 4 XP за слово по памяти, не больше двух раз за слово в день. Ещё XP — за миссии дня, сундук и победу над стражем модуля.'));
       const grid = el('div', 'badge-grid');
       for (const [id, name, rule] of BADGES) { const card = el('article', 'badge-card' + (quest.badges[id] ? ' earned' : '')); card.append(el('span', 'badge-icon badge-' + id), el('h3', null, name), el('p', null, rule), el('strong', null, quest.badges[id] ? 'Получено' : 'Ещё впереди')); grid.append(card); }
-      sec.append(grid); host.querySelector('h1')?.after(sec);
+      sec.append(grid); if(window.LexiCompanion)sec.append(LexiCompanion.panel()); host.querySelector('h1')?.after(sec);
     } else if (page === 'profile') {
       const words = allWords().filter(isLexicalEntry); let recog = 0, recall = 0, hard = 0;
       for (const w of words) { const p = progress[w.id]; if (!p) continue; if ((p.recognition || 0) >= 1) recog++; if ((p.recall || 0) >= 1) recall++; if ((p.wrong || 0) > 0 && (p.streak || 0) < 2) hard++; }
       const sec = el('section', 'lexi-journey skills'); sec.append(el('h2', null, 'Мои навыки'));
+      if(window.LexiCompanion) sec.append(LexiCompanion.panel());
       for (const [label, value, hint] of [['Узнаю слово', recog, 'выбор перевода, верно/неверно, пары, на слух'], ['Вспоминаю и пишу', recall, 'слова, написанные по памяти'], ['Нужно повторить', hard, 'слова с ошибками — «Работа над ошибками»']]) {
         const row = el('div', 'skill-row'); row.append(el('span', null, label), el('b', null, value), el('small', null, hint)); sec.append(row);
       }
@@ -529,6 +531,7 @@
     if (Number.isFinite(s.streak) && s.streak >= 0) { quest.streak.count = Math.floor(s.streak); if (typeof s.streakLast === 'string' && /^\d{4}-\d{2}-\d{2}$/.test(s.streakLast)) quest.streak.last = s.streakLast; }
     if (Number.isFinite(s.best)) quest.streak.best = Math.max(quest.streak.best, Math.floor(s.best));
     if (typeof s.lastLesson === 'string' && /^\/lesson\/\d+\/(m?\d+)$/.test(s.lastLesson) && !quest.lastLesson) quest.lastLesson = s.lastLesson;
+    if(Number.isFinite(s.perfectGames))quest.perfectGames=Math.floor(s.perfectGames);
     saveQuest(); refreshChrome();
     try { if (document.body.dataset.page === 'home') renderHome(); } catch { /* cosmetic */ }
   }

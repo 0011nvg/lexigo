@@ -5,7 +5,7 @@
   const Hint = window.LexigoAccountHint, uid = Hint?.uid();
   const keys = new Set(['lexigo_my_class_v1', 'lexigo_fav_modules_v1', 'lexigo_last_activity_v1',
     'lexigo_hard_words_v1', 'lexigo_word_selection_v1', 'lexigo_boss_types_v1',
-    'lexigo_shared_done_v1', 'lexigo_ws_custom_v1', 'lexigo_lesson_draft_v1']);
+    'lexigo_companion_item_v1', 'lexigo_shared_done_v1', 'lexigo_ws_custom_v1', 'lexigo_lesson_draft_v1']);
   const META = 'lexigo_account_sync_v1', proto = Storage.prototype;
   const get = proto.getItem, set = proto.setItem, remove = proto.removeItem;
   let state = uid ? 'pending' : 'guest', busy = false, timer;

@@ -12,11 +12,23 @@ async function fresh(viewport = { width: 1280, height: 900 }) {
   page.on('console', m => { if (m.type() === 'error') errors.push(m.text()); });
   return page;
 }
+async function arrangeBuilder(page, seq) {
+ const tiles=page.locator('#play .builder-line button');
+ assert.equal(await tiles.count(),seq.length,'all tiles are in the single field');
+ for(let i=0;i<seq.length;i++){
+  const letters=await tiles.allTextContents();
+  if(letters[i]===seq[i])continue;
+  const from=letters.findIndex((ch,j)=>j>i&&ch===seq[i]);
+  assert.ok(from>=0,'letter exists: '+seq[i]);
+  await tiles.nth(from).click();await tiles.nth(i).click();
+ }
+ assert.deepEqual(await tiles.allTextContents(),seq,'reordered word');
+}
 const solve = async page => {
   const st = await page.evaluate(() => ({ en: game.words[game.index].en, ru: game.words[game.index].ru, kind: game.activeQuestionMode, idx: game.index }));
-  if (await page.locator('#play .builder-bank').count()) {
-    const target = st.en.trim().includes(' ') ? st.en.trim().split(/\s+/) : [...st.en.trim()];
-    for (const t of target) await page.locator('#play .builder-bank .builder-token:not([hidden])').filter({ hasText: new RegExp('^' + t.replace(/[.*+?^${}()|[\]\\]/g, '\\$&') + '$') }).first().click();
+  if (await page.locator('#play .builder-line').count()) {
+    const target = await page.evaluate(() => Array.from(LexiWordBuilder.answer(game.words[game.index].en)));
+    await arrangeBuilder(page,target);
     await page.locator('#play .builder-tools button', { hasText: 'Проверить' }).click();
   } else if (await page.locator('#play .answerbox input:not([disabled])').count()) {
     await page.fill('#play .answerbox input', st.en); await page.locator('#play .answerbox button').first().click();

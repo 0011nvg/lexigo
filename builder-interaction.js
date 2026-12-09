@@ -7,7 +7,7 @@ window.LexiBuilderInteraction = function(root, model, actions, C) {
  status.setAttribute('role','status');
  Object.assign(status.style,{position:'absolute',width:'1px',height:'1px',overflow:'hidden',clipPath:'inset(50%)',whiteSpace:'nowrap'});
  line.setAttribute('role','group');line.setAttribute('aria-label',model.joiner?'Порядок слов':'Порядок букв');
- Object.assign(line.style,{display:'flex',flexWrap:'wrap',justifyContent:'center',alignItems:'center',gap:'8px',userSelect:'none',webkitUserSelect:'none',touchAction:'none',padding:'12px',minHeight:'72px'});
+ Object.assign(line.style,{display:'flex',flexWrap:'wrap',justifyContent:'center',alignItems:'center',gap:'8px',userSelect:'none',webkitUserSelect:'none',touchAction:'pan-y',padding:'12px',minHeight:'72px',borderStyle:'solid',borderColor:'#dce3f7'});
  let done=false,selected=null,drag=null;
  const buttons=new Map(), motion=new Map();
  const reduced=()=>window.matchMedia?.('(prefers-reduced-motion: reduce)').matches;
@@ -72,12 +72,12 @@ window.LexiBuilderInteraction = function(root, model, actions, C) {
  function startVisual(d){
   d.moved=true;
   for(const a of motion.values())a.cancel();motion.clear();
-  const rect=d.button.getBoundingClientRect(),ghost=d.button.cloneNode(true);
+  const rect=d.button.getBoundingClientRect(),ghost=d.button.cloneNode(true),font=getComputedStyle(d.button);
   d.slots=order.map(p=>{const r=buttons.get(p.id).getBoundingClientRect();return {x:r.left+r.width/2,y:r.top+r.height/2};});
   d.offsetX=d.x-rect.left;d.offsetY=d.y-rect.top;d.width=rect.width;d.height=rect.height;
   d.originalStyle={color:d.button.style.color,background:d.button.style.background,border:d.button.style.border,boxShadow:d.button.style.boxShadow,outline:d.button.style.outline,cursor:d.button.style.cursor};
   ghost.removeAttribute('id');ghost.setAttribute('aria-hidden','true');ghost.setAttribute('aria-pressed','false');ghost.tabIndex=-1;
-  Object.assign(ghost.style,{position:'fixed',left:'0',top:'0',width:rect.width+'px',height:rect.height+'px',margin:'0',padding:'0',pointerEvents:'none',zIndex:'2147483647',background:'linear-gradient(145deg,#7184ff,#4658d4)',color:'#fff',border:'2px solid #fff',borderRadius:'14px',boxShadow:'0 10px 24px rgba(48,64,160,.45),0 0 0 3px #8997ff',outline:'none',fontSize:getComputedStyle(d.button).fontSize,fontWeight:'800',transition:'none',animation:'none',cursor:'grabbing'});
+  Object.assign(ghost.style,{position:'fixed',left:'0',top:'0',width:rect.width+'px',height:rect.height+'px',margin:'0',padding:'0',pointerEvents:'none',zIndex:'2147483647',background:'linear-gradient(145deg,#7184ff,#4658d4)',color:'#fff',border:'2px solid #fff',borderRadius:'14px',boxShadow:'0 10px 24px rgba(48,64,160,.45),0 0 0 3px #8997ff',outline:'none',fontSize:font.fontSize,fontFamily:font.fontFamily,fontWeight:'800',display:'grid',placeItems:'center',boxSizing:'border-box',transition:'none',animation:'none',cursor:'grabbing'});
   document.body.append(ghost);d.ghost=ghost;
   Object.assign(d.button.style,{color:'transparent',background:'rgba(112,132,255,.13)',border:'2px dashed #6c80ef',boxShadow:'none',outline:'none',cursor:'grabbing'});
  }
@@ -90,7 +90,8 @@ window.LexiBuilderInteraction = function(root, model, actions, C) {
   const clamp=(n,min,max)=>Math.max(min,Math.min(Math.max(min,max),n));
   const gx=clamp(e.clientX-d.offsetX,bounds.left,bounds.right-d.width);
   const gy=clamp(e.clientY-d.offsetY,bounds.top,bounds.bottom-d.height);
-  d.ghost.style.transform='translate3d('+gx+'px,'+gy+'px,0) scale(1.09)';
+  const lift=d.pointerType==='touch'?Math.min(12,Math.max(0,gy-bounds.top+4)):0;
+  d.ghost.style.transform='translate3d('+gx+'px,'+(gy-lift)+'px,0) scale(1.12)';
   // Stable slot centres avoid feedback loops while neighbouring tiles animate.
   const x=gx+d.width/2,y=gy+d.height/2;
   let to=order.findIndex(p=>p.id===d.id),best=Infinity;
@@ -104,6 +105,7 @@ window.LexiBuilderInteraction = function(root, model, actions, C) {
   const b=C.button(p.text,()=>{},'builder-token placed');
   b.dataset.tile=String(p.id);
   Object.assign(b.style,{touchAction:'none',cursor:'grab',minWidth:'44px',minHeight:'44px',userSelect:'none',webkitUserSelect:'none',animation:'none',transition:'none'});
+  if(!model.joiner)Object.assign(b.style,{width:'clamp(44px, 7vw, 56px)',height:'52px',padding:'0',flex:'0 0 auto',display:'inline-grid',placeItems:'center',fontSize:'22px',boxSizing:'border-box'});
   b.draggable=false;
   b.addEventListener('dragstart',e=>e.preventDefault());
   b.addEventListener('click',e=>{if(e.detail===0&&!drag)tap(p.id);});
@@ -122,7 +124,7 @@ window.LexiBuilderInteraction = function(root, model, actions, C) {
   const b=e.target.closest('.builder-token');
   if(done||drag||!b||!line.contains(b)||e.button!==0||e.isPrimary===false)return;
   const id=+b.dataset.tile;
-  drag={id,button:b,pointerId:e.pointerId,x:e.clientX,y:e.clientY,moved:false,originalOrder:order.slice(),previousSelection:selected};
+  drag={id,button:b,pointerId:e.pointerId,pointerType:e.pointerType,x:e.clientX,y:e.clientY,moved:false,originalOrder:order.slice(),previousSelection:selected};
   selected=id;refreshSelection();line.setPointerCapture(e.pointerId);
  });
  line.addEventListener('pointermove',updateDrag);

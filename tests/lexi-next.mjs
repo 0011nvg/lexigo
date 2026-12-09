@@ -44,12 +44,15 @@ try{
  await tiles.nth(1).press('ArrowRight');assert.equal(await value(),'apepl','keyboard reorders');
  await page.getByRole('button',{name:'↺ Сначала',exact:true}).click();assert.equal(await value(),original,'reset restores initial shuffle');
  await page.setViewportSize({width:390,height:844});await arrangeBuilder(page,[...'eappl']);
+ await tiles.first().scrollIntoViewIfNeeded();
  const a=await tiles.first().boundingBox(),z=await tiles.last().boundingBox(),cdp=await page.context().newCDPSession(page);
+ await cdp.send('Emulation.setTouchEmulationEnabled',{enabled:true,maxTouchPoints:1});
  const x=a.x+a.width/2,y=a.y+a.height/2,tx=z.x+z.width/2,ty=z.y+z.height/2;
  await cdp.send('Input.dispatchTouchEvent',{type:'touchStart',touchPoints:[{x,y}]});
- for(let i=1;i<=8;i++)await cdp.send('Input.dispatchTouchEvent',{type:'touchMove',touchPoints:[{x:x+(tx-x)*i/8,y:y+(ty-y)*i/8}]});
+ for(let i=1;i<=8;i++){await cdp.send('Input.dispatchTouchEvent',{type:'touchMove',touchPoints:[{x:x+(tx-x)*i/8,y:y+(ty-y)*i/8}]});await page.evaluate(()=>new Promise(resolve=>requestAnimationFrame(resolve)));}
+ await page.waitForFunction(()=>[...document.querySelectorAll('.builder-line button')].map(b=>b.textContent).join('')==='apple',null,{timeout:3000});
  assert.equal(await value(),'apple','touch live insertion');
- await cdp.send('Input.dispatchTouchEvent',{type:'touchEnd',touchPoints:[]});await cdp.detach();
+ await cdp.send('Input.dispatchTouchEvent',{type:'touchEnd',touchPoints:[]});await cdp.send('Emulation.setTouchEmulationEnabled',{enabled:false});await cdp.detach();
  assert.equal(await value(),'apple');assert.ok(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth),'mobile does not overflow');
  await page.screenshot({path:'test-results/lexi-builder-mobile.png'});
  await page.setViewportSize({width:1366,height:768});

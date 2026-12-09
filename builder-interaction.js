@@ -1,14 +1,16 @@
-/* Shared local/cloud builder: one field, pointer drag-and-swap, tap and keyboard fallback. */
+/* Shared word builder: one persistent field, live insertion, pointer/keyboard support. */
 window.LexiBuilderInteraction = function(root, model, actions, C) {
  const initial=model.tiles.map((text,id)=>({text,id})), order=initial.slice();
  const line=C.element('div',null,'builder-line'), tools=C.element('div',null,'builder-tools');
- const hint=C.element('p',model.joiner?'Перетаскивай слова, чтобы поставить их в правильном порядке.':'Перетаскивай буквы, чтобы собрать слово.','muted tiny');
+ const hint=C.element('p',model.joiner?'Перетащи слово на нужное место.':'Зажми букву и перетащи её на нужное место.','muted tiny');
  const status=C.element('p','','muted tiny');
  status.setAttribute('role','status');
+ Object.assign(status.style,{position:'absolute',width:'1px',height:'1px',overflow:'hidden',clipPath:'inset(50%)',whiteSpace:'nowrap'});
  line.setAttribute('role','group');line.setAttribute('aria-label',model.joiner?'Порядок слов':'Порядок букв');
- Object.assign(line.style,{display:'flex',flexWrap:'wrap',justifyContent:'center',alignItems:'center',gap:'8px',userSelect:'none',webkitUserSelect:'none'});
- let done=false,selected=null,drag=null,suppressClick=false;
- const buttons=new Map();
+ Object.assign(line.style,{display:'flex',flexWrap:'wrap',justifyContent:'center',alignItems:'center',gap:'8px',userSelect:'none',webkitUserSelect:'none',touchAction:'none',padding:'12px',minHeight:'72px'});
+ let done=false,selected=null,drag=null;
+ const buttons=new Map(), motion=new Map();
+ const reduced=()=>window.matchMedia?.('(prefers-reduced-motion: reduce)').matches;
  function announce(){status.textContent='Текущий порядок: '+order.map(p=>p.text).join(' ');}
  function paint(focusId){
   line.replaceChildren(...order.map((p,i)=>{
@@ -19,88 +21,119 @@ window.LexiBuilderInteraction = function(root, model, actions, C) {
   }));
   if(focusId!=null)buttons.get(focusId)?.focus({preventScroll:true});
  }
- function swap(a,b,focus=false){
-  if(done||a===b)return;
-  const i=order.findIndex(p=>p.id===a),j=order.findIndex(p=>p.id===b);
-  if(i<0||j<0)return;
-  [order[i],order[j]]=[order[j],order[i]];
-  selected=null;paint(focus?a:null);announce();
+ function refreshSelection(){
+  for(const [id,b] of buttons)b.setAttribute('aria-pressed',String(selected===id));
+ }
+ function move(id,to,{focus=false,animate=true}={}){
+  const from=order.findIndex(p=>p.id===id);
+  if(done||from<0||to<0||to>=order.length||from===to)return;
+  const before=new Map();
+  if(animate&&!reduced())for(const [key,b] of buttons)before.set(key,b.getBoundingClientRect());
+  for(const a of motion.values())a.cancel();motion.clear();
+  const [tile]=order.splice(from,1);order.splice(to,0,tile);paint(focus?id:null);
+  if(animate&&!reduced())for(const [key,b] of buttons){
+   if(key===drag?.id)continue;
+   const first=before.get(key),last=b.getBoundingClientRect();if(!first)continue;
+   const dx=first.left-last.left,dy=first.top-last.top;
+   if((Math.abs(dx)>1||Math.abs(dy)>1)&&b.animate){
+    motion.set(key,b.animate([{transform:'translate('+dx+'px,'+dy+'px)'},{transform:'translate(0,0)'}],{duration:190,easing:'cubic-bezier(.2,.8,.2,1)'}));
+   }
+  }
+  if(!drag)announce();
  }
  function tap(id){
   if(done)return;
-  if(selected!=null&&selected!==id){swap(selected,id,true);return;}
-  selected=selected===id?null:id;paint(id);
+  if(selected!=null&&selected!==id){const picked=selected;selected=null;move(picked,order.findIndex(p=>p.id===id),{focus:true});refreshSelection();return;}
+  selected=selected===id?null:id;refreshSelection();
+ }
+ function stopDrag(restore=false){
+  if(!drag)return;
+  const d=drag;drag=null;
+  d.ghost?.remove();
+  if(d.moved){
+   Object.assign(d.button.style,d.originalStyle);
+   selected=null;
+   if(restore){for(const a of motion.values())a.cancel();motion.clear();order.splice(0,order.length,...d.originalOrder);paint();}
+   refreshSelection();announce();
+  }else{selected=d.previousSelection;refreshSelection();}
+  if(line.hasPointerCapture?.(d.pointerId))line.releasePointerCapture(d.pointerId);
  }
  const clear=C.button('↺ Сначала',()=>{
   if(done)return;
-  cancelDrag();order.splice(0,order.length,...initial);selected=null;paint();status.textContent='Исходный порядок восстановлен.';
+  stopDrag(true);for(const a of motion.values())a.cancel();motion.clear();
+  order.splice(0,order.length,...initial);selected=null;paint();status.textContent='Исходный порядок восстановлен.';
  },'btn secondary');
  const check=C.button('Проверить',()=>{
   if(done)return;
-  cancelDrag();done=true;selected=null;paint();
+  stopDrag(false);done=true;selected=null;refreshSelection();
   for(const b of root.querySelectorAll('button'))b.disabled=true;
   actions.submitBuild(order.map(p=>p.text).join(model.joiner??''));
  });
- function targetAt(x,y){
-  const node=document.elementFromPoint(x,y)?.closest('.builder-token');
-  return node&&line.contains(node)?node:null;
+ function startVisual(d){
+  d.moved=true;
+  for(const a of motion.values())a.cancel();motion.clear();
+  const rect=d.button.getBoundingClientRect(),ghost=d.button.cloneNode(true);
+  d.slots=order.map(p=>{const r=buttons.get(p.id).getBoundingClientRect();return {x:r.left+r.width/2,y:r.top+r.height/2};});
+  d.offsetX=d.x-rect.left;d.offsetY=d.y-rect.top;d.width=rect.width;d.height=rect.height;
+  d.originalStyle={color:d.button.style.color,background:d.button.style.background,border:d.button.style.border,boxShadow:d.button.style.boxShadow,outline:d.button.style.outline,cursor:d.button.style.cursor};
+  ghost.removeAttribute('id');ghost.setAttribute('aria-hidden','true');ghost.setAttribute('aria-pressed','false');ghost.tabIndex=-1;
+  Object.assign(ghost.style,{position:'fixed',left:'0',top:'0',width:rect.width+'px',height:rect.height+'px',margin:'0',padding:'0',pointerEvents:'none',zIndex:'2147483647',background:'linear-gradient(145deg,#7184ff,#4658d4)',color:'#fff',border:'2px solid #fff',borderRadius:'14px',boxShadow:'0 10px 24px rgba(48,64,160,.45),0 0 0 3px #8997ff',outline:'none',fontSize:getComputedStyle(d.button).fontSize,fontWeight:'800',transition:'none',animation:'none',cursor:'grabbing'});
+  document.body.append(ghost);d.ghost=ghost;
+  Object.assign(d.button.style,{color:'transparent',background:'rgba(112,132,255,.13)',border:'2px dashed #6c80ef',boxShadow:'none',outline:'none',cursor:'grabbing'});
  }
- function markTarget(node){
-  if(!drag||drag.target===node)return;
-  if(drag.target)drag.target.style.boxShadow=drag.targetShadow;
-  drag.target=node;
-  if(node){drag.targetShadow=node.style.boxShadow;node.style.boxShadow='0 0 0 3px #5260ca, 0 0 0 6px rgba(82,96,202,.22)';}
- }
- function cancelDrag(){
-  if(!drag)return;
-  const d=drag;markTarget(null);drag=null;
-  d.ghost?.remove();d.button.style.opacity=d.opacity;d.button.style.cursor='grab';
-  if(d.button.hasPointerCapture?.(d.pointerId))d.button.releasePointerCapture(d.pointerId);
+ function updateDrag(e){
+  const d=drag;if(!d||done||d.pointerId!==e.pointerId)return;
+  if(!d.moved&&Math.hypot(e.clientX-d.x,e.clientY-d.y)<5)return;
+  if(!d.moved)startVisual(d);
+  e.preventDefault();
+  const bounds=line.getBoundingClientRect();
+  const clamp=(n,min,max)=>Math.max(min,Math.min(Math.max(min,max),n));
+  const gx=clamp(e.clientX-d.offsetX,bounds.left,bounds.right-d.width);
+  const gy=clamp(e.clientY-d.offsetY,bounds.top,bounds.bottom-d.height);
+  d.ghost.style.transform='translate3d('+gx+'px,'+gy+'px,0) scale(1.09)';
+  // Stable slot centres avoid feedback loops while neighbouring tiles animate.
+  const x=gx+d.width/2,y=gy+d.height/2;
+  let to=order.findIndex(p=>p.id===d.id),best=Infinity;
+  for(let i=0;i<d.slots.length;i++){
+   const s=d.slots[i],dist=(s.x-x)**2+2*(s.y-y)**2;
+   if(dist<best){best=dist;to=i;}
+  }
+  move(d.id,to);
  }
  for(const p of initial){
-  const b=C.button(p.text,()=>tap(p.id),'builder-token placed');
+  const b=C.button(p.text,()=>{},'builder-token placed');
   b.dataset.tile=String(p.id);
-  Object.assign(b.style,{touchAction:'none',cursor:'grab',minWidth:'44px',minHeight:'44px',userSelect:'none',webkitUserSelect:'none'});
+  Object.assign(b.style,{touchAction:'none',cursor:'grab',minWidth:'44px',minHeight:'44px',userSelect:'none',webkitUserSelect:'none',animation:'none',transition:'none'});
   b.draggable=false;
   b.addEventListener('dragstart',e=>e.preventDefault());
-  b.addEventListener('pointerdown',e=>{
-   if(done||drag||e.button!==0||e.isPrimary===false)return;
-   suppressClick=false;
-   drag={button:b,id:p.id,pointerId:e.pointerId,x:e.clientX,y:e.clientY,opacity:b.style.opacity,target:null,ghost:null};
-   b.setPointerCapture(e.pointerId);
-  });
-  b.addEventListener('pointermove',e=>{
-   if(!drag||drag.pointerId!==e.pointerId||drag.button!==b||done)return;
-   if(!drag.ghost&&Math.hypot(e.clientX-drag.x,e.clientY-drag.y)<6)return;
-   if(!drag.ghost){
-    const rect=b.getBoundingClientRect(),ghost=b.cloneNode(true);
-    ghost.removeAttribute('id');ghost.setAttribute('aria-hidden','true');ghost.tabIndex=-1;
-    Object.assign(ghost.style,{position:'fixed',left:'0',top:'0',width:rect.width+'px',height:rect.height+'px',margin:'0',pointerEvents:'none',zIndex:'2147483647',opacity:'.96',boxShadow:'0 10px 24px rgba(0,0,0,.24)',transition:'none',animation:'none',cursor:'grabbing'});
-    drag.offsetX=drag.x-rect.left;drag.offsetY=drag.y-rect.top;drag.ghost=ghost;document.body.append(ghost);b.style.opacity='.35';b.style.cursor='grabbing';
-   }
-   e.preventDefault();
-   drag.ghost.style.transform='translate3d('+(e.clientX-drag.offsetX)+'px,'+(e.clientY-drag.offsetY)+'px,0) scale(1.05)';
-   const target=targetAt(e.clientX,e.clientY);markTarget(target===b?null:target);
-  });
-  b.addEventListener('pointerup',e=>{
-   if(!drag||drag.pointerId!==e.pointerId||drag.button!==b)return;
-   const moved=!!drag.ghost||Math.hypot(e.clientX-drag.x,e.clientY-drag.y)>=6;
-   const target=moved?targetAt(e.clientX,e.clientY):null;
-   cancelDrag();
-   if(moved){suppressClick=true;e.preventDefault();if(target&&target!==b)swap(p.id,+target.dataset.tile);}
-  });
-  b.addEventListener('pointercancel',e=>{if(drag?.pointerId===e.pointerId)cancelDrag();});
-  b.addEventListener('lostpointercapture',e=>{if(drag?.pointerId===e.pointerId)cancelDrag();});
-  b.addEventListener('click',e=>{if(suppressClick&&e.detail!==0){suppressClick=false;e.preventDefault();e.stopImmediatePropagation();}},true);
+  b.addEventListener('click',e=>{if(e.detail===0&&!drag)tap(p.id);});
   b.addEventListener('keydown',e=>{
-   if(done)return;
+   if(done||drag)return;
    const i=order.findIndex(item=>item.id===p.id);
    if(['ArrowLeft','ArrowRight','ArrowUp','ArrowDown'].includes(e.key)){
     e.preventDefault();const step=['ArrowLeft','ArrowUp'].includes(e.key)?-1:1;
-    if(order[i+step])swap(p.id,order[i+step].id,true);
-   }else if(e.key==='Escape'){selected=null;paint(p.id);}
+    selected=p.id;move(p.id,i+step,{focus:true});refreshSelection();
+   }else if(e.key==='Escape'){selected=null;refreshSelection();}
   });
   buttons.set(p.id,b);
  }
+ // Capture on the persistent field, not the tile: reordering children never loses the gesture.
+ line.addEventListener('pointerdown',e=>{
+  const b=e.target.closest('.builder-token');
+  if(done||drag||!b||!line.contains(b)||e.button!==0||e.isPrimary===false)return;
+  const id=+b.dataset.tile;
+  drag={id,button:b,pointerId:e.pointerId,x:e.clientX,y:e.clientY,moved:false,originalOrder:order.slice(),previousSelection:selected};
+  selected=id;refreshSelection();line.setPointerCapture(e.pointerId);
+ });
+ line.addEventListener('pointermove',updateDrag);
+ line.addEventListener('pointerup',e=>{
+  if(!drag||drag.pointerId!==e.pointerId)return;
+  updateDrag(e);
+  const d=drag,moved=d.moved;stopDrag(false);
+  if(moved)e.preventDefault();else tap(d.id);
+ });
+ line.addEventListener('pointercancel',e=>{if(drag?.pointerId===e.pointerId)stopDrag(true);});
+ line.addEventListener('lostpointercapture',e=>{if(drag?.pointerId===e.pointerId)stopDrag(true);});
+ line.addEventListener('contextmenu',e=>{if(drag)e.preventDefault();});
  tools.append(clear,check);root.append(hint,line,tools,status);paint();
 };

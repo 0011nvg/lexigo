@@ -53,3 +53,6 @@
 #lexiHome>.companion-card.compact .companion-link{grid-column:2;grid-row:2/4;align-self:center}
 #lexiHome>.companion-card.compact .companion-heading{justify-content:flex-start}
 @media(max-width:640px){#lexiHome>.companion-card.compact{gap:6px 12px;padding:12px}#lexiHome>.companion-card.compact .companion-mood{display:none}#lexiHome>.companion-card.compact .companion-next{font-size:11px}#lexiHome>.companion-card.compact .companion-link{font-size:11px}}
+
+.context-scene{font-weight:800;color:#3159be}.question:has(.context-scene) h2{white-space:normal!important;text-wrap:balance;font-size:clamp(22px,3vw,32px)!important}.context-offer{max-width:min(460px,calc(100vw - 32px));border:0;border-radius:22px;padding:24px;color:#203366;box-shadow:0 20px 70px #11245240}.context-offer::backdrop{background:#15255488}.context-offer p{line-height:1.6}.context-offer button{margin:6px 6px 0 0}
+.context-review{margin:18px 0;text-align:left;border:1px solid #dfe7f7;border-radius:16px;padding:12px}.context-review summary{font-weight:800;cursor:pointer}.context-review p{margin:12px 0}.context-review .btn{white-space:normal;text-align:left}.context-review small{display:block;color:#52658c;line-height:1.5;margin:5px}

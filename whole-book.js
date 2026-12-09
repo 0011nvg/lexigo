@@ -8,7 +8,7 @@
 'use strict';
 const host=document.getElementById('wholeBookHost');
 if(!host||!window.LEXIGO_DATA)return;
-const configs=[['cards','Карточки'],['quiz','Выбери перевод'],['truefalse','Верно / неверно'],['listen','Слушай и выбирай'],['pairs','Найди пару'],['builder','Конструктор слов'],['spell','Напиши слово'],['audio','Аудиодиктант'],['crystals','Кристаллы']];
+const configs=[['context','Слова в деле'],['cards','Карточки'],['quiz','Выбери перевод'],['truefalse','Верно / неверно'],['listen','Слушай и выбирай'],['pairs','Найди пару'],['builder','Конструктор слов'],['spell','Напиши слово'],['audio','Аудиодиктант'],['crystals','Кристаллы']];
 const MIX=[['quiz','Выбери перевод'],['truefalse','Верно / неверно'],['listen','Слушай и выбирай'],['builder','Конструктор слов'],['spell','Напиши слово'],['audio','Аудиодиктант']];
 const MIX_KEY='lexigo_wb_mix_types';
 const SINGLE=/^[a-zA-Z]+(?:[-'’‘][a-zA-Z]+)*$/;
@@ -21,6 +21,7 @@ function selectedBook(){const grade=((location.hash.match(/^#\/(?:course|book)\/
 const roundKey=(grade,mode)=>'B'+grade+'|'+mode;
 function lexical(b){const seen=new Set();return b.sections.flatMap(s=>s.words).filter(w=>(typeof isLexicalEntry!=='function'||isLexicalEntry(w))&&!seen.has(w.id)&&seen.add(w.id))}
 function eligibleFor(words,mode){
+ if(mode==='context')return LexiContext.eligible(words,selectedBook()?.grade);
  if(mode==='boss')return words.filter(w=>SINGLE.test(String(w.en).trim()));
  if(mode==='builder')return words.filter(w=>typeof isBuilderWord!=='function'||isBuilderWord(w));
  if(mode==='audio')return words.filter(w=>typeof isSingleWordEntry!=='function'||isSingleWordEntry(w));

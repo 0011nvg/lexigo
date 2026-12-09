@@ -92,3 +92,4 @@ console.log('PASS: reviewed grades 2–11 and source counts, unique IDs, mirrore
 
 // Review regressions are part of the existing deployment integrity gate.
 await import('./vocabulary-review.mjs');
+await import('./context.mjs');

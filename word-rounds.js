@@ -11,7 +11,7 @@
   const KEY = 'lexigo_rounds_v1';
   const MAX_KEYS = 300, MAX_IDS = 3000;
   const ID = /^[A-Za-z0-9_-]{1,24}$/, SCOPE = /^[A-Za-z0-9:_|.-]{1,80}$/;
-  const SIZE = { pairs: 9 };                       // «Найди пару»: столько пар помещается на поле
+  const SIZE = { context: 5, pairs: 9 };                       // «Найди пару»: столько пар помещается на поле
   const MIN = { quiz: 2, truefalse: 2, pairs: 2, listen: 2, boss: 3 };
   const DEFAULT_SIZE = 15;
   let pending = null;                              // источник следующей игры (весь учебник, «Несколько игр»)

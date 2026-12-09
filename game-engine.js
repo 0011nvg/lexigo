@@ -4,7 +4,7 @@
  */
 window.LexigoGameEngine=(()=>{
  const C=LexigoGameComponents;
- const supported=new Set(['quiz','spell','truefalse','fix','audio','cards','daily','pairs','crystals','boss','mixed','builder','listen','review']);
+ const supported=new Set(['context','quiz','spell','truefalse','fix','audio','cards','daily','pairs','crystals','boss','mixed','builder','listen','review']);
  /* 2026-11-03: длинное слово в заголовке задания не рвётся по буквам — шрифт уменьшается, пока слово не поместится (не меньше 16 px) */
  function fitHeading(h){const go=()=>{if(!h.isConnected||!h.clientWidth)return;const wrap=h.style.overflowWrap;h.style.overflowWrap='normal';h.style.removeProperty('font-size');let size=parseFloat(getComputedStyle(h).fontSize),guard=0;while(h.scrollWidth>h.clientWidth+1&&size>16&&guard++<40){size-=1;h.style.setProperty('font-size',size+'px','important')}h.style.overflowWrap=wrap};requestAnimationFrame(go);try{document.fonts&&document.fonts.ready.then(()=>requestAnimationFrame(go))}catch{}}
  function question(root,model,actions){
@@ -12,6 +12,8 @@ window.LexigoGameEngine=(()=>{
   const kind=model.kind||model.mode;
   if(model.instruction)root.append(C.element('p',model.instruction,'muted'));
   if(model.prompt!=null){const h=C.element(model.headingTag||'h2',model.prompt);root.append(h);fitHeading(h)}
+  if(model.contextScene){const scene=C.element('p',model.contextScene,'context-scene');root.prepend(scene)}
+  if(kind==='context'&&actions.speak)root.append(C.button('🔊 Послушать фразу',actions.speak,'btn secondary'));
   if(model.proposed!=null){const proposed=C.element('p',(model.proposedPrefix||'')+model.proposed);proposed.style.fontSize=kind==='truefalse'&&!model.headingTag?'20px':'';root.append(proposed)}
   if(kind==='cards')return C.render(model.mode==='daily'?'daily':'cards',root,{...model.card,...actions});
   if((kind==='audio'||kind==='listen')&&actions.speak)root.append(C.button('🔊 Прослушать',actions.speak,'btn secondary'));
@@ -21,7 +23,7 @@ window.LexigoGameEngine=(()=>{
    choices.hidden=true;for(const letter of model.letterChoices)choices.append(C.button(letter,()=>{if(selected===null)return;const ok=actions.chooseLetter(selected,letter);if(ok)word.children[selected].textContent=letter;for(const b of [...word.children,...choices.children])b.disabled=true},'option'));
    root.append(word,choices);return;
   }
-  const needsInput=!['quiz','truefalse','listen'].includes(kind)||model.manualSubmit;
+  const needsInput=!['context','quiz','truefalse','listen'].includes(kind)||model.manualSubmit;
   let entry;
   if(needsInput){
    actions.beforeEntry?.(root);

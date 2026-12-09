@@ -1,0 +1,15 @@
+/* Context uses the selected word's real ID and the ordinary recognition pipeline. */
+(()=>{'use strict';
+ const clean=s=>String(s||'').normalize('NFKC').toLowerCase().replace(/[‑–—]/g,'-').replace(/’/g,"'").trim();
+ function entry(w,grade){return window.LexiContextData.find(r=>r.grade===Number(grade)&&clean(r.en)===clean(w.en))||window.LexiContextData.find(r=>r.grade<=Number(grade)&&clean(r.en)===clean(w.en));}
+ const eligible=(words,grade)=>{const seen=new Set();return words.filter(w=>{const r=entry(w,grade);if(!r||seen.has(r.id))return false;seen.add(r.id);return true;});};
+ function offer(grade){
+  document.getElementById('contextOffer')?.remove();const dialog=document.createElement('dialog');dialog.id='contextOffer';dialog.className='context-offer';
+  const h=document.createElement('h2');h.textContent='Слова в деле';const p=document.createElement('p');p.textContent='Для выбранных слов ещё нет проверенных примеров. Можно потренировать слова '+grade+' класса в предложениях.';
+  const go=document.createElement('button');go.className='btn';go.textContent='Практика '+grade+' класса';go.onclick=()=>{dialog.close();dialog.remove();const b=window.LEXIGO_DATA.books.find(b=>Number(b.grade)===Number(grade));if(b)window.LexiRounds.launch({key:'B'+grade+'|context',pool:eligible(b.sections.flatMap(s=>s.words),grade),mode:'context',size:5,label:grade+' класс · слова в деле'});};
+  const close=document.createElement('button');close.className='btn secondary';close.textContent='Вернуться к уроку';close.onclick=()=>{dialog.close();dialog.remove();};dialog.append(h,p,go,close);document.body.append(dialog);dialog.addEventListener('close',()=>dialog.remove(),{once:true});dialog.showModal();
+ }
+ window.LexiContext=Object.freeze({entry,eligible,offer});
+})();
+/* Completed phrases stay available for listening after the round. */
+(()=>{if(typeof document==='undefined')return;const play=document.getElementById('play');if(!play)return;new MutationObserver(()=>{const card=play.querySelector('.lesson-result');if(!card||card.dataset.contextReview||typeof game==='undefined'||game?.mode!=='context')return;card.dataset.contextReview='1';const details=document.createElement('details'),summary=document.createElement('summary');summary.textContent='Фразы этого раунда · послушать и повторить';details.className='context-review';details.append(summary);const seen=new Set();for(const w of game.words){if(seen.has(w.id))continue;seen.add(w.id);const grade=LEXIGO_DATA.books.find(b=>b.sections.some(s=>s.words.some(x=>x.id===w.id)))?.grade||book.grade,row=LexiContext.entry(w,grade);if(!row)continue;const line=document.createElement('p'),button=document.createElement('button'),translation=document.createElement('small');button.type='button';button.className='btn secondary';button.textContent='🔊 '+row.sentence.replace('____',row.en);button.onclick=()=>speak(row.sentence.replace('____',row.en));translation.textContent=row.translation;line.append(button,translation);details.append(line);}card.append(details);}).observe(play,{childList:true,subtree:true});})();

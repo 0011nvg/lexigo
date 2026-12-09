@@ -7,7 +7,13 @@ function question(mode,w){
  const feedback=()=>`${w.en} — ${w.ru}`;
  const model={mode,kind:mode,instruction:'Напиши английское слово или выражение',prompt:w.ru};
  const actions={beforeEntry:root=>{if(game.mode!=='boss')textAnswerHints(root,w)},submit:(input,button)=>{if(!normalize(input.value)){input.focus();return}answerUI(w,normalize(input.value)===normalize(w.en),feedback(),'recall');input.disabled=true;button.disabled=true}};
- if(mode==='cards'){
+ if(mode==='context'){
+  const row=window.LexiContext.entry(w,window.LEXIGO_DATA.books.find(b=>b.sections.some(s=>s.words.some(x=>x.id===w.id)))?.grade||book.grade);
+  if(!row)throw Error('Missing reviewed context');
+  Object.assign(model,{kind:'context',contextScene:'🐾 Помоги Лекси выбрать слово',instruction:'Выбери слово, которое подходит по смыслу',prompt:row.sentence,choices:shuffle(row.options).map(x=>({label:x,value:x}))});
+  actions.answer=value=>answerUI(w,value===row.en,row.sentence.replace('____',row.en)+' — '+row.translation,'recognition');
+  actions.speak=()=>{if(game.answered)speak(row.sentence.replace('____',row.en));else speak(row.sentence.replace('____','…'));};
+ }else if(mode==='cards'){
   Object.assign(model,{instruction:'Нажми на карточку, чтобы увидеть перевод. «Знаю» — твоя самооценка, а не проверка знания. Чтобы подтвердить результат, попробуй режим «Напиши слово».',prompt:null,card:{front:w.en,back:w.ru}});
   Object.assign(actions,{onFlip:value=>game.flipped=value,speak:()=>speak(w.en),onUnknown:()=>{record(w,false,'self');game.index++;game.flipped=false;renderQuestion()},onKnown:()=>{record(w,true,'self');game.index++;game.flipped=false;renderQuestion()}});
  }else if(mode==='quiz'){
@@ -45,7 +51,7 @@ else if(mode==='listen'){const others=shuffle(pool.filter(x=>x.id!==w.id&&normal
  const capture=(answer,expected)=>{game.answerDetail={wordId:w.id,answer:String(answer).slice(0,200),expected:String(expected).slice(0,200),answered_at:new Date().toISOString()};};
  const submit=actions.submit;actions.submit=(input,button)=>{if(normalize(input.value))capture(input.value,w.en);return submit(input,button);};
  if(actions.submitBuild){const build=actions.submitBuild;actions.submitBuild=text=>{capture(text,window.LexiWordBuilder.answer(w.en));return build(text);};}
- if(actions.answer){const answer=actions.answer;actions.answer=value=>{const label=model.choices?.find(c=>c.value===value)?.label??value;const expected=model.kind==='truefalse'?(model.proposed===w.ru?'✓ Верно':'✕ Неверно'):model.kind==='listen'?w.en:w.ru;capture(label,expected);return answer(value);};}
+ if(actions.answer){const answer=actions.answer;actions.answer=value=>{const label=model.choices?.find(c=>c.value===value)?.label??value;const expected=model.kind==='truefalse'?(model.proposed===w.ru?'✓ Верно':'✕ Неверно'):model.kind==='listen'||model.kind==='context'?w.en:w.ru;capture(label,expected);return answer(value);};}
  return {model,actions};
 }
 

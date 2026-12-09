@@ -16,14 +16,25 @@ async function fresh(opts = { viewport: { width: 1280, height: 900 } }) {
   await page.route(/supabase\.co/, r => r.abort());
   return page;
 }
+async function arrangeBuilder(page, seq) {
+ const tiles=page.locator('#play .builder-line button');
+ assert.equal(await tiles.count(),seq.length,'all tiles are in the single field');
+ for(let i=0;i<seq.length;i++){
+  const letters=await tiles.allTextContents();
+  if(letters[i]===seq[i])continue;
+  const from=letters.findIndex((ch,j)=>j>i&&ch===seq[i]);
+  assert.ok(from>=0,'letter exists: '+seq[i]);
+  await tiles.nth(from).click();await tiles.nth(i).click();
+ }
+ assert.deepEqual(await tiles.allTextContents(),seq,'reordered word');
+}
 /* answer the current question; returns the question kind */
 async function answer(page, right = true) {
   const st = await page.evaluate(() => ({ kind: game.activeQuestionMode, en: game.words[game.index].en, ru: game.words[game.index].ru, idx: game.index }));
-  if (await page.locator('#play .builder-bank').count()) {
+  if (await page.locator('#play .builder-line').count()) {
     const ans = await page.evaluate(() => LexiWordBuilder.answer(game.words[game.index].en));
-    const seq = [...ans]; if (!right) seq.reverse();
-    for (const ch of seq) await page.locator('#play .builder-bank .builder-token:not([hidden])').filter({ hasText: new RegExp('^' + esc(ch) + '$') }).first().click();
-    if (!right && seq.join('') === ans) { await page.locator('#play .builder-tools button', { hasText: /Стереть|Очистить|←/ }).first().click().catch(() => {}); }
+    const seq = [...ans]; if (!right) {seq.reverse();if(seq.join('')===ans){const first=seq.findIndex(ch=>ch!==seq[0]);if(first>=0)[seq[0],seq[first]]=[seq[first],seq[0]];}}
+    await arrangeBuilder(page,seq);
     await page.locator('#play .builder-tools button', { hasText: 'Проверить' }).click();
   } else if (await page.locator('#play .answerbox input:not([disabled])').count()) {
     await page.locator('#play .answerbox input').fill(right ? st.en : 'zzzz'); await page.keyboard.press('Enter');

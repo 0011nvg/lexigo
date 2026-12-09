@@ -6,7 +6,7 @@
  function offer(grade){
   document.getElementById('contextOffer')?.remove();const dialog=document.createElement('dialog');dialog.id='contextOffer';dialog.className='context-offer';
   const h=document.createElement('h2');h.textContent='Слова в деле';const p=document.createElement('p');p.textContent='Для выбранных слов ещё нет проверенных примеров. Можно потренировать слова '+grade+' класса в предложениях.';
-  const go=document.createElement('button');go.className='btn';go.textContent='Практика '+grade+' класса';go.onclick=()=>{dialog.close();dialog.remove();const b=window.LEXIGO_DATA.books.find(b=>Number(b.grade)===Number(grade));if(b)window.LexiRounds.launch({key:'B'+grade+'|context',pool:eligible(b.sections.flatMap(s=>s.words),grade),mode:'context',size:5,label:grade+' класс · слова в деле'});};
+  const go=document.createElement('button');go.className='btn';go.textContent='Практика '+grade+' класса';go.onclick=()=>{dialog.close();dialog.remove();const b=window.LEXIGO_DATA.books.find(b=>Number(b.grade)===Number(grade));if(b&&window.LexigoWholeBook)window.LexigoWholeBook.current={grade:Number(grade),mode:'context'};if(b)window.LexiRounds.launch({key:'B'+grade+'|context',pool:eligible(b.sections.flatMap(s=>s.words),grade),mode:'context',size:5,label:grade+' класс · слова в деле'});};
   const close=document.createElement('button');close.className='btn secondary';close.textContent='Вернуться к уроку';close.onclick=()=>{dialog.close();dialog.remove();};dialog.append(h,p,go,close);document.body.append(dialog);dialog.addEventListener('close',()=>dialog.remove(),{once:true});dialog.showModal();
  }
  window.LexiContext=Object.freeze({entry,eligible,offer});

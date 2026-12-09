@@ -93,14 +93,18 @@ try {
   const cctx = await device(), cp = await cctx.newPage(), crystalEmail = mail('crystal');
   await signUp(cp, { role: 'student', name: 'Тест', email: crystalEmail });
   await cp.goto(SITE + 'index.html#/lesson/2/3/play/crystals');
-  await cp.locator('.cq-level[data-level="1"]').click();
+  await cp.locator('#cqBoard').waitFor();
+  assert.equal(await cp.locator('#cqMoves').innerText(),'10');
   for (let i = 0; i < 3; i++) {
     const pair = await cp.evaluate(() => LexiCrystalEngine.findMove(LexiCrystalQuest.state()));
     for (const n of pair) await cp.locator(`.cq-gem[data-i="${n}"]`).click();
     await cp.waitForFunction(() => !LexiCrystalQuest.debug().busy || document.querySelector('.cq-word'));
   }
   const wordId = await cp.evaluate(() => LexiCrystalQuest.debug().words[0].id);
-  for (let i = 0; i < 7; i++) {
+  const wordCount=await cp.evaluate(()=>LexiCrystalQuest.debug().words.length);
+  assert.equal(wordCount,5,'five vocabulary tasks per crystal level');
+  const uniqueWordCount=await cp.evaluate(()=>new Set(LexiCrystalQuest.debug().words.map(w=>w.id)).size);
+  for (let i = 0; i < wordCount; i++) {
     const info = await cp.evaluate(() => { const g=LexiCrystalQuest.debug(),w=g.words[g.answers.length],q=document.querySelector('.cq-word .question'); return {en:w.en,ru:w.ru,proposed:q.querySelector('h2')?.nextElementSibling?.textContent}; });
     const answer = i%3===0 ? (info.proposed===info.ru?'✓ Верно':'✕ Неверно') : i%3===1 ? info.ru : info.en;
     await cp.locator('.cq-word .question').getByRole('button',{name:answer,exact:true}).click();
@@ -113,11 +117,11 @@ try {
   await cp.locator('.crystal-result').waitFor();
   const cuid=uidOf(crystalEmail);
   await cp.waitForFunction(async () => { const sb=await LexigoCloud.client(); const {data}=await sb.from('sessions').select('id').eq('mode','crystals').eq('finished',true); return data?.length>0; },null,{timeout:15000});
-  assert.equal(Number(sql(`select count(*) from word_progress where user_id='${cuid}' and right_count>0`)),7);
+  assert.equal(Number(sql(`select count(*) from word_progress where user_id='${cuid}' and right_count>0`)),uniqueWordCount);
   const cctx2=await device({width:390,height:844}),cp2=await cctx2.newPage();
   await signIn(cp2,crystalEmail); await cp2.goto(SITE+'index.html#/lesson/2/3');
   await cp2.waitForFunction(id => JSON.parse(localStorage.getItem('lexigo_progress_v1')||'{}')[id]?.right>0,wordId,{timeout:15000});
-  ok('crystals: finished session and seven word results synced to a second device');
+  ok('crystals: finished session and five word tasks synced to a second device');
   await cctx.close(); await cctx2.close();
 
   /* 1. Teacher registers, creates a class and a custom lesson */

@@ -108,16 +108,21 @@ try {
     const info = await cp.evaluate(() => { const g=LexiCrystalQuest.debug(),w=g.words[g.answers.length],q=document.querySelector('.cq-word .question'); return {en:w.en,ru:w.ru,proposed:q.querySelector('h2')?.nextElementSibling?.textContent}; });
     const answer = i%3===0 ? (info.proposed===info.ru?'✓ Верно':'✕ Неверно') : i%3===1 ? info.ru : info.en;
     await cp.locator('.cq-word .question').getByRole('button',{name:answer,exact:true}).click();
+    assert.equal(await cp.locator('.cq-word .feedback').getAttribute('data-result'),'ok','correct crystal answer '+i);
     await cp.locator('.cq-continue').click();
   }
   await cp.waitForFunction(() => !LexiCrystalQuest.debug().busy);
+  const crystalSession=await cp.evaluate(()=>({id:game.cloud.id,events:game.cloud.events.map(e=>({w:e.w,ok:e.ok}))}));
+  assert.equal(crystalSession.events.length,wordCount,'all crystal answers queued');
+  assert.ok(crystalSession.events.every(e=>e.ok),'all queued crystal answers correct');
   await cp.evaluate(() => { const s=LexiCrystalQuest.state(); s.moves=1; s.target=1e9; });
   const finalPair = await cp.evaluate(() => LexiCrystalEngine.findMove(LexiCrystalQuest.state()));
   for (const n of finalPair) await cp.locator(`.cq-gem[data-i="${n}"]`).click();
   await cp.locator('.crystal-result').waitFor();
   const cuid=uidOf(crystalEmail);
-  await cp.waitForFunction(async () => { const sb=await LexigoCloud.client(); const {data}=await sb.from('sessions').select('id').eq('mode','crystals').eq('finished',true); return data?.length>0; },null,{timeout:15000});
-  assert.equal(Number(sql(`select count(*) from word_progress where user_id='${cuid}' and right_count>0`)),uniqueWordCount);
+  await cp.waitForFunction(async id => { const sb=await LexigoCloud.client(); const {data}=await sb.from('sessions').select('id').eq('client_id',id).eq('mode','crystals').eq('finished',true); return data?.length>0; },crystalSession.id,{timeout:15000});
+  await cp.waitForFunction(async ids=>{const sb=await LexigoCloud.client();const {data,error}=await sb.from('word_progress').select('word_id,right_count').in('word_id',ids);return !error&&ids.every(id=>data?.some(r=>r.word_id===id&&r.right_count>0));},[...new Set(crystalSession.events.map(e=>e.w))],{timeout:15000});
+  assert.equal(Number(sql(`select count(*) from word_progress where user_id='${cuid}' and right_count>0`)),uniqueWordCount,'server has all unique correctly answered words');
   const cctx2=await device({width:390,height:844}),cp2=await cctx2.newPage();
   await signIn(cp2,crystalEmail); await cp2.goto(SITE+'index.html#/lesson/2/3');
   await cp2.waitForFunction(id => JSON.parse(localStorage.getItem('lexigo_progress_v1')||'{}')[id]?.right>0,wordId,{timeout:15000});

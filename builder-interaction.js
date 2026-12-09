@@ -7,7 +7,7 @@ window.LexiBuilderInteraction = function(root, model, actions, C) {
  status.setAttribute('role','status');
  Object.assign(status.style,{position:'absolute',width:'1px',height:'1px',overflow:'hidden',clipPath:'inset(50%)',whiteSpace:'nowrap'});
  line.setAttribute('role','group');line.setAttribute('aria-label',model.joiner?'Порядок слов':'Порядок букв');
- Object.assign(line.style,{display:'flex',flexWrap:'wrap',justifyContent:'center',alignItems:'center',gap:'8px',userSelect:'none',webkitUserSelect:'none',touchAction:'pan-y',padding:'12px',minHeight:'72px',borderStyle:'solid',borderColor:'#dce3f7'});
+ Object.assign(line.style,{display:'flex',flexWrap:'wrap',justifyContent:'center',alignItems:'center',gap:'8px',userSelect:'none',webkitUserSelect:'none',touchAction:'none',padding:'12px',minHeight:'72px',borderStyle:'solid',borderColor:'#dce3f7'});
  let done=false,selected=null,drag=null;
  const buttons=new Map(), motion=new Map();
  const reduced=()=>window.matchMedia?.('(prefers-reduced-motion: reduce)').matches;
@@ -93,7 +93,7 @@ window.LexiBuilderInteraction = function(root, model, actions, C) {
   const lift=d.pointerType==='touch'?Math.min(12,Math.max(0,gy-bounds.top+4)):0;
   d.ghost.style.transform='translate3d('+gx+'px,'+(gy-lift)+'px,0) scale(1.12)';
   // Stable slot centres avoid feedback loops while neighbouring tiles animate.
-  const x=gx+d.width/2,y=gy+d.height/2;
+  const x=e.clientX-d.offsetX+d.width/2,y=e.clientY-d.offsetY+d.height/2;
   let to=order.findIndex(p=>p.id===d.id),best=Infinity;
   for(let i=0;i<d.slots.length;i++){
    const s=d.slots[i],dist=(s.x-x)**2+2*(s.y-y)**2;

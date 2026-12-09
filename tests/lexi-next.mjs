@@ -2,6 +2,18 @@ import assert from 'node:assert/strict';
 import fs from 'node:fs/promises';
 import {chromium} from './browser-runtime.mjs';
 import {useFakeCloud} from './fake-cloud.mjs';
+async function arrangeBuilder(page, seq) {
+ const tiles=page.locator('#play .builder-line button');
+ assert.equal(await tiles.count(),seq.length,'all tiles are in the single field');
+ for(let i=0;i<seq.length;i++){
+  const letters=await tiles.allTextContents();
+  if(letters[i]===seq[i])continue;
+  const from=letters.findIndex((ch,j)=>j>i&&ch===seq[i]);
+  assert.ok(from>=0,'letter exists: '+seq[i]);
+  await tiles.nth(from).click();await tiles.nth(i).click();
+ }
+ assert.deepEqual(await tiles.allTextContents(),seq,'reordered word');
+}
 const browser=await chromium.launch({headless:true});
 const BASE=process.env.LEXIGO_URL||'http://127.0.0.1:4173/index.html';
 try{
@@ -14,18 +26,35 @@ try{
  assert.equal(await page.locator('[data-mode=fix]').count(),0);
  await page.screenshot({path:'test-results/lexi-next-modes.png'});
  await page.evaluate(()=>{const apple=selectedWords().find(w=>w.en==='apple');start('builder',[apple]);});
- for(const ch of 'aplpe')await page.locator('.builder-bank button:not([hidden])').filter({hasText:new RegExp('^'+ch+'$')}).first().click();
- const value=()=>page.locator('.builder-line button').allTextContents().then(x=>x.join(''));
- assert.equal(await value(),'aplpe');
- await page.locator('.builder-line button').nth(2).click();await page.locator('.builder-line button').nth(3).click();assert.equal(await value(),'apple');
- const source=await page.locator('.builder-line button').nth(0).boundingBox(),target=await page.locator('.builder-line button').nth(1).boundingBox();
- await page.mouse.move(source.x+source.width/2,source.y+source.height/2);await page.mouse.down();await page.mouse.move(target.x+target.width/2,target.y+target.height/2,{steps:8});await page.mouse.up();assert.equal(await value(),'paple','drag swaps installed letters');
- const returning=await page.locator('.builder-line button').first().boundingBox(),bank=await page.locator('.builder-bank').boundingBox();assert.ok(bank.height>=48,'return area remains available with no unused letters');
- await page.mouse.move(returning.x+returning.width/2,returning.y+returning.height/2);await page.mouse.down();await page.mouse.move(bank.x+bank.width/2,bank.y+bank.height/2,{steps:8});await page.mouse.up();
- assert.equal(await page.locator('.builder-line button').count(),4);assert.equal(await page.locator('.builder-bank button:not([hidden])').count(),1);
- await page.locator('.builder-bank button:not([hidden])').click();assert.equal(await page.locator('.builder-line button').count(),5);
- const before=await value();await page.locator('.builder-line button').first().press('ArrowRight');assert.notEqual(await value(),before);await page.locator('.builder-line button').first().press('Delete');assert.equal(await page.locator('.builder-line button').count(),4);
- console.log('PASS next: compact modes, click swaps, drag swap/return, keyboard and repeated letters');
+ const tiles=page.locator('.builder-line button');
+ const value=()=>tiles.allTextContents().then(x=>x.join(''));
+ assert.equal(await page.locator('.builder-bank').count(),0,'only one letter field');
+ assert.equal(await tiles.count(),5);assert.deepEqual((await tiles.allTextContents()).sort(),[...'apple'].sort());
+ const original=await value();
+ await arrangeBuilder(page,[...'eappl']);
+ const drag=async(from,to)=>{
+  const src=await tiles.nth(from).boundingBox(),dst=await tiles.nth(to).boundingBox();
+  await page.mouse.move(src.x+src.width/2,src.y+src.height/2);await page.mouse.down();
+  assert.equal(await tiles.nth(from).getAttribute('aria-pressed'),'true');
+  await page.mouse.move(dst.x+dst.width/2,dst.y+dst.height/2,{steps:10});
+ };
+ await drag(0,4);assert.equal(await value(),'apple','letters shift while dragging, before release');
+ assert.equal(await tiles.count(),5,'no letters leave field');await page.mouse.up();assert.equal(await value(),'apple');
+ await drag(4,1);assert.equal(await value(),'aeppl','insert inside word');await page.mouse.up();
+ await tiles.nth(1).press('ArrowRight');assert.equal(await value(),'apepl','keyboard reorders');
+ await page.getByRole('button',{name:'↺ Сначала',exact:true}).click();assert.equal(await value(),original,'reset restores initial shuffle');
+ await page.setViewportSize({width:390,height:844});await arrangeBuilder(page,[...'eappl']);
+ const a=await tiles.first().boundingBox(),z=await tiles.last().boundingBox(),cdp=await page.context().newCDPSession(page);
+ const x=a.x+a.width/2,y=a.y+a.height/2,tx=z.x+z.width/2,ty=z.y+z.height/2;
+ await cdp.send('Input.dispatchTouchEvent',{type:'touchStart',touchPoints:[{x,y}]});
+ for(let i=1;i<=8;i++)await cdp.send('Input.dispatchTouchEvent',{type:'touchMove',touchPoints:[{x:x+(tx-x)*i/8,y:y+(ty-y)*i/8}]});
+ assert.equal(await value(),'apple','touch live insertion');
+ await cdp.send('Input.dispatchTouchEvent',{type:'touchEnd',touchPoints:[]});await cdp.detach();
+ assert.equal(await value(),'apple');assert.ok(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth),'mobile does not overflow');
+ await page.screenshot({path:'test-results/lexi-builder-mobile.png'});
+ await page.setViewportSize({width:1366,height:768});
+ await page.locator('.builder-tools button',{hasText:'Проверить'}).click();await page.locator('.lesson-result').waitFor();
+ console.log('PASS next: compact modes, one field, live mouse and touch insertion, keyboard, reset and correct submission');
  // Actual client answer recording and queue submission, with all RPCs intercepted.
  await page.evaluate(()=>{const words=selectedWords().filter(isBuilderWord).slice(0,3);start('spell',words);});
  const incorrect=await page.evaluate(()=>game.words[game.index].en);

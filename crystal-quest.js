@@ -13,7 +13,7 @@ function persist(){try{localStorage.setItem(key(),JSON.stringify(data));}catch{}
 const reduced=()=>data.calm||matchMedia('(prefers-reduced-motion: reduce)').matches;
 const alive=g=>G===g&&game===g.game&&!g.dead;
 const open=id=>id===1||data.levels[id-1]?.won===true;
-function begin(game){end();load();sprite();G={game,st:null,busy:false,sel:null,focus:0,revision:0};showMap();}
+function begin(game){end();load();sprite();G={game,st:null,busy:false,sel:null,focus:0,revision:0};startLevel(E.LEVELS.find(L=>open(L.id)&&!data.levels[L.id]?.won)?.id||E.LEVELS.length);}
 function end(){if(G){G.dead=true;G=null;}}
 function heading(text){$('gameTitle').textContent=text;$('timer').textContent='';}
 function showMap(){
@@ -51,11 +51,13 @@ function tap(i){if(!G?.st||G.busy||G.st.over)return;if(G.st.cells[i]?.rock){mess
  if(G.sel===i)G.sel=null;else if(G.sel==null)G.sel=i;else if(E.neighbors(G.st,G.sel,i)){const a=G.sel;G.sel=null;attempt(a,i);return;}else G.sel=i;selection();}
 function bind(board){
  let drag=null,suppress=false;
- board.addEventListener('pointerdown',e=>{const b=e.target.closest('.cq-gem');if(!b||G.busy)return;drag={i:Number(b.dataset.i),x:e.clientX,y:e.clientY};suppress=false;try{board.setPointerCapture(e.pointerId);}catch{}});
- board.addEventListener('pointerup',e=>{if(!drag)return;const d=drag;drag=null;const dx=e.clientX-d.x,dy=e.clientY-d.y;G.keyboard=false;
+ const release=()=>{if(drag?.node){drag.node.classList.remove('dragging');drag.node.style.removeProperty('--drag-x');drag.node.style.removeProperty('--drag-y');}};
+ board.addEventListener('pointermove',e=>{if(!drag||G.busy)return;const limit=board.clientWidth/G.st.size;drag.node.classList.add('dragging');drag.node.style.setProperty('--drag-x',Math.max(-limit,Math.min(limit,e.clientX-drag.x))+'px');drag.node.style.setProperty('--drag-y',Math.max(-limit,Math.min(limit,e.clientY-drag.y))+'px');});
+ board.addEventListener('pointerdown',e=>{const b=e.target.closest('.cq-gem');if(!b||G.busy||b.classList.contains('cq-rock'))return;drag={node:b,i:Number(b.dataset.i),x:e.clientX,y:e.clientY};suppress=false;try{board.setPointerCapture(e.pointerId);}catch{}});
+ board.addEventListener('pointerup',e=>{if(!drag)return;const d=drag;release();drag=null;const dx=e.clientX-d.x,dy=e.clientY-d.y;G.keyboard=false;
   if(Math.max(Math.abs(dx),Math.abs(dy))>=board.clientWidth/G.st.size*.3){suppress=true;const x=d.i%G.st.size,y=Math.floor(d.i/G.st.size),nx=x+(Math.abs(dx)>Math.abs(dy)?Math.sign(dx):0),ny=y+(Math.abs(dx)>Math.abs(dy)?0:Math.sign(dy));if(nx>=0&&ny>=0&&nx<G.st.size&&ny<G.st.size)attempt(d.i,ny*G.st.size+nx);}else{tap(d.i);suppress=true;}
  });
- board.addEventListener('pointercancel',()=>{drag=null;suppress=false;});
+ board.addEventListener('pointercancel',()=>{release();drag=null;suppress=false;});
  board.addEventListener('click',e=>{const b=e.target.closest('.cq-gem');if(!b)return;if(suppress){suppress=false;return;}tap(Number(b.dataset.i));});
  board.addEventListener('keydown',e=>{if(!G?.st||G.busy)return;G.keyboard=true;const dirs={ArrowLeft:-1,ArrowRight:1,ArrowUp:-G.st.size,ArrowDown:G.st.size};
   if(e.key in dirs){e.preventDefault();const to=G.focus+dirs[e.key];if(!E.neighbors(G.st,G.focus,to))return;const from=G.sel;G.focus=to;if(from!=null){G.sel=null;attempt(from,to);}else selection();}
@@ -65,7 +67,7 @@ function bind(board){
 async function attempt(a,b){
  const g=G;if(!g?.st||g.busy||g.st.over||!alive(g))return;g.busy=true;g.sel=null;const rev=g.revision,res=E.swap(g.st,a,b);const board=$('cqBoard');board?.setAttribute('aria-busy','true');if(res.ok)sound('match');else sound('bad');let cleared=0,shuffled=false;
  for(const step of res.steps){if(!alive(g)||g.revision!==rev)return;
-  if(step.t==='clear'){cleared+=step.cleared.length;step.cleared.forEach(i=>board?.querySelector('[data-i="'+i+'"]')?.classList.add('pop'));await wait(reduced()?25:170);}else {draw(step.cells);if(step.t==='shuffle')shuffled=true;await wait(reduced()?25:step.t==='fall'?180:120);}
+  if(step.t==='clear'){cleared+=step.cleared.length;burst(board,step.cleared);step.cleared.forEach(i=>board?.querySelector('[data-i="'+i+'"]')?.classList.add('pop'));await wait(reduced()?25:290);}else {draw(step.cells);if(step.t==='shuffle')shuffled=true;await wait(reduced()?25:step.t==='fall'?180:120);}
  }
  if(!alive(g)||g.revision!==rev)return;draw(g.st.cells);hud();g.busy=false;board?.setAttribute('aria-busy','false');
  if(!g.wordsDone&&(g.st.movesUsed>=3||g.st.finished)){await wordBlock(g);if(!alive(g)||g.revision!==rev)return;}
@@ -121,6 +123,12 @@ function askWord(g,w,index){return new Promise(resolve=>{
  LexigoGameEngine.question(q,model,actions);q.querySelector('button,input')?.focus({preventScroll:true});
 });}
 
+function burst(board,indices){
+ if(!board||reduced())return;
+ const layer=el('div','cq-burst');layer.setAttribute('aria-hidden','true');
+ indices.slice(0,35).forEach(i=>{const x=(i%G.st.size+.5)/G.st.size*100,y=(Math.floor(i/G.st.size)+.5)/G.st.size*100;const ring=el('i','cq-shockwave');ring.style.cssText='left:'+x+'%;top:'+y+'%';layer.append(ring);for(let n=0;n<6;n++){const p=el('i','cq-shard'),angle=n*Math.PI/3,reach=25+Math.random()*30;p.style.cssText='left:'+x+'%;top:'+y+'%;--sx:'+Math.cos(angle)*reach+'px;--sy:'+Math.sin(angle)*reach+'px;--spin:'+(n*90)+'deg;background:'+['#bdeaff','#b5a2ff','#aff5ce','#ffbdcd','#ffe6a1','#b6ffff'][n];layer.append(p);}});
+ board.append(layer);setTimeout(()=>layer.remove(),700);
+}
 function hint(){if(!G?.st||G.busy)return;let mv=E.findMove(G.st);if(!mv){E.shuffle(G.st);draw(G.st.cells);mv=E.findMove(G.st);message('Комбинаций не было — поле перемешано бесплатно.');}else message('Подсвеченные кристаллы можно поменять местами. Ход не потрачен.');document.querySelectorAll('.cq-gem.hint').forEach(b=>b.classList.remove('hint'));mv?.forEach(i=>$('cqBoard').querySelector('[data-i="'+i+'"]').classList.add('hint'));}
 function pause(){if(!G?.st||G.busy)return;G.busy=true;const overlay=el('div','cq-pause');const card=el('div','cq-pause-card');card.append(el('h2',null,'Пауза'),btn('Продолжить','btn',()=>{overlay.remove();G.busy=false;$('cqBoard')?.focus({preventScroll:true});}),btn('Карта уровней','btn secondary',showMap));overlay.append(card);$('play').append(overlay);card.querySelector('button').focus();}
 function result(){const st=G.st,f=st.finished;if(!f)return;const originalWords=G.game.words;G.game.words=G.words.slice();saveLearningAttempt(G.game,true);G.attemptSaved=true;G.game.words=originalWords;sound(f.won?'win':'soft');G.busy=false;const prev=data.levels[st.level]||{};data.levels[st.level]={won:prev.won||f.won,best:Math.max(prev.best||0,f.score),stars:Math.max(prev.stars||0,f.stars)};persist();
@@ -155,8 +163,8 @@ function result(){const st=G.st,f=st.finished;if(!f)return;const originalWords=G
   ];
   function sprite() {
     if ($('cqSprite')) return;
-    const defs = GEMS.map(([lite, mid, dark, shape, facets], c) => `<linearGradient id="cqg${c}" x1="0" y1="0" x2="0.4" y2="1"><stop offset="0" stop-color="${lite}"/><stop offset=".55" stop-color="${mid}"/><stop offset="1" stop-color="${dark}"/></linearGradient>
-      <symbol id="cq-gem${c}" viewBox="0 0 100 100"><g fill="url(#cqg${c})" stroke="${dark}" stroke-width="3" stroke-linejoin="round">${shape}</g><g fill="none" stroke="#fff" stroke-width="2.4" stroke-opacity=".55" stroke-linecap="round">${facets}</g><ellipse cx="36" cy="28" rx="12" ry="7" fill="#fff" opacity=".55" transform="rotate(-25 36 28)"/></symbol>`).join('');
+    const defs = GEMS.map(([lite, mid, dark, shape, facets], c) => `<linearGradient id="cqg${c}" x1="0%" y1="0%" x2="75%" y2="100%"><stop offset="0" stop-color="${lite}"/><stop offset=".55" stop-color="${mid}"/><stop offset="1" stop-color="${dark}"/></linearGradient>
+      <symbol id="cq-gem${c}" viewBox="0 0 100 100"><g fill="url(#cqg${c})" stroke="${dark}" stroke-width="3" stroke-linejoin="round">${shape}</g><g fill="none" stroke="#fff" stroke-width="2.4" stroke-opacity=".55" stroke-linecap="round">${facets}</g><path d="M38 35L43 28" stroke="#fff" stroke-width="5" stroke-linecap="round" opacity=".8"/><circle cx="47" cy="24" r="2" fill="#fff" opacity=".9"/></symbol>`).join('');
     const prism = `<radialGradient id="cqpr" cx=".5" cy=".45" r=".6"><stop offset="0" stop-color="#fff"/><stop offset=".35" stop-color="#ffe9a8"/><stop offset=".65" stop-color="#ff7ad9"/><stop offset="1" stop-color="#5b3fe0"/></radialGradient>
       <symbol id="cq-prism" viewBox="0 0 100 100"><circle cx="50" cy="50" r="42" fill="url(#cqpr)" stroke="#3b2a9e" stroke-width="3"/><g stroke-width="7" stroke-linecap="round" fill="none" opacity=".9"><path d="M22 62a30 30 0 0 1 56 0" stroke="#ff5a6e"/><path d="M30 64a21 21 0 0 1 40 0" stroke="#ffc83a"/><path d="M38 66a12 12 0 0 1 24 0" stroke="#2fd18a"/></g><polygon points="50,14 55,28 70,28 58,37 62,51 50,42 38,51 42,37 30,28 45,28" fill="#fff"/></symbol>`;
     const holder = document.createElement('div'); holder.id = 'cqSprite'; holder.setAttribute('aria-hidden', 'true'); holder.style.cssText = 'position:absolute;width:0;height:0;overflow:hidden';

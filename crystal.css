@@ -225,3 +225,16 @@
 .cq-word-card .cq-continue{min-height:44px}
 @media(max-height:600px){.cq-word{padding:6px}.cq-word-card{max-height:calc(100dvh - 12px);padding:8px 12px}.cq-word-head img{width:34px;height:34px}.cq-word-head{margin:0}.cq-word-card .question h2{font-size:20px}}
 @media(max-width:420px){.cq-word-card .options{grid-template-columns:1fr}.cq-word-card .option{min-height:42px;padding:5px 9px}}
+/* Polished cut glass, soft contact shadows and direct manipulation. */
+.cq-board{touch-action:none;user-select:none;background:radial-gradient(ellipse at 30% 0%,#344b85aa,transparent 65%),#121e42;box-shadow:inset 0 2px 8px #03092166}
+.cq-gem svg{filter:drop-shadow(0 5px 3px #030a225c) drop-shadow(0 1px 0 #ffffff40)}
+.cq-gem.dragging{z-index:6;transition:none;transform:translate(calc(var(--x)*100% + var(--drag-x,0px)),calc(var(--y)*100% + var(--drag-y,0px)))}
+.cq-gem.dragging svg{transform:scale(1.1);filter:drop-shadow(0 10px 6px #0007) brightness(1.12)}
+.cq-gem.pop svg{transform:scale(1.5) rotate(12deg);filter:brightness(1.6)}
+.cq-help{font-size:12px;line-height:1.4;max-width:620px;margin:6px auto;color:#52658c}
+.cq-burst{position:absolute;inset:0;pointer-events:none;z-index:8;overflow:visible}
+.cq-shard{position:absolute;width:7px;height:10px;clip-path:polygon(50% 0,100% 40%,65% 100%,0 60%);animation:cqShatter .65s ease-out both;box-shadow:0 0 7px #fff}
+.cq-shockwave{position:absolute;width:12px;height:12px;border:2px solid #d5faff;border-radius:50%;animation:cqShock .45s ease-out both}
+@keyframes cqShatter{from{opacity:1;transform:translate(-50%,-50%) scale(1.2)}to{opacity:0;transform:translate(calc(-50% + var(--sx)),calc(-50% + var(--sy))) rotate(var(--spin)) scale(.2)}}
+@keyframes cqShock{from{opacity:.9;transform:translate(-50%,-50%) scale(.3)}to{opacity:0;transform:translate(-50%,-50%) scale(5)}}
+@media(prefers-reduced-motion:reduce){.cq-burst{display:none}.cq-gem.pop svg{transform:none}}

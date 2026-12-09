@@ -30,7 +30,7 @@ async function scenario(viewport){
  await page.locator('#launcher:not(.hidden)').waitFor();
  await page.locator('[data-mode="crystals"]').click();
  // 2026-11-02 v2: «Кристальная экспедиция» — карта уровней, ходы, цели, «Энергия Лекси» (подробно — tests/crystal-play.mjs)
- await page.locator('.cq-level[data-level="1"]').click();
+ await page.locator('#cqBoard').waitFor();
  await page.locator('#cqBoard .cq-gem').first().waitFor();
  const sound=page.locator('.cq-tools [data-pref="muted"]');await sound.click();assert.match(await sound.innerText(),/выключен/);await sound.click();assert.match(await sound.innerText(),/включён/);
  for(let i=0;i<3;i++){

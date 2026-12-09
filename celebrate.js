@@ -87,7 +87,9 @@
       oscillator.type='triangle';oscillator.frequency.value=frequency;
       gain.gain.setValueAtTime(0,at);gain.gain.linearRampToValueAtTime(.14,at+.018);gain.gain.exponentialRampToValueAtTime(.001,at+.32);
       oscillator.connect(gain);gain.connect(audio.destination);oscillator.start(at);oscillator.stop(at+.34);oscillator.onended=()=>{oscillator.disconnect();gain.disconnect();};playing.push(oscillator);
-    });soundTimer=setTimeout(()=>{playing=[];},1000);
+    });
+    const voice=audio.createOscillator(),v=audio.createGain(),filter=audio.createBiquadFilter(),at=start+.72;voice.type='sawtooth';voice.frequency.setValueAtTime(740,at);voice.frequency.exponentialRampToValueAtTime(1100,at+.10);voice.frequency.exponentialRampToValueAtTime(420,at+.48);filter.type='bandpass';filter.frequency.value=1350;filter.Q.value=1.8;v.gain.setValueAtTime(.001,at);v.gain.linearRampToValueAtTime(.10,at+.08);v.gain.exponentialRampToValueAtTime(.001,at+.52);voice.connect(filter);filter.connect(v);v.connect(audio.destination);voice.start(at);voice.stop(at+.54);voice.onended=()=>{voice.disconnect();filter.disconnect();v.disconnect();};playing.push(voice);
+    soundTimer=setTimeout(()=>{playing=[];},1500);
   }
   function clearEffects(){document.querySelectorAll('.lxc-fullscreen').forEach(n=>n.remove());stopSound();}
   window.addEventListener('pointerdown',unlock,{passive:true});window.addEventListener('keydown',unlock,{passive:true});
@@ -123,7 +125,7 @@
     stage.append(cat, bubble);
     card.prepend(stage);
     if (tier === 'perfect' || tier === 'boss' && r.ratio === 1) { confetti(document.body, 100, true); fanfare(); }
-    else if (happy) confetti(stage, 22);
+    else if (happy) { confetti(document.body, 80, true); fanfare(); }
     if(tier !== 'preview'){const sound=el('button','lxc-sound');sound.type='button';const label=()=>{sound.textContent=muted()?'🔇 Звук победы выключен':'🔊 Звук победы включён';sound.setAttribute('aria-pressed',String(!muted()));};label();sound.onclick=()=>{write(SOUND_KEY,!muted());label();if(muted())stopSound();else{unlock();if(happy)fanfare();}};stage.append(sound);}
     // счёт и кнопки — рядом, чтобы продолжить можно было сразу
     const metrics = card.querySelector('.result-metrics') || card.querySelector('.cq-res-stats');

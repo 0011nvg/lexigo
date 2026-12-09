@@ -3,7 +3,7 @@ import assert from 'node:assert/strict';
 const browser=await chromium.launch({headless:true});
 for(const [name,width,height] of [['desktop',1280,720],['phone',390,844],['short',1024,600]]){
  const ctx=await browser.newContext({viewport:{width,height},reducedMotion:'reduce'});const page=await ctx.newPage(),errors=[];page.on('pageerror',e=>errors.push(e.message));
- await page.goto('http://127.0.0.1:4173/index.html#/lesson/2/3/play/crystals');await page.locator('.cq-level[data-level="1"]').click();
+ await page.goto('http://127.0.0.1:4173/index.html#/lesson/2/3/play/crystals');await page.locator('#cqBoard').waitFor();
  for(let i=0;i<3;i++){await page.evaluate(()=>{LexiCrystalQuest.tryMove(...LexiCrystalEngine.findMove(LexiCrystalQuest.state()));});await page.waitForTimeout(200);await page.waitForFunction(()=>!LexiCrystalQuest.debug().busy||!!document.querySelector('.cq-word'));}
  for(let i=0;i<5;i++){
   await page.locator('.cq-word').waitFor();assert.match(await page.locator('#cqWordTitle').innerText(),new RegExp(`Задание ${i+1} из 5`));

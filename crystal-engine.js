@@ -3,11 +3,16 @@
 'use strict';
 const COLORS=['сапфир','аметист','изумруд','рубин','топаз','бирюза'];
 const LEVELS=[
- {id:1,name:'Первые кристаллы',size:7,colors:5,moves:10,target:300,rocks:[]},
- {id:2,name:'Цепная реакция',size:7,colors:5,moves:10,target:400,rocks:[]},
- {id:3,name:'Каменная тропа',size:7,colors:5,moves:10,target:450,rocks:[24]},
- {id:4,name:'Сапфировая пещера',size:7,colors:6,moves:10,target:500,rocks:[17,31]},
- {id:5,name:'Сокровища Лекси',size:7,colors:6,moves:10,target:550,rocks:[16,18,30,32]}
+ {id:1,name:'Первые кристаллы',size:7,colors:4,moves:10,target:300,rocks:[]},
+ {id:2,name:'Цепная реакция',size:7,colors:5,moves:10,target:350,rocks:[]},
+ {id:3,name:'Радужная пещера',size:7,colors:6,moves:10,target:400,rocks:[]},
+ {id:4,name:'Каменная тропа',size:7,colors:6,moves:10,target:410,rocks:[24]},
+ {id:5,name:'Сокровища Лекси',size:7,colors:6,moves:10,target:420,rocks:[16,32]},
+ {id:6,name:'Тайная шахта',size:7,colors:6,moves:10,target:430,rocks:[14,24,34]},
+ {id:7,name:'Хрустальный лабиринт',size:7,colors:6,moves:10,target:440,rocks:[14,20,28,34]},
+ {id:8,name:'Ледяное ущелье',size:7,colors:6,moves:10,target:450,rocks:[14,20,24,28,34]},
+ {id:9,name:'Алмазный путь',size:7,colors:6,moves:10,target:460,rocks:[14,20,21,27,28,34]},
+ {id:10,name:'Корона Лекси',size:7,colors:6,moves:10,target:470,rocks:[14,20,21,24,27,28,34]}
 ].map(l=>Object.freeze({...l,rocks:Object.freeze(l.rocks),stars:Object.freeze([l.target,l.target+200,l.target+400])}));
 function level(id){return LEVELS.find(l=>l.id===Number(id))||null;}
 function hashSeed(s){let h=2166136261>>>0;for(const c of String(s)){h^=c.codePointAt(0);h=Math.imul(h,16777619)>>>0;}return h;}

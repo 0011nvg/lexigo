@@ -3,7 +3,7 @@ import assert from 'node:assert/strict';
 const browser=await chromium.launch({headless:true});
 for(const [name,width,height] of [['desktop',1280,720],['phone',390,844],['short',1024,600]]){
  const ctx=await browser.newContext({viewport:{width,height},reducedMotion:'reduce'});const page=await ctx.newPage(),errors=[];page.on('pageerror',e=>errors.push(e.message));
- await page.goto('http://127.0.0.1:4173/index.html#/lesson/2/3/play/crystals');await page.locator('#cqBoard').waitFor();
+ await page.goto('http://127.0.0.1:4173/index.html#/lesson/2/3/play/crystals');await page.locator('#cqBoard').waitFor();await page.evaluate(()=>LexiCrystalQuest.state().target=1e9);
  for(let i=0;i<3;i++){await page.evaluate(()=>{LexiCrystalQuest.tryMove(...LexiCrystalEngine.findMove(LexiCrystalQuest.state()));});await page.waitForTimeout(200);await page.waitForFunction(()=>!LexiCrystalQuest.debug().busy||!!document.querySelector('.cq-word'));}
  for(let i=0;i<5;i++){
   await page.locator('.cq-word').waitFor();assert.match(await page.locator('#cqWordTitle').innerText(),new RegExp(`Задание ${i+1} из 5`));
@@ -18,6 +18,6 @@ for(const [name,width,height] of [['desktop',1280,720],['phone',390,844],['short
  await page.waitForFunction(()=>!LexiCrystalQuest.debug().busy);
  await page.evaluate(()=>{const s=LexiCrystalQuest.state();s.moves=1;s.target=1e9;});await page.evaluate(()=>{LexiCrystalQuest.tryMove(...LexiCrystalEngine.findMove(LexiCrystalQuest.state()));});await page.locator('.crystal-result').waitFor();
  assert.match(await page.locator('.crystal-result').innerText(),/Верных ответов:\s*4 из 5/);assert.match(await page.locator('.crystal-result').innerText(),/Получено кристаллов:\s*4/);
- await page.getByRole('button',{name:'Играть ещё'}).click();assert.equal(await page.locator('.cq-gem').count(),49);assert.deepEqual(errors,[]);console.log('PASS',name,'five mixed questions, error, reward, result, retry, layout');await ctx.close();
+ await page.getByRole('button',{name:'Повторить уровень',exact:true}).click();assert.equal(await page.locator('.cq-gem').count(),49);assert.deepEqual(errors,[]);console.log('PASS',name,'five mixed questions, error, reward, result, retry, layout');await ctx.close();
 }
 await browser.close();

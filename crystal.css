@@ -238,3 +238,28 @@
 @keyframes cqShatter{from{opacity:1;transform:translate(-50%,-50%) scale(1.2)}to{opacity:0;transform:translate(calc(-50% + var(--sx)),calc(-50% + var(--sy))) rotate(var(--spin)) scale(.2)}}
 @keyframes cqShock{from{opacity:.9;transform:translate(-50%,-50%) scale(.3)}to{opacity:0;transform:translate(-50%,-50%) scale(5)}}
 @media(prefers-reduced-motion:reduce){.cq-burst{display:none}.cq-gem.pop svg{transform:none}}
+
+/* Crystal expedition — consistent upper-left lighting, crisp cut edges and soft contact shadows. */
+.cq-simple .cq-board{
+ background:radial-gradient(ellipse at 18% 0%,rgba(100,148,220,.20),transparent 62%),linear-gradient(145deg,#202f59,#101a35 78%);
+ box-shadow:inset 0 2px 9px #080f2780,inset 0 0 0 1px #a9c5ff16;
+}
+.cq-simple .cq-gem:not(.cq-rock) svg{
+ filter:drop-shadow(0 1px 1px rgba(0,0,0,.60)) drop-shadow(2px 4px 3px rgba(3,8,24,.40));
+}
+.cq-simple .cq-gem:not(.cq-rock).dragging svg{
+ filter:drop-shadow(2px 8px 5px rgba(0,0,0,.46)) brightness(1.09);
+}
+.cq-simple .cq-gem:not(.cq-rock).pop svg{
+ filter:drop-shadow(0 2px 4px rgba(255,255,255,.55)) brightness(1.4);
+}
+.cq-simple .cq-board .cq-gem.cq-rock{
+ border:0!important;background:none!important;box-shadow:none!important;border-radius:0!important;
+}
+.cq-simple .cq-gem.cq-rock svg{
+ width:92%;height:92%;filter:drop-shadow(1px 3px 2px #050c2477);
+}
+.cq-simple .cq-tools button{white-space:normal}
+.cq-level:nth-child(n+6) .cq-num{background:linear-gradient(145deg,#687eae,#374d79)}
+.cq-level:nth-child(n+9) .cq-num{background:linear-gradient(145deg,#b2a1ed,#6353b2)}
+.cq-level.locked .cq-num{background:#cfd5e6}

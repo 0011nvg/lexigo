@@ -4,7 +4,7 @@ const invariant=s=>{assert.equal(s.cells.length,s.n);assert.ok(s.cells.every(Boo
 assert.equal(E.LEVELS.length,50);assert.equal(E.WORLDS.length,5);assert.deepEqual(E.WORLDS.map(w=>E.LEVELS.filter(l=>l.world===w.id).length),[10,10,10,10,10]);
 assert.deepEqual(E.LEVELS.slice(0,10).map(l=>l.ice.length),[0,0,0,1,2,3,4,5,6,7]);
 assert.deepEqual(E.LEVELS.slice(0,10).map(l=>l.colors),[4,5,6,6,6,6,6,6,6,6]);
-assert.ok(E.LEVELS.every((l,i,a)=>l.moves===10&&(!i||l.target>a[i-1].target)));
+assert.ok(E.LEVELS.every((l,i,a)=>l.moves===25&&(!i||l.target>a[i-1].target)));
 let wins=0,total=0;
 for(const L of E.LEVELS)for(let seed=0;seed<20;seed++){
  const s=E.create(L.id,'audit-'+seed),same=E.create(L.id,'audit-'+seed);assert.deepEqual(s,same);invariant(s);
@@ -15,7 +15,7 @@ for(const L of E.LEVELS)for(let seed=0;seed<20;seed++){
   const candidates=options.map(m=>{const t=E.clone(s);E.swap(t,...m);return {m,score:t.score};}).sort((a,b)=>b.score-a.score);
   const res=E.swap(s,...candidates[0].m);assert.ok(res.ok);assert.equal(s.moves,before-1);invariant(s);assert.ok(Object.values(s.ice).reduce((a,b)=>a+b,0)<=initialIce);
  }
- assert.ok(s.finished);assert.equal(s.finished.won,s.score>=L.target);assert.ok(s.finished.won||s.moves===0);assert.equal(s.movesUsed+s.moves,L.moves);assert.equal(E.swap(s,0,1).ok,false);if(s.finished.won)wins++;total++;
+ assert.ok(s.finished);assert.ok(s.movesUsed>=E.MIN_MOVES&&s.movesUsed<=E.ROUND_MOVES);assert.equal(s.finished.won,s.score>=L.target);assert.ok(s.finished.won||s.moves===0);assert.equal(s.movesUsed+s.moves,L.moves);assert.equal(E.swap(s,0,1).ok,false);if(s.finished.won)wins++;total++;
 }
 {
  const s=E.create(1,'bad'),before=E.clone(s);let invalid;
@@ -78,3 +78,12 @@ console.log('PASS crystal score: longer runs, intersections, answer bonuses, dup
  const s=E.create(2,'prism');s.cells[0].special='prism';const r=E.swap(s,0,1);assert.ok(r.ok);assert.ok(r.steps.some(x=>x.activated?.length));invariant(s);
 }
 console.log('PASS five worlds, ice layers, special gems, word bomb and rescue');
+
+assert.deepEqual(E.WORD_STEPS,[4,8,12,16,20]);
+{
+ const s=E.create(1,'long-round');s.score=s.target+5000;
+ assert.equal(E.finish(s),null);
+ for(let n=1;n<=20;n++){assert.ok(E.swap(s,...E.findMove(s)).ok);assert.equal(s.over,n===20);}
+ assert.equal(s.moves,5);assert.equal(s.finished.stars,3);
+}
+console.log('PASS round pacing: 20–25 successful moves, no premature victory, five vocabulary checkpoints');

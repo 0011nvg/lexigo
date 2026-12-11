@@ -94,17 +94,19 @@ try {
   await signUp(cp, { role: 'student', name: 'Тест', email: crystalEmail });
   await cp.goto(SITE + 'index.html#/lesson/2/3/play/crystals');
   await cp.locator('#cqBoard').waitFor();
-  assert.equal(await cp.locator('#cqMoves').innerText(),'10');await cp.evaluate(()=>LexiCrystalQuest.state().target=1e9);
-  for (let i = 0; i < 3; i++) {
-    const pair = await cp.evaluate(() => LexiCrystalEngine.findMove(LexiCrystalQuest.state()));
-    for (const n of pair) await cp.locator(`.cq-gem[data-i="${n}"]`).click();
-    await cp.waitForFunction(() => !LexiCrystalQuest.debug().busy || document.querySelector('.cq-word'));
-  }
+  assert.equal(await cp.locator('#cqMoves').innerText(),'25');await cp.evaluate(()=>LexiCrystalQuest.state().target=1e9);
   const wordId = await cp.evaluate(() => LexiCrystalQuest.debug().words[0].id);
   const wordCount=await cp.evaluate(()=>LexiCrystalQuest.debug().words.length);
   assert.equal(wordCount,5,'five vocabulary tasks per crystal level');
   const uniqueWordCount=await cp.evaluate(()=>new Set(LexiCrystalQuest.debug().words.map(w=>w.id)).size);
   for (let i = 0; i < wordCount; i++) {
+  for (let n = 0; n < 4; n++) {
+    await cp.waitForFunction(() => !LexiCrystalQuest.debug().busy);
+    const pair = await cp.evaluate(() => LexiCrystalEngine.findMove(LexiCrystalQuest.state()));
+    for (const n of pair) await cp.locator(`.cq-gem[data-i="${n}"]`).click();
+    await cp.waitForFunction(() => !LexiCrystalQuest.debug().busy || document.querySelector('.cq-word'));
+  }
+    assert.equal(await cp.evaluate(()=>LexiCrystalQuest.state().movesUsed),(i+1)*4);
     const info = await cp.evaluate(() => { const g=LexiCrystalQuest.debug(),w=g.words[g.answers.length],q=document.querySelector('.cq-word .question'); return {en:w.en,ru:w.ru,proposed:q.querySelector('h2')?.nextElementSibling?.textContent}; });
     const answer = i%3===0 ? (info.proposed===info.ru?'✓ Верно':'✕ Неверно') : i%3===1 ? info.ru : info.en;
     await cp.locator('.cq-word .question').getByRole('button',{name:answer,exact:true}).click();

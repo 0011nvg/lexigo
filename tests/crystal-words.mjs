@@ -4,8 +4,9 @@ const browser=await chromium.launch({headless:true});
 for(const [name,width,height] of [['desktop',1280,720],['phone',390,844],['short',1024,600]]){
  const ctx=await browser.newContext({viewport:{width,height},reducedMotion:'reduce'});const page=await ctx.newPage(),errors=[];page.on('pageerror',e=>errors.push(e.message));
  await page.goto('http://127.0.0.1:4173/index.html#/lesson/2/3/play/crystals');await page.locator('#cqBoard').waitFor();await page.evaluate(()=>LexiCrystalQuest.state().target=1e9);
- for(let i=0;i<3;i++){await page.evaluate(()=>{LexiCrystalQuest.tryMove(...LexiCrystalEngine.findMove(LexiCrystalQuest.state()));});await page.waitForTimeout(200);await page.waitForFunction(()=>!LexiCrystalQuest.debug().busy||!!document.querySelector('.cq-word'));}
  for(let i=0;i<5;i++){
+  for(let n=0;n<4;n++){await page.waitForFunction(()=>!LexiCrystalQuest.debug().busy);await page.evaluate(()=>{LexiCrystalQuest.tryMove(...LexiCrystalEngine.findMove(LexiCrystalQuest.state()));});await page.waitForFunction(()=>!LexiCrystalQuest.debug().busy||!!document.querySelector('.cq-word'));if(n<3)assert.equal(await page.locator('.cq-word').count(),0);}
+  assert.equal(await page.evaluate(()=>LexiCrystalQuest.state().movesUsed),(i+1)*4);
   await page.locator('.cq-word').waitFor();assert.match(await page.locator('#cqWordTitle').innerText(),new RegExp(`Задание ${i+1} из 5`));
   const rect=await page.locator('.cq-word-card').evaluate(e=>({h:e.scrollHeight,c:e.clientHeight}));assert.ok(rect.h<=rect.c+1,`${name} scroll on question ${i+1}: ${JSON.stringify(rect)}`);
   const info=await page.evaluate(()=>{const w=LexiCrystalQuest.debug().words[LexiCrystalQuest.debug().answers.length];const q=document.querySelector('.cq-word .question');return {en:w.en,ru:w.ru,proposed:q.querySelector('h2')?.nextElementSibling?.textContent,buttons:[...q.querySelectorAll('button')].map(x=>x.textContent.trim())}});

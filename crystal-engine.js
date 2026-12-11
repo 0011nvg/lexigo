@@ -1,7 +1,7 @@
 /* LEXI Crystal v4. Straight horizontal/vertical runs only; deterministic and DOM-free. */
 (function(root,factory){const api=factory();if(typeof module==='object'&&module.exports)module.exports=api;else root.LexiCrystalEngine=api;})(typeof self!=='undefined'?self:this,function(){
 'use strict';
-const WORD_POINTS=20;
+const WORD_POINTS=20,ROUND_MOVES=25,MIN_MOVES=20,WORD_STEPS=Object.freeze([4,8,12,16,20]);
 const COLORS=['сапфир','аметист','изумруд','рубин','топаз','бирюза'];
 const WORLDS=Object.freeze([
  {id:1,name:'Сапфировая пещера',theme:'sapphire',icon:'💎'},
@@ -15,8 +15,8 @@ const names=['Первые кристаллы','Цепная реакция','Р
 const LEVELS=Array.from({length:50},(_,i)=>{
  const world=Math.floor(i/10),stage=i%10+1,count=i<3?0:Math.min(24,i-2),offset=world*3;
  const ice=iceOrder.slice(0,count).map((_,j)=>{const index=iceOrder[(j+offset)%iceOrder.length];return Object.freeze({index,layers:world>=2&&j%Math.max(2,5-world)===0?2:1});});
- const target=i===0?400:i===1?450:500+15*(i-2);
- return Object.freeze({id:i+1,world:world+1,stage,name:names[stage-1],size:7,colors:i===0?4:i===1?5:6,moves:10,target,ice:Object.freeze(ice),rocks:Object.freeze([]),stars:Object.freeze([target,target+200,target+400])});
+ const target=i===0?1000:i===1?1100:1200+10*(i-2);
+ return Object.freeze({id:i+1,world:world+1,stage,name:names[stage-1],size:7,colors:i===0?4:i===1?5:6,moves:ROUND_MOVES,target,ice:Object.freeze(ice),rocks:Object.freeze([]),stars:Object.freeze([target,target+200,target+400])});
 });
 function level(id){return LEVELS.find(l=>l.id===Number(id))||null;}
 function hashSeed(s){let h=2166136261>>>0;for(const c of String(s)){h^=c.codePointAt(0);h=Math.imul(h,16777619)>>>0;}return h;}
@@ -87,9 +87,9 @@ function gravity(st){
  return spawned;
 }
 function finish(st){
- if(st.finished)return st.finished;if(st.score<st.target&&st.moves>0)return null;
+ if(st.finished)return st.finished;if(st.moves>0&&(st.movesUsed<MIN_MOVES||st.score<st.target))return null;
  const L=level(st.level),won=st.score>=st.target;st.over=true;st.phase='done';
- st.finished={won,score:st.score,stars:won?1+(st.moves>=Math.ceil(L.moves*.2)?1:0)+(st.moves>=Math.ceil(L.moves*.4)?1:0):0,movesLeft:st.moves,movesUsed:st.movesUsed,level:st.level,v:4};return st.finished;
+ st.finished={won,score:st.score,stars:won?1+(st.moves>=3?1:0)+(st.moves>=5?1:0):0,movesLeft:st.moves,movesUsed:st.movesUsed,level:st.level,v:4};return st.finished;
 }
 // Count each cleared gem once; longer straight lines receive an increasing bonus.
 function matchPoints(matches){
@@ -160,5 +160,5 @@ function wordBomb(st){
 function canRescue(st){return !!st.finished&&!st.finished.won&&!st.rescueUsed&&st.target-st.score<=3*WORD_POINTS;}
 function startRescue(st){if(!canRescue(st))return false;st.rescueUsed=true;return true;}
 const goals=st=>[{type:'score',need:st.target,have:Math.min(st.target,st.score),done:st.score>=st.target,label:'Набери '+st.target+' очков'}];
-return Object.freeze({VERSION:5,LEVELS:Object.freeze(LEVELS),WORLDS,COLORS,WORD_POINTS,matchPoints,awardWord,wordBomb,canRescue,startRescue,level,create,swap,validSwap,findMove,allMoves,neighbors,runs,shuffle,finish,goals,goalsMet:st=>st.score>=st.target,clone:st=>JSON.parse(JSON.stringify(st)),xy,dailySeed:(id,day)=>'lexi-crystal-v4|'+id+'|'+day,hashSeed});
+return Object.freeze({VERSION:5,LEVELS:Object.freeze(LEVELS),WORLDS,COLORS,WORD_POINTS,ROUND_MOVES,MIN_MOVES,WORD_STEPS,matchPoints,awardWord,wordBomb,canRescue,startRescue,level,create,swap,validSwap,findMove,allMoves,neighbors,runs,shuffle,finish,goals,goalsMet:st=>st.score>=st.target,clone:st=>JSON.parse(JSON.stringify(st)),xy,dailySeed:(id,day)=>'lexi-crystal-v4|'+id+'|'+day,hashSeed});
 });

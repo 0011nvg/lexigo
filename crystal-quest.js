@@ -9,12 +9,10 @@ const moveWord=n=>n%100>=11&&n%100<=14?'ходов':n%10===1?'ход':n%10>=2&&n
 let G=null,data;
 const THEMES=Object.freeze({
  crystal:{name:'Crystal Magic',description:'Сияющие самоцветы',names:['синий ромб','фиолетовый шестигранник','зелёная капля','розовое сердце','золотая звезда','бирюзовый квадрат'],dir:'assets/crystal-v3',ext:'png',colors:['#bdeaff','#b5a2ff','#aff5ce','#ffbdcd','#ffe6a1','#b6ffff']},
- christmas:{name:'Christmas Magic',description:'Рождественские фигурки',names:['пряничный человечек','рождественский леденец','снежинка','ёлочка','подарок','ёлочная игрушка'],dir:'assets/crystal-themes/christmas',ext:'webp',colors:['#e8b778','#fc8b86','#d7efff','#a5d7a4','#d6b3ff','#ffc07c']},
- gingerbread:{name:'Gingerbread Village',description:'Пряничная деревня',names:['пряничный домик','пряничная звезда','пряничный человечек','пряничная ёлочка','пряничный колокольчик','пряничная рукавичка'],dir:'assets/crystal-themes/gingerbread',ext:'png',colors:['#e5bf91','#ffdf8a','#9bd9ff','#a2d4b2','#ffe8aa','#ffc5d4']},
- candy:{name:'Candy Christmas',description:'Рождественские сладости',names:['леденец-трость','конфета в обёртке','мятный леденец','шоколад','маршмеллоу','леденец на палочке'],dir:'assets/crystal-themes/candy',ext:'png',colors:['#ffd4d4','#d3c0ff','#b8e9dc','#dfb493','#ffe1ec','#ffd59d']}
+ christmas:{name:'Christmas Magic',description:'Уютное Рождество',names:['пряничный человечек','рождественский леденец','снежинка','ёлочка','подарок','рождественский носок'],dir:'assets/crystal-themes/christmas',ext:'webp',colors:['#e8b778','#fc8b86','#d7efff','#a5d7a4','#d6b3ff','#e5a292']}
 });
-const currentTheme=()=>Object.hasOwn(THEMES,data?.theme)?data.theme:'crystal';
-const themeAsset=(theme,c)=>THEMES[theme].dir+'/gem-'+c+'.'+THEMES[theme].ext;
+const currentTheme=()=>data?.theme==='christmas'||data?.theme==='gingerbread'||data?.theme==='candy'?'christmas':'crystal';
+const themeAsset=(theme,c)=>theme==='christmas'&&c===5?'assets/crystal-themes/christmas/stocking-v2.png':THEMES[theme].dir+'/gem-'+c+'.'+THEMES[theme].ext;
 function applyTheme(){const root=$('play');if(root)root.dataset.cqTheme=currentTheme();}
 function themeButton(){const b=btn('Тема игры','btn secondary cq-theme-toggle',()=>showThemes());b.title='Тема игры';b.setAttribute('aria-label','Тема игры');return b;}
 function preloadTheme(theme){return Promise.all(Array.from({length:6},(_,i)=>new Promise(resolve=>{const img=new Image();img.onload=()=>resolve(true);img.onerror=()=>resolve(false);img.src=themeAsset(theme,i);}))).then(a=>a.every(Boolean));}
@@ -31,7 +29,7 @@ function showThemes(){
  overlay.addEventListener('keydown',e=>{if(e.key==='Escape'){e.preventDefault();e.stopPropagation();close();}});grid.querySelector('[aria-pressed="true"]')?.focus({preventScroll:true});
 }
 const key=()=> 'lexigo_crystal_v4'+(window.LexigoAccountHint?.uid()?':'+window.LexigoAccountHint.uid():'');
-function load(){try{data=JSON.parse(localStorage.getItem(key())||'null');}catch{}if(!data||typeof data!=='object')data={};if(!data.levels||typeof data.levels!=='object')data.levels={};data.calm=data.calm===true;data.theme=currentTheme();}
+function load(){try{data=JSON.parse(localStorage.getItem(key())||'null');}catch{}if(!data||typeof data!=='object')data={};if(!data.levels||typeof data.levels!=='object')data.levels={};data.calm=data.calm===true;const oldTheme=data.theme;data.theme=currentTheme();if(oldTheme!==data.theme)persist();}
 function persist(){try{localStorage.setItem(key(),JSON.stringify(data));}catch{}}
 const reduced=()=>data.calm||matchMedia('(prefers-reduced-motion: reduce)').matches;
 const alive=g=>G===g&&game===g.game&&!g.dead;

@@ -402,8 +402,6 @@ body[data-page="play"] #play.cq-expanded .cq-result-more[open] .cq-result-action
 /* Theme registry — imagery is independent of the match-three engine. */
 #play[data-cq-theme]{--cq-theme-accent:#a3caff;--cq-theme-night:radial-gradient(ellipse at 50% 8%,#14213e,#080e23 52%,#030714 100%);--cq-theme-scene:url("assets/crystal-v3/starfield.svg")}
 #play[data-cq-theme="christmas"]{--cq-theme-accent:#f6cb83;--cq-theme-scene:url("assets/crystal-themes/christmas-bg.jpg")}
-#play[data-cq-theme="gingerbread"]{--cq-theme-accent:#ffd29b;--cq-theme-scene:url("assets/crystal-themes/gingerbread-bg.jpg")}
-#play[data-cq-theme="candy"]{--cq-theme-accent:#ffc5e7;--cq-theme-scene:url("assets/crystal-themes/candy-bg.jpg")}
 body[data-page="play"] #play.cq-expanded[data-cq-theme]{background:var(--cq-theme-scene) center/cover no-repeat,var(--cq-theme-night)!important}
 #play[data-cq-theme]:not(.cq-expanded) .cq-simple[class*="cq-world-"] .cq-stage{background:var(--cq-theme-scene) center/cover no-repeat,var(--cq-theme-night)!important}
 #play[data-cq-theme] .cq-simple[class*="cq-world-"] .cq-board{background:#070d21d9!important;box-shadow:inset 0 0 0 1px #b1caff20!important}
@@ -411,7 +409,6 @@ body[data-page="play"] #play.cq-expanded[data-cq-theme]{background:var(--cq-them
 #play[data-cq-theme="crystal"] .cq-simple .cq-gem:not(.pop):not(.dragging) .cq-gem-art{filter:saturate(.89) brightness(.96) drop-shadow(0 3px 2px #0009)!important}
 #play[data-cq-theme]:not([data-cq-theme="crystal"]) .cq-simple .cq-gem .cq-gem-art{width:98%;height:98%;overflow:hidden;filter:drop-shadow(0 3px 2px #0008)!important}
 #play[data-cq-theme="christmas"] .cq-simple .cq-gem .cq-gem-art{width:91%;height:91%}
-#play[data-cq-theme="candy"] .cq-simple .cq-gem .cq-gem-art{width:100%;height:100%}
 #play .cq-compact-pause{display:none}
 #play .cq-theme-toggle{min-height:36px;font-size:12px;white-space:nowrap}
 #play .cq-theme-dialog{position:fixed;inset:0;z-index:2147483010;display:grid;place-items:center;box-sizing:border-box;padding:12px;background:#03081ddd;overflow:auto;overscroll-behavior:contain;touch-action:pan-y}
@@ -422,8 +419,6 @@ body[data-page="play"] #play.cq-expanded[data-cq-theme]{background:var(--cq-them
 #play .cq-theme-card{position:relative;display:grid;gap:4px;justify-items:center;align-content:start;min-width:0;padding:9px 8px;border:1px solid #a1b8ef55;border-radius:14px;background:#0d1832;color:#fff;text-align:center;cursor:pointer;font:inherit}
 #play .cq-theme-card[aria-pressed="true"]{border:2px solid #e1c189;box-shadow:0 0 0 2px #ffe2aa20}
 #play .cq-theme-card-christmas{background:linear-gradient(#07102280,#071022d9),url("assets/crystal-themes/christmas-bg.jpg") center/cover}
-#play .cq-theme-card-gingerbread{background:linear-gradient(#07102280,#071022d9),url("assets/crystal-themes/gingerbread-bg.jpg") center/cover}
-#play .cq-theme-card-candy{background:linear-gradient(#07102280,#071022d9),url("assets/crystal-themes/candy-bg.jpg") center/cover}
 #play .cq-theme-preview{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));width:100%;max-width:156px;gap:2px}
 #play .cq-theme-preview img{display:block;width:100%;aspect-ratio:1;object-fit:contain}
 #play .cq-theme-card strong{font-size:13px;line-height:1.2}
@@ -449,3 +444,11 @@ body[data-page="play"] #play.cq-expanded[data-cq-view="result"] .cq-result-prima
  body[data-page="play"] #play:not(.cq-expanded)>.cq-simple .cq-hud-end{display:flex;flex-direction:row;gap:4px;justify-content:center;width:100%}
  body[data-page="play"] #play:not(.cq-expanded)>.cq-simple .cq-hud .cq-scorebox>b{font-size:18px!important}
 }
+
+/* Two clear theme choices; preserve existing Christmas village art and classic gems. */
+#play .cq-theme-grid{gap:12px}
+#play .cq-theme-card{padding:12px 8px;min-height:0}
+#play .cq-theme-preview{max-width:180px;gap:3px}
+#play .cq-theme-card strong{font-size:clamp(12px,3vw,15px)}
+#play[data-cq-theme="christmas"] .cq-simple .cq-gem .cq-gem-art{filter:drop-shadow(0 3px 2px #0008)!important}
+@media(max-height:500px){#play .cq-theme-preview{max-width:108px}#play .cq-theme-card{padding:6px}}

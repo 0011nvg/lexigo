@@ -38,3 +38,24 @@ for(const won of [true,false]){
  const s=E.create(1,'last');s.moves=1;s.target=won?1:1e9;const r=E.swap(s,...E.findMove(s));assert.ok(r.ok);assert.equal(s.moves,0);assert.equal(s.finished.won,won);assert.strictEqual(E.finish(s),s.finished,'finish is idempotent');
 }
 console.log('PASS crystal v4: '+total+' complete levels, '+wins+' greedy wins; matching, invalid swap, stones, no-move recovery, deterministic refills, win/loss and terminal input guards');
+
+
+assert.deepEqual([3,4,5,6,7].map(n=>E.matchPoints([{cells:Array.from({length:n},(_,i)=>i)}])),[30,60,100,150,210]);
+assert.equal(E.matchPoints([{cells:[0,1,2]},{cells:[2,9,16]}]),50,'intersection counts each gem once');
+{
+ const s=E.create(1,'word-points');
+ assert.equal(E.awardWord(s,0,true),20);assert.equal(E.awardWord(s,0,true),0);
+ assert.equal(E.awardWord(s,1,false),0);assert.equal(E.awardWord(s,1,true),0);
+ assert.equal(E.awardWord(s,5,true),0);assert.equal(s.wordPoints,20);assert.equal(s.score,20);
+ for(let i=2;i<5;i++)assert.equal(E.awardWord(s,i,true),20);
+ assert.equal(s.score,80);assert.equal(s.wordPoints,80);
+}
+{
+ const s=E.create(1,'last-word');s.moves=0;s.score=s.target-20;
+ assert.equal(E.finish(s).won,false);assert.equal(E.awardWord(s,0,true),20);assert.equal(s.finished.won,true);assert.equal(s.finished.score,s.target);
+}
+{
+ const s=E.create(2,'match-score');const before=s.score,r=E.swap(s,...E.findMove(s));
+ assert.equal(s.score-before,r.steps.filter(x=>x.t==='clear').reduce((n,x)=>n+x.points,0));
+}
+console.log('PASS crystal score: longer runs, intersections, answer bonuses, duplicate protection and final-move rescue');

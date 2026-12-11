@@ -6,7 +6,7 @@
   const root = document.getElementById('cab');
   const DB = window.LEXIGO_DATA;
   const base = location.href.replace(/[?#].*$/, '').replace(/[^/]*$/, '');
-  let sb, me, profile;
+  let sb, me, profile, siteAdmin = false;
 
   const toastHost = h('div', { class: 'lexi-toasts', role: 'status', 'aria-live': 'polite' }); document.body.append(toastHost);
   function toast(text) { const t = h('div', { class: 'lexi-toast' }, h('span', { class: 'lexi-avatar lexi-s', 'aria-hidden': 'true' }, h('img', { src: 'assets/lexi-head.webp', alt: '' })), h('p', { text })); toastHost.append(t); setTimeout(() => { t.classList.add('out'); setTimeout(() => t.remove(), 400); }, 3400); }
@@ -300,13 +300,58 @@
   }
   function teacher() {
     const tabs = [['groups', 'Классы'], ['tasks', 'Задания'], ['lessons', 'Мои уроки' + (T.lessons.length ? ' · ' + T.lessons.length : '')]];
+    if (siteAdmin) tabs.unshift(['admin', 'Админ-панель']);
     const tabBar = h('div', { class: 'cab-tabs', role: 'tablist' }, tabs.map(([k, label]) => h('button', { type: 'button', role: 'tab', 'aria-selected': String(tab === k), onclick: () => { tab = k; lessonEdit = null; teacher(); } }, label)));
-    const view = tab === 'groups' ? groupsView() : tab === 'tasks' ? tasksView() : lessonsView(lessonEdit);
+    const view = tab === 'admin' && siteAdmin ? adminView() : tab === 'groups' ? groupsView() : tab === 'tasks' ? tasksView() : lessonsView(lessonEdit);
     const totalStudents = new Set(T.members.map(m => m.student_id)).size;
-    root.replaceChildren(head('Учитель · ' + T.groups.length + ' ' + plural(T.groups.length, 'класс', 'класса', 'классов') + ' · ' + totalStudents + ' ' + plural(totalStudents, 'ученик', 'ученика', 'учеников'),
+    root.replaceChildren(head((siteAdmin ? 'Администратор · ' : 'Учитель · ') + T.groups.length + ' ' + plural(T.groups.length, 'класс', 'класса', 'классов') + ' · ' + totalStudents + ' ' + plural(totalStudents, 'ученик', 'ученика', 'учеников'),
       h('span', { class: 'seg' }, h('button', { class: 'btn-acc small ghost', type: 'button', text: '＋ Урок', onclick: () => { tab = 'lessons'; lessonEdit = 'new'; teacher(); } }),
         h('button', { class: 'btn-acc small', type: 'button', text: '＋ Задание', onclick: () => { tab = 'tasks'; teacher(); openWizard(); } }))), tabBar, view,
       lessonEdit ? null : (teacherNotif = teacherNotif || notifCard('teacher')));
+  }
+  function adminView() {
+    const wrap = h('section', { class: 'acc-card owner-panel', 'aria-label': 'Админ-панель' });
+    if (!siteAdmin) return wrap;
+    const grade = h('select', { class: 'acc-input', 'aria-label': 'Класс' }, ...DB.books.map(b => h('option', { value: String(b.grade), text: b.grade + ' класс' })));
+    const module = h('select', { class: 'acc-input', 'aria-label': 'Модуль' });
+    const section = h('select', { class: 'acc-input', 'aria-label': 'Урок' });
+    const book = () => DB.books.find(b => String(b.grade) === grade.value);
+    const fillSections = () => { section.replaceChildren(...(book()?.sections || []).filter(s => s.module === module.value && s.words.length).map(s => h('option', {value:s.words[0].id,text:s.title}))); };
+    const fillModules = () => { module.replaceChildren(...[...new Set((book()?.sections||[]).filter(s=>s.words.length).map(s=>s.module))].map(m=>h('option',{value:m,text:m}))); fillSections(); };
+    grade.onchange = fillModules; module.onchange = fillSections; fillModules();
+    const words = h('textarea', { class:'acc-input', rows:6, maxlength:30000, placeholder:'adventure — приключение\njourney — путешествие', 'aria-label':'Новые слова и перевод' });
+    const status = h('p', { class:'acc-msg', role:'status', 'aria-live':'polite' });
+    const pending = h('div', {class:'owner-pending'});
+    const save = h('button',{class:'btn-acc',type:'submit',text:'Отправить на публикацию'});
+    async function refreshRequests(){
+      const r=await sb.from('catalog_word_requests').select('id,grade,section_anchor,en,ru,status,created_at,commit_sha').order('created_at',{ascending:false}).limit(100);
+      if(!wrap.isConnected)return;
+      if(r.error){pending.replaceChildren(h('p',{class:'acc-msg err',text:'Не удалось загрузить очередь.'}));return;}
+      pending.replaceChildren(h('h3',{text:'Очередь публикации'}));
+      if(!r.data?.length)pending.append(h('p',{class:'acc-muted',text:'Пока нет заявок.'}));
+      for(const row of r.data||[]){
+        const lesson=DB.books.find(b=>b.grade===row.grade)?.sections.find(s=>s.words.some(w=>w.id===row.section_anchor));
+        const item=h('div',{class:'owner-request'},h('div',null,h('strong',{text:row.en+' — '+row.ru}),h('small',{text:row.grade+' класс · '+(lesson?.title||row.section_anchor)+' · '+(row.status==='published'?'Опубликовано':'Ожидает публикации')})));
+        if(row.status==='pending')item.append(h('button',{type:'button',class:'btn-acc ghost small',text:'Отменить',onclick:async e=>{e.currentTarget.disabled=true;const x=await sb.from('catalog_word_requests').delete().eq('id',row.id).eq('status','pending');if(x.error){status.textContent='Не удалось отменить заявку.';await refreshRequests();return;}await refreshRequests();}}));
+        pending.append(item);
+      }
+    }
+    const form=h('form',{class:'owner-form'},h('h2',{text:'Добавить слова в общий словарь'}),h('p',{class:'acc-muted',text:'Заявки проверяются и публикуются через GitHub. До публикации общий словарь не меняется.'}),h('div',{class:'owner-grid'},h('label',{class:'acc-field'},'Класс',grade),h('label',{class:'acc-field'},'Модуль',module),h('label',{class:'acc-field'},'Урок',section)),h('label',{class:'acc-field'},'Английское слово — перевод (по одному на строку)',words),save,status);
+    form.onsubmit=async e=>{e.preventDefault();const rows=C.parseWordList(words.value), target=book()?.sections.find(s=>s.words[0]?.id===section.value);
+      if(!target||!rows.length){status.textContent='Выберите урок и добавьте хотя бы одно слово с переводом.';return;}
+      const lines=words.value.split(/\r?\n/).filter(x=>x.trim());if(lines.length>200||lines.some(x=>C.parseWordList(x).length!==1)){status.textContent='Проверьте формат каждой строки (максимум 200 строк).';return;}
+      const existing=new Set(target.words.map(w=>w.en.trim().toLowerCase()+'|'+w.ru.trim().toLowerCase()));
+      const add=rows.filter(w=>!existing.has(w.en.toLowerCase()+'|'+w.ru.toLowerCase()));
+      if(!add.length){status.textContent='Эти слова уже есть в уроке.';return;}
+      save.disabled=true;status.textContent='Сохраняем заявку…';
+      try{const r=await sb.from('catalog_word_requests').insert(add.map(w=>({grade:Number(grade.value),section_anchor:section.value,en:w.en,ru:w.ru})));
+        if(r.error){status.textContent=r.error.code==='23505'?'Одно из слов уже находится в очереди. Уберите повтор и отправьте оставшиеся слова.':'Не удалось сохранить заявку. Проверьте соединение и права доступа.';return;}
+        words.value='';status.textContent='В очереди: '+add.length+'. Повторяющиеся слова в уроке пропущены.';await refreshRequests();
+      }catch{status.textContent='Нет связи с сервером.';}finally{save.disabled=false;}
+    };
+    wrap.append(h('div',{class:'owner-intro'},h('span',{class:'owner-badge',text:'Владелец My Lexi'}),h('h1',{text:'Управление платформой'}),h('p',{class:'acc-muted',text:'Ваш учительский кабинет, классы, задания и уроки сохранены.'}),h('button',{class:'btn-acc ghost',type:'button',text:'Создать личный урок',onclick:()=>{tab='lessons';lessonEdit='new';teacher();}})),form,pending);
+    refreshRequests().catch(()=>{status.textContent='Не удалось загрузить данные.';});
+    return wrap;
   }
   let teacherNotif = null;
   const studentName = id => (T.students.get(id) || {}).display_name || 'Ученик';
@@ -742,7 +787,8 @@
         await loadTeacher();
         // ссылки из режима тренировки: me.html?tab=lessons, me.html?assign=<id урока>
         const q = new URLSearchParams(location.search), assign = q.get('assign'), t = q.get('tab');
-        if (t && ['groups', 'tasks', 'lessons'].includes(t)) tab = t;
+        if (siteAdmin) tab = 'admin';
+        if (t && (['groups', 'tasks', 'lessons'].includes(t) || (siteAdmin && t === 'admin'))) tab = t;
         const edit = q.get('edit'), el = edit && T.lessons.find(l => l.id === edit);
         if (el) { tab = 'lessons'; lessonEdit = el; }
         if (q.has('new')) { tab = 'lessons'; lessonEdit = 'new'; }   // «＋ Создать урок» с главной
@@ -764,9 +810,10 @@
     const { data: p, error } = await sb.from('profiles').select('*').eq('id', me.id).maybeSingle();
     if (error || !p) { root.replaceChildren(h('p', { class: 'acc-msg err', text: 'Профиль не найден. Попробуйте выйти и войти снова.' }), h('button', { class: 'btn-acc', type: 'button', text: 'Выйти', onclick: logout })); return; }
     profile = p;
+    if (p.role === 'teacher') { try { const a = await sb.from('site_admins').select('user_id').eq('user_id', me.id).maybeSingle(); siteAdmin = !a.error && a.data?.user_id === me.id; } catch { siteAdmin = false; } }
     if (Hint.uid() !== me.id || Hint.name() !== p.display_name) Hint.set({ uid: me.id, name: p.display_name, role: p.role });
     const lo = document.getElementById('logoutBtn'); lo.hidden = false; lo.addEventListener('click', logout);
-    document.title = (p.role === 'teacher' ? 'Кабинет учителя' : 'Мой кабинет') + ' — LEXI';
+    document.title = (siteAdmin ? 'Админ-панель' : p.role === 'teacher' ? 'Кабинет учителя' : 'Мой кабинет') + ' — LEXI';
     sb.auth.onAuthStateChange(ev => { if (ev === 'SIGNED_OUT' && !leaving) { leaving = true; Hint.clear(); location.replace('index.html'); } });
     await boot();
     window.LexigoPush?.sync(sb);

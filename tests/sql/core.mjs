@@ -25,4 +25,6 @@ try{
  assert.match((await db.query("select pg_get_functiondef('public.submit_session(jsonb)'::regprocedure) as definition")).rows[0].definition,/v_recall_total > 0/);
  await db.exec(migration);assert.equal(await count(),before);
  console.log('PASS PostgreSQL: migration, rollback and reapply preserve all sessions');
+ await db.exec(await read('supabase/migrations/20261211_site_admin_catalog_requests.sql'));await db.exec(await read('tests/sql/site-admin.sql'));
+ console.log('PASS site owner role, admin queue and denied escalation');
 }finally{await db.close();}

@@ -5,6 +5,7 @@ on:
   workflow_dispatch:
 permissions:
   contents: read
+  actions: read
   pages: write
   id-token: write
 concurrency:
@@ -57,5 +58,25 @@ jobs:
       - uses: actions/upload-pages-artifact@v3
         with:
           path: '.'
+          name: github-pages-${{ github.run_attempt }}
+      # The upload service can acknowledge an artifact before the REST listing
+      # exposes it. Give the listing time to catch up, and isolate retries by name.
+      - name: Wait for Pages artifact to become visible
+        env:
+          GH_TOKEN: ${{ github.token }}
+          ARTIFACT_NAME: github-pages-${{ github.run_attempt }}
+        run: |
+          for attempt in $(seq 1 20); do
+            count=$(gh api "repos/$GITHUB_REPOSITORY/actions/runs/$GITHUB_RUN_ID/artifacts?name=$ARTIFACT_NAME" --jq '.artifacts | map(select(.expired == false)) | length') || count=0
+            if [ "$count" = "1" ]; then
+              echo "Pages artifact is visible: $ARTIFACT_NAME"
+              exit 0
+            fi
+            sleep 5
+          done
+          echo "::error::Pages artifact is not uniquely visible in the REST API"
+          exit 1
       - id: deployment
         uses: actions/deploy-pages@v4
+        with:
+          artifact_name: github-pages-${{ github.run_attempt }}

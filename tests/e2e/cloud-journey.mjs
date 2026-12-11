@@ -97,16 +97,16 @@ try {
   assert.equal(await cp.locator('#cqMoves').innerText(),'25');await cp.evaluate(()=>LexiCrystalQuest.state().target=1e9);
   const wordId = await cp.evaluate(() => LexiCrystalQuest.debug().words[0].id);
   const wordCount=await cp.evaluate(()=>LexiCrystalQuest.debug().words.length);
-  assert.equal(wordCount,5,'five vocabulary tasks per crystal level');
+  assert.equal(wordCount,2,'two vocabulary tasks on the first level');
   const uniqueWordCount=await cp.evaluate(()=>new Set(LexiCrystalQuest.debug().words.map(w=>w.id)).size);
   for (let i = 0; i < wordCount; i++) {
-  for (let n = 0; n < 4; n++) {
+  for (let n = 0; n < 10; n++) {
     await cp.waitForFunction(() => !LexiCrystalQuest.debug().busy);
     const pair = await cp.evaluate(() => LexiCrystalEngine.findMove(LexiCrystalQuest.state()));
     for (const n of pair) await cp.locator(`.cq-gem[data-i="${n}"]`).click();
     await cp.waitForFunction(() => !LexiCrystalQuest.debug().busy || document.querySelector('.cq-word'));
   }
-    assert.equal(await cp.evaluate(()=>LexiCrystalQuest.state().movesUsed),(i+1)*4);
+    assert.equal(await cp.evaluate(()=>LexiCrystalQuest.state().movesUsed),(i+1)*10);
     const info = await cp.evaluate(() => { const g=LexiCrystalQuest.debug(),w=g.words[g.answers.length],q=document.querySelector('.cq-word .question'); return {en:w.en,ru:w.ru,proposed:q.querySelector('h2')?.nextElementSibling?.textContent}; });
     const answer = i%3===0 ? (info.proposed===info.ru?'✓ Верно':'✕ Неверно') : i%3===1 ? info.ru : info.en;
     await cp.locator('.cq-word .question').getByRole('button',{name:answer,exact:true}).click();
@@ -114,7 +114,7 @@ try {
     await cp.locator('.cq-continue').click();
   }
   await cp.waitForFunction(() => !LexiCrystalQuest.debug().busy);
-  assert.equal(await cp.evaluate(()=>LexiCrystalQuest.state().wordPoints),100);assert.equal(await cp.evaluate(()=>LexiCrystalQuest.state().bombUsed),true);
+  assert.equal(await cp.evaluate(()=>LexiCrystalQuest.state().wordPoints),40);assert.equal(await cp.evaluate(()=>LexiCrystalQuest.state().bombUsed),true);
   const crystalSession=await cp.evaluate(()=>({id:game.cloud.id,events:game.cloud.events.map(e=>({w:e.w,ok:e.ok}))}));
   assert.equal(crystalSession.events.length,wordCount,'all crystal answers queued');
   assert.ok(crystalSession.events.every(e=>e.ok),'all queued crystal answers correct');
@@ -129,7 +129,7 @@ try {
   const cctx2=await device({width:390,height:844}),cp2=await cctx2.newPage();
   await signIn(cp2,crystalEmail); await cp2.goto(SITE+'index.html#/lesson/2/3');
   await cp2.waitForFunction(id => JSON.parse(localStorage.getItem('lexigo_progress_v1')||'{}')[id]?.right>0,wordId,{timeout:15000});
-  ok('crystals: finished session and five word tasks synced to a second device');
+  ok('crystals: finished session and two word tasks synced to a second device');
   await cctx.close(); await cctx2.close();
 
   /* 1. Teacher registers, creates a class and a custom lesson */

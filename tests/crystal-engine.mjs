@@ -2,7 +2,7 @@ import assert from 'node:assert/strict';
 import E from '../crystal-engine.js';
 const invariant=s=>{assert.equal(s.cells.length,s.n);assert.ok(s.cells.every(Boolean));assert.equal(new Set(s.cells.map(p=>p.id)).size,s.n);assert.equal(E.runs(s).length,0);assert.ok(E.findMove(s));assert.ok(s.cells.every(p=>!p.rock));assert.ok(Object.entries(s.ice).every(([i,l])=>E.level(s.level).ice.some(x=>x.index===Number(i)&&x.layers>=l)&&l>0));};
 assert.equal(E.LEVELS.length,50);assert.equal(E.WORLDS.length,5);assert.deepEqual(E.WORLDS.map(w=>E.LEVELS.filter(l=>l.world===w.id).length),[10,10,10,10,10]);
-assert.deepEqual(E.LEVELS.slice(0,10).map(l=>l.ice.length),[0,0,0,1,2,3,4,5,6,7]);
+assert.ok(E.LEVELS.every(l=>l.ice.length===0));assert.deepEqual([1,4,7,11,21,31,41].map(id=>E.level(id).words),[2,3,4,5,6,7,8]);
 assert.deepEqual(E.LEVELS.slice(0,10).map(l=>l.colors),[4,5,6,6,6,6,6,6,6,6]);
 assert.ok(E.LEVELS.every((l,i,a)=>l.moves===25&&(!i||l.target>a[i-1].target)));
 let wins=0,total=0;
@@ -24,7 +24,7 @@ for(const L of E.LEVELS)for(let seed=0;seed<20;seed++){
  assert.equal(E.swap(s,0,8).ok,false,'diagonal swap is invalid');
 }
 {
- const s=E.create(4,'ice');assert.equal(s.ice[24],1);const before={...s.ice};E.shuffle(s);invariant(s);assert.deepEqual(s.ice,before);
+ const s=E.create(4,'plain');assert.equal(Object.keys(s.ice).length,0);const before={...s.ice};E.shuffle(s);invariant(s);assert.deepEqual(s.ice,before);
 }
 {
  const s=E.create(2,'shapes');s.cells.forEach((p,i)=>p.c=(i%7+Math.floor(i/7)*2)%5);for(const i of [0,8,16])s.cells[i].c=4;assert.equal(E.runs(s).length,0,'diagonals do not match');
@@ -43,7 +43,7 @@ console.log('PASS crystal v4: '+total+' complete levels, '+wins+' greedy wins; m
 assert.deepEqual([3,4,5,6,7].map(n=>E.matchPoints([{cells:Array.from({length:n},(_,i)=>i)}])),[30,60,100,150,210]);
 assert.equal(E.matchPoints([{cells:[0,1,2]},{cells:[2,9,16]}]),50,'intersection counts each gem once');
 {
- const s=E.create(1,'word-points');
+ const s=E.create(11,'word-points');
  assert.equal(E.awardWord(s,0,true),20);assert.equal(E.awardWord(s,0,true),0);
  assert.equal(E.awardWord(s,1,false),0);assert.equal(E.awardWord(s,1,true),0);
  assert.equal(E.awardWord(s,5,true),0);assert.equal(s.wordPoints,20);assert.equal(s.score,20);
@@ -62,28 +62,24 @@ console.log('PASS crystal score: longer runs, intersections, answer bonuses, dup
 
 {
  const s=E.create(4,'bomb');const before=s.moves;
- for(let i=0;i<5;i++)assert.equal(E.awardWord(s,i,true),20);
- const r=E.wordBomb(s);assert.ok(r.ok);assert.ok(r.steps.some(x=>x.iceBroken>0));assert.equal(s.moves,before);assert.equal(E.wordBomb(s).ok,false);invariant(s);
+ for(let i=0;i<s.wordCount;i++)assert.equal(E.awardWord(s,i,true),20);
+ const r=E.wordBomb(s);assert.ok(r.ok);assert.ok(r.steps.some(x=>x.cleared?.length>=9));assert.equal(s.moves,before);assert.equal(E.wordBomb(s).ok,false);invariant(s);
 }
 {
  const s=E.create(1,'rescue');s.moves=0;s.score=s.target-60;E.finish(s);
- assert.equal(E.canRescue(s),true);assert.equal(E.awardWord(s,5,true),0);assert.equal(E.startRescue(s),true);assert.equal(E.startRescue(s),false);
- for(let i=5;i<8;i++)assert.equal(E.awardWord(s,i,true),20);
+ assert.equal(E.canRescue(s),true);assert.equal(E.awardWord(s,2,true),0);assert.equal(E.startRescue(s),true);assert.equal(E.startRescue(s),false);
+ for(let i=2;i<5;i++)assert.equal(E.awardWord(s,i,true),20);
  assert.equal(s.finished.won,true);assert.equal(s.wordPoints,60);
 }
 {
- let special=false,activated=false,prism=false;
- for(let seed=0;seed<50&&!special;seed++){const s=E.create(2,'special-'+seed);for(const move of E.allMoves(s)){const t=E.clone(s),r=E.swap(t,...move);if(r.steps.some(x=>x.created?.some(c=>c.special==='row'||c.special==='col'))){special=true;break;}}}
- assert.ok(special,'four in a row creates a line gem');
- const s=E.create(2,'prism');s.cells[0].special='prism';const r=E.swap(s,0,1);assert.ok(r.ok);assert.ok(r.steps.some(x=>x.activated?.length));invariant(s);
+ for(const L of E.LEVELS){const steps=L.wordSteps;assert.equal(steps.length,L.words);assert.equal(steps.at(-1),20);assert.ok(steps.every((v,i)=>!i||v>steps[i-1]));}
+ for(let seed=0;seed<30;seed++){const s=E.create(3,'plain-'+seed);for(let n=0;n<10;n++){const r=E.swap(s,...E.findMove(s));assert.ok(r.ok);assert.ok(s.cells.every(p=>!p.special));assert.ok(r.steps.filter(x=>x.t==='clear').every(x=>x.cleared.length>=3));}}
 }
-console.log('PASS five worlds, ice layers, special gems, word bomb and rescue');
-
-assert.deepEqual(E.WORD_STEPS,[4,8,12,16,20]);
+console.log('PASS plain pieces, progressive questions, automatic bomb and rescue');
 {
  const s=E.create(1,'long-round');s.score=s.target+5000;
  assert.equal(E.finish(s),null);
  for(let n=1;n<=20;n++){assert.ok(E.swap(s,...E.findMove(s)).ok);assert.equal(s.over,n===20);}
  assert.equal(s.moves,5);assert.equal(s.finished.stars,3);
 }
-console.log('PASS round pacing: 20–25 successful moves, no premature victory, five vocabulary checkpoints');
+console.log('PASS round pacing: 20–25 successful moves, no premature victory, progressive vocabulary checkpoints');

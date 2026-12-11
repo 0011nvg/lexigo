@@ -1,19 +1,19 @@
 import assert from 'node:assert/strict';
 import E from '../crystal-engine.js';
-const invariant=s=>{assert.equal(s.cells.length,s.n);assert.ok(s.cells.every(Boolean));assert.equal(new Set(s.cells.map(p=>p.id)).size,s.n);assert.equal(E.runs(s).length,0);assert.ok(E.findMove(s));for(const i of E.level(s.level).rocks)assert.ok(s.cells[i].rock);assert.equal(s.cells.filter(p=>p.rock).length,E.level(s.level).rocks.length);};
-assert.equal(E.LEVELS.length,10);
-assert.deepEqual(E.LEVELS.map(l=>l.rocks.length),[0,0,0,1,2,3,4,5,6,7]);
-assert.deepEqual(E.LEVELS.map(l=>l.colors),[4,5,6,6,6,6,6,6,6,6]);
+const invariant=s=>{assert.equal(s.cells.length,s.n);assert.ok(s.cells.every(Boolean));assert.equal(new Set(s.cells.map(p=>p.id)).size,s.n);assert.equal(E.runs(s).length,0);assert.ok(E.findMove(s));assert.ok(s.cells.every(p=>!p.rock));assert.ok(Object.entries(s.ice).every(([i,l])=>E.level(s.level).ice.some(x=>x.index===Number(i)&&x.layers>=l)&&l>0));};
+assert.equal(E.LEVELS.length,50);assert.equal(E.WORLDS.length,5);assert.deepEqual(E.WORLDS.map(w=>E.LEVELS.filter(l=>l.world===w.id).length),[10,10,10,10,10]);
+assert.deepEqual(E.LEVELS.slice(0,10).map(l=>l.ice.length),[0,0,0,1,2,3,4,5,6,7]);
+assert.deepEqual(E.LEVELS.slice(0,10).map(l=>l.colors),[4,5,6,6,6,6,6,6,6,6]);
 assert.ok(E.LEVELS.every((l,i,a)=>l.moves===10&&(!i||l.target>a[i-1].target)));
 let wins=0,total=0;
-for(const L of E.LEVELS)for(let seed=0;seed<100;seed++){
+for(const L of E.LEVELS)for(let seed=0;seed<20;seed++){
  const s=E.create(L.id,'audit-'+seed),same=E.create(L.id,'audit-'+seed);assert.deepEqual(s,same);invariant(s);
- const rockIds=L.rocks.map(i=>s.cells[i].id);
+ const initialIce=Object.values(s.ice).reduce((a,b)=>a+b,0);
  while(!s.over){
   const options=E.allMoves(s);assert.ok(options.length);const before=s.moves;
   // A simple greedy player tests reachability with deterministic refills.
   const candidates=options.map(m=>{const t=E.clone(s);E.swap(t,...m);return {m,score:t.score};}).sort((a,b)=>b.score-a.score);
-  const res=E.swap(s,...candidates[0].m);assert.ok(res.ok);assert.equal(s.moves,before-1);invariant(s);assert.deepEqual(L.rocks.map(i=>s.cells[i].id),rockIds);
+  const res=E.swap(s,...candidates[0].m);assert.ok(res.ok);assert.equal(s.moves,before-1);invariant(s);assert.ok(Object.values(s.ice).reduce((a,b)=>a+b,0)<=initialIce);
  }
  assert.ok(s.finished);assert.equal(s.finished.won,s.score>=L.target);assert.ok(s.finished.won||s.moves===0);assert.equal(s.movesUsed+s.moves,L.moves);assert.equal(E.swap(s,0,1).ok,false);if(s.finished.won)wins++;total++;
 }
@@ -24,7 +24,7 @@ for(const L of E.LEVELS)for(let seed=0;seed<100;seed++){
  assert.equal(E.swap(s,0,8).ok,false,'diagonal swap is invalid');
 }
 {
- const s=E.create(4,'stone');const before=E.clone(s);assert.equal(E.swap(s,24,25).reason,'rock');assert.deepEqual(s,before);E.shuffle(s);invariant(s);assert.equal(s.cells[24].id,before.cells[24].id);
+ const s=E.create(4,'ice');assert.equal(s.ice[24],1);const before={...s.ice};E.shuffle(s);invariant(s);assert.deepEqual(s.ice,before);
 }
 {
  const s=E.create(2,'shapes');s.cells.forEach((p,i)=>p.c=(i%7+Math.floor(i/7)*2)%5);for(const i of [0,8,16])s.cells[i].c=4;assert.equal(E.runs(s).length,0,'diagonals do not match');
@@ -37,7 +37,7 @@ for(const L of E.LEVELS)for(let seed=0;seed<100;seed++){
 for(const won of [true,false]){
  const s=E.create(1,'last');s.moves=1;s.target=won?1:1e9;const r=E.swap(s,...E.findMove(s));assert.ok(r.ok);assert.equal(s.moves,0);assert.equal(s.finished.won,won);assert.strictEqual(E.finish(s),s.finished,'finish is idempotent');
 }
-console.log('PASS crystal v4: '+total+' complete levels, '+wins+' greedy wins; matching, invalid swap, stones, no-move recovery, deterministic refills, win/loss and terminal input guards');
+console.log('PASS crystal v4: '+total+' complete levels, '+wins+' greedy wins; matching, invalid swap, ice, no-move recovery, deterministic refills, win/loss and terminal input guards');
 
 
 assert.deepEqual([3,4,5,6,7].map(n=>E.matchPoints([{cells:Array.from({length:n},(_,i)=>i)}])),[30,60,100,150,210]);
@@ -59,3 +59,22 @@ assert.equal(E.matchPoints([{cells:[0,1,2]},{cells:[2,9,16]}]),50,'intersection 
  assert.equal(s.score-before,r.steps.filter(x=>x.t==='clear').reduce((n,x)=>n+x.points,0));
 }
 console.log('PASS crystal score: longer runs, intersections, answer bonuses, duplicate protection and final-move rescue');
+
+{
+ const s=E.create(4,'bomb');const before=s.moves;
+ for(let i=0;i<5;i++)assert.equal(E.awardWord(s,i,true),20);
+ const r=E.wordBomb(s);assert.ok(r.ok);assert.ok(r.steps.some(x=>x.iceBroken>0));assert.equal(s.moves,before);assert.equal(E.wordBomb(s).ok,false);invariant(s);
+}
+{
+ const s=E.create(1,'rescue');s.moves=0;s.score=s.target-60;E.finish(s);
+ assert.equal(E.canRescue(s),true);assert.equal(E.awardWord(s,5,true),0);assert.equal(E.startRescue(s),true);assert.equal(E.startRescue(s),false);
+ for(let i=5;i<8;i++)assert.equal(E.awardWord(s,i,true),20);
+ assert.equal(s.finished.won,true);assert.equal(s.wordPoints,60);
+}
+{
+ let special=false,activated=false,prism=false;
+ for(let seed=0;seed<50&&!special;seed++){const s=E.create(2,'special-'+seed);for(const move of E.allMoves(s)){const t=E.clone(s),r=E.swap(t,...move);if(r.steps.some(x=>x.created?.some(c=>c.special==='row'||c.special==='col'))){special=true;break;}}}
+ assert.ok(special,'four in a row creates a line gem');
+ const s=E.create(2,'prism');s.cells[0].special='prism';const r=E.swap(s,0,1);assert.ok(r.ok);assert.ok(r.steps.some(x=>x.activated?.length));invariant(s);
+}
+console.log('PASS five worlds, ice layers, special gems, word bomb and rescue');

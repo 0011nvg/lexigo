@@ -16,7 +16,7 @@ const names=['Первые кристаллы','Цепная реакция','Ц
 const LEVELS=Array.from({length:15},(_,i)=>{
  const world=Math.floor(i/3),stage=i%3+1,words=wordCount(i+1);
  const target=780+i*8;
- return Object.freeze({id:i+1,world:world+1,stage,name:i===14?'Корона Лекси':names[i%9],size:7,colors:i<3?6:i<9?7:8,moves:ROUND_MOVES,target,words,wordSteps:Object.freeze(wordSteps(words)),ice:Object.freeze([]),rocks:Object.freeze([]),stars:Object.freeze([target,target+200,target+400])});
+ return Object.freeze({id:i+1,world:world+1,stage,name:i===14?'Корона Лекси':names[i%9],size:7,colors:i<4?4:i<9?5:6,moves:ROUND_MOVES,target,words,wordSteps:Object.freeze(wordSteps(words)),ice:Object.freeze([]),rocks:Object.freeze([]),stars:Object.freeze([target,target+200,target+400])});
 });
 function level(id){return LEVELS.find(l=>l.id===Number(id))||null;}
 function hashSeed(s){let h=2166136261>>>0;for(const c of String(s)){h^=c.codePointAt(0);h=Math.imul(h,16777619)>>>0;}return h;}

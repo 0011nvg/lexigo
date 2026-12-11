@@ -452,3 +452,6 @@ body[data-page="play"] #play.cq-expanded[data-cq-view="result"] .cq-result-prima
 #play .cq-theme-card strong{font-size:clamp(12px,3vw,15px)}
 #play[data-cq-theme="christmas"] .cq-simple .cq-gem .cq-gem-art{filter:drop-shadow(0 3px 2px #0008)!important}
 @media(max-height:500px){#play .cq-theme-preview{max-width:108px}#play .cq-theme-card{padding:6px}}
+
+/* Unlock rewards use the same actual artwork as the board, not substitute symbols. */
+#play .cq-unlocked-gem{display:grid;grid-template-columns:64px 1fr;align-items:center;text-align:left;gap:2px 12px;padding:8px 12px;margin:6px 0;border-radius:12px;background:#edf3ff;color:#203867;border:1px solid #c6d6f5}#play .cq-unlocked-gem img{grid-row:span 2;width:64px;height:64px;object-fit:contain;filter:drop-shadow(0 3px 4px #1c315633)}#play .cq-unlocked-gem>div{align-self:end;font-weight:800;font-size:15px}#play .cq-unlocked-gem strong{align-self:start;font-size:12px}#play .cq-unlock-note{color:#315a9a;font-weight:700}

@@ -1,13 +1,13 @@
 import assert from 'node:assert/strict';
 import E from '../crystal-engine.js';
 const invariant=s=>{assert.equal(s.cells.length,s.n);assert.ok(s.cells.every(Boolean));assert.equal(new Set(s.cells.map(p=>p.id)).size,s.n);assert.equal(E.runs(s).length,0);assert.ok(E.findMove(s));assert.ok(s.cells.every(p=>!p.rock));assert.ok(Object.entries(s.ice).every(([i,l])=>E.level(s.level).ice.some(x=>x.index===Number(i)&&x.layers>=l)&&l>0));};
-assert.equal(E.LEVELS.length,50);assert.equal(E.WORLDS.length,5);assert.deepEqual(E.WORLDS.map(w=>E.LEVELS.filter(l=>l.world===w.id).length),[10,10,10,10,10]);
-assert.ok(E.LEVELS.every(l=>l.ice.length===0));assert.deepEqual([1,4,7,11,21,31,41].map(id=>E.level(id).words),[2,3,4,5,6,7,8]);
-assert.deepEqual(E.LEVELS.slice(0,10).map(l=>l.colors),[4,5,6,6,6,6,6,6,6,6]);
+assert.equal(E.LEVELS.length,15);assert.equal(E.WORLDS.length,5);assert.deepEqual(E.WORLDS.map(w=>E.LEVELS.filter(l=>l.world===w.id).length),[3,3,3,3,3]);
+assert.ok(E.LEVELS.every(l=>l.ice.length===0));assert.deepEqual([1,3,4,9,10,15].map(id=>E.level(id).words),[6,6,8,8,10,10]);
+assert.deepEqual(E.LEVELS.map(l=>l.colors),[6,6,6,7,7,7,7,7,7,8,8,8,8,8,8]);
 assert.ok(E.LEVELS.every((l,i,a)=>l.moves===25&&(!i||l.target>a[i-1].target)));
 let wins=0,total=0;
 for(const L of E.LEVELS)for(let seed=0;seed<20;seed++){
- const s=E.create(L.id,'audit-'+seed),same=E.create(L.id,'audit-'+seed);assert.deepEqual(s,same);invariant(s);
+ const s=E.create(L.id,'audit-'+seed),same=E.create(L.id,'audit-'+seed);assert.deepEqual(s,same);invariant(s);assert.equal(new Set(s.cells.map(p=>p.c)).size,L.colors);
  const initialIce=Object.values(s.ice).reduce((a,b)=>a+b,0);
  while(!s.over){
   const options=E.allMoves(s);assert.ok(options.length);const before=s.moves;
@@ -46,7 +46,7 @@ assert.equal(E.matchPoints([{cells:[0,1,2]},{cells:[2,9,16]}]),50,'intersection 
  const s=E.create(11,'word-points');
  assert.equal(E.awardWord(s,0,true),20);assert.equal(E.awardWord(s,0,true),0);
  assert.equal(E.awardWord(s,1,false),0);assert.equal(E.awardWord(s,1,true),0);
- assert.equal(E.awardWord(s,5,true),0);assert.equal(s.wordPoints,20);assert.equal(s.score,20);
+ assert.equal(E.awardWord(s,s.wordCount,true),0);assert.equal(s.wordPoints,20);assert.equal(s.score,20);
  for(let i=2;i<5;i++)assert.equal(E.awardWord(s,i,true),20);
  assert.equal(s.score,80);assert.equal(s.wordPoints,80);
 }
@@ -67,8 +67,8 @@ console.log('PASS crystal score: longer runs, intersections, answer bonuses, dup
 }
 {
  const s=E.create(1,'rescue');s.moves=0;s.score=s.target-60;E.finish(s);
- assert.equal(E.canRescue(s),true);assert.equal(E.awardWord(s,2,true),0);assert.equal(E.startRescue(s),true);assert.equal(E.startRescue(s),false);
- for(let i=2;i<5;i++)assert.equal(E.awardWord(s,i,true),20);
+ assert.equal(E.canRescue(s),true);assert.equal(E.awardWord(s,s.wordCount,true),0);assert.equal(E.startRescue(s),true);assert.equal(E.startRescue(s),false);
+ for(let i=s.wordCount;i<s.wordCount+3;i++)assert.equal(E.awardWord(s,i,true),20);
  assert.equal(s.finished.won,true);assert.equal(s.wordPoints,60);
 }
 {

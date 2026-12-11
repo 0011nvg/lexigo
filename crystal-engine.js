@@ -2,9 +2,9 @@
 (function(root,factory){const api=factory();if(typeof module==='object'&&module.exports)module.exports=api;else root.LexiCrystalEngine=api;})(typeof self!=='undefined'?self:this,function(){
 'use strict';
 const WORD_POINTS=20,ROUND_MOVES=25,MIN_MOVES=20;
-const wordCount=id=>id<=3?2:id<=6?3:id<=10?4:id<=20?5:id<=30?6:id<=40?7:8;
+const wordCount=id=>id<=3?6:id<=9?8:10;
 const wordSteps=count=>Array.from({length:count},(_,i)=>Math.round((i+1)*MIN_MOVES/count));
-const COLORS=['сапфир','аметист','изумруд','рубин','топаз','бирюза'];
+const COLORS=['сапфир','аметист','изумруд','рубин','топаз','бирюза','красный рубин','белый бриллиант'];
 const WORLDS=Object.freeze([
  {id:1,name:'Сапфировая пещера',theme:'sapphire',icon:'💎'},
  {id:2,name:'Изумрудный лес',theme:'emerald',icon:'🌿'},
@@ -13,10 +13,10 @@ const WORLDS=Object.freeze([
  {id:5,name:'Алмазный дворец',theme:'diamond',icon:'✦'}
 ].map(Object.freeze));
 const names=['Первые кристаллы','Цепная реакция','Цветная россыпь','Новые сокровища','Тайное сокровище','Сверкающая тропа','Хрустальный лабиринт','Морозные грани','Звёздный путь','Корона Лекси'];
-const LEVELS=Array.from({length:50},(_,i)=>{
- const world=Math.floor(i/10),stage=i%10+1,words=wordCount(i+1);
- const target=i===0?800:i===1?850:900+8*(i-2);
- return Object.freeze({id:i+1,world:world+1,stage,name:names[stage-1],size:7,colors:i===0?4:i===1?5:6,moves:ROUND_MOVES,target,words,wordSteps:Object.freeze(wordSteps(words)),ice:Object.freeze([]),rocks:Object.freeze([]),stars:Object.freeze([target,target+200,target+400])});
+const LEVELS=Array.from({length:15},(_,i)=>{
+ const world=Math.floor(i/3),stage=i%3+1,words=wordCount(i+1);
+ const target=780+i*8;
+ return Object.freeze({id:i+1,world:world+1,stage,name:i===14?'Корона Лекси':names[i%9],size:7,colors:i<3?6:i<9?7:8,moves:ROUND_MOVES,target,words,wordSteps:Object.freeze(wordSteps(words)),ice:Object.freeze([]),rocks:Object.freeze([]),stars:Object.freeze([target,target+200,target+400])});
 });
 function level(id){return LEVELS.find(l=>l.id===Number(id))||null;}
 function hashSeed(s){let h=2166136261>>>0;for(const c of String(s)){h^=c.codePointAt(0);h=Math.imul(h,16777619)>>>0;}return h;}
@@ -57,7 +57,7 @@ function fillFresh(st){
    if(y>=2&&movable(st.cells[i-st.size])&&movable(st.cells[i-2*st.size])&&st.cells[i-st.size].c===st.cells[i-2*st.size].c)bad.add(st.cells[i-st.size].c);
    const choices=Array.from({length:st.colors},(_,c)=>c).filter(c=>!bad.has(c));st.cells.push(gem(st,choices[rint(st,choices.length)]));
   }
-  if(findMove(st))return;
+  if(findMove(st)&&new Set(st.cells.filter(movable).map(p=>p.c)).size===st.colors)return;
  }
  // Constructive fallback: the first two rows have no obstacles in any level.
  st.cells=Array.from({length:st.n},(_,i)=>rocks.has(i)?{id:++st.nextId,c:-1,rock:true}:gem(st,(i%st.size+Math.floor(i/st.size)*2)%st.colors));

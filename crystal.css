@@ -398,3 +398,54 @@ body[data-page="play"] #play.cq-expanded .cq-result-footer{min-height:0;border-t
 body[data-page="play"] #play.cq-expanded .cq-result-primary .btn,body[data-page="play"] #play.cq-expanded .cq-result-footer>.cq-fullscreen{min-height:42px!important;white-space:normal!important;margin:0!important}
 body[data-page="play"] #play.cq-expanded .cq-result-more[open] .cq-result-actions{max-height:min(110px,22dvh);overflow:auto;overscroll-behavior:contain;touch-action:pan-y}
 @media(max-height:500px){body[data-page="play"] #play.cq-expanded[data-cq-view="result"]>.crystal-result{padding:9px!important}body[data-page="play"] #play.cq-expanded .cq-result-details h2{font-size:22px!important}body[data-page="play"] #play.cq-expanded .cq-result-details p{font-size:13px!important}}
+
+/* Theme registry — imagery is independent of the match-three engine. */
+#play[data-cq-theme]{--cq-theme-accent:#a3caff;--cq-theme-night:radial-gradient(ellipse at 50% 8%,#14213e,#080e23 52%,#030714 100%);--cq-theme-scene:url("assets/crystal-v3/starfield.svg")}
+#play[data-cq-theme="christmas"]{--cq-theme-accent:#f6cb83;--cq-theme-scene:url("assets/crystal-themes/christmas-bg.jpg")}
+#play[data-cq-theme="gingerbread"]{--cq-theme-accent:#ffd29b;--cq-theme-scene:url("assets/crystal-themes/gingerbread-bg.jpg")}
+#play[data-cq-theme="candy"]{--cq-theme-accent:#ffc5e7;--cq-theme-scene:url("assets/crystal-themes/candy-bg.jpg")}
+body[data-page="play"] #play.cq-expanded[data-cq-theme]{background:var(--cq-theme-scene) center/cover no-repeat,var(--cq-theme-night)!important}
+#play[data-cq-theme]:not(.cq-expanded) .cq-simple[class*="cq-world-"] .cq-stage{background:var(--cq-theme-scene) center/cover no-repeat,var(--cq-theme-night)!important}
+#play[data-cq-theme] .cq-simple[class*="cq-world-"] .cq-board{background:#070d21d9!important;box-shadow:inset 0 0 0 1px #b1caff20!important}
+#play[data-cq-theme="crystal"] .cq-simple .cq-board{background:#050a181c!important}
+#play[data-cq-theme="crystal"] .cq-simple .cq-gem:not(.pop):not(.dragging) .cq-gem-art{filter:saturate(.89) brightness(.96) drop-shadow(0 3px 2px #0009)!important}
+#play[data-cq-theme]:not([data-cq-theme="crystal"]) .cq-simple .cq-gem .cq-gem-art{width:98%;height:98%;overflow:hidden;filter:drop-shadow(0 3px 2px #0008)!important}
+#play[data-cq-theme="christmas"] .cq-simple .cq-gem .cq-gem-art{width:91%;height:91%}
+#play[data-cq-theme="candy"] .cq-simple .cq-gem .cq-gem-art{width:100%;height:100%}
+#play .cq-compact-pause{display:none}
+#play .cq-theme-toggle{min-height:36px;font-size:12px;white-space:nowrap}
+#play .cq-theme-dialog{position:fixed;inset:0;z-index:2147483010;display:grid;place-items:center;box-sizing:border-box;padding:12px;background:#03081ddd;overflow:auto;overscroll-behavior:contain;touch-action:pan-y}
+#play .cq-theme-panel{width:min(100%,520px);max-height:100%;overflow:auto;box-sizing:border-box;padding:18px;border:1px solid #768bb45c;border-radius:22px;background:#142442;color:#f5f8ff;box-shadow:0 12px 40px #0007}
+#play .cq-theme-panel h2{color:#fff;font-size:22px;line-height:1.2;margin:0 0 6px}
+#play .cq-theme-panel p{font-size:13px;color:#bdcbe5;margin:0 0 12px}
+#play .cq-theme-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+#play .cq-theme-card{position:relative;display:grid;gap:4px;justify-items:center;align-content:start;min-width:0;padding:9px 8px;border:1px solid #a1b8ef55;border-radius:14px;background:#0d1832;color:#fff;text-align:center;cursor:pointer;font:inherit}
+#play .cq-theme-card[aria-pressed="true"]{border:2px solid #e1c189;box-shadow:0 0 0 2px #ffe2aa20}
+#play .cq-theme-card-christmas{background:linear-gradient(#07102280,#071022d9),url("assets/crystal-themes/christmas-bg.jpg") center/cover}
+#play .cq-theme-card-gingerbread{background:linear-gradient(#07102280,#071022d9),url("assets/crystal-themes/gingerbread-bg.jpg") center/cover}
+#play .cq-theme-card-candy{background:linear-gradient(#07102280,#071022d9),url("assets/crystal-themes/candy-bg.jpg") center/cover}
+#play .cq-theme-preview{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));width:100%;max-width:156px;gap:2px}
+#play .cq-theme-preview img{display:block;width:100%;aspect-ratio:1;object-fit:contain}
+#play .cq-theme-card strong{font-size:13px;line-height:1.2}
+#play .cq-theme-card small{font-size:11px;color:#c7d4ee;line-height:1.2}
+#play .cq-theme-check{font-size:10px;color:#ffe0a6;font-weight:800}
+#play .cq-theme-status{margin:6px 0!important;min-height:0}
+#play .cq-theme-close{width:100%;min-height:38px}
+body[data-page="play"] #play.cq-expanded[data-cq-view="board"] .cq-hud{justify-content:center;gap:10px!important;padding:0!important;max-width:min(100%,660px)!important}
+body[data-page="play"] #play.cq-expanded .cq-hud-end{position:static;transform:none;display:flex;flex-direction:row;gap:4px;margin-left:4px}
+body[data-page="play"] #play.cq-expanded .cq-hud-end .cq-theme-toggle,body[data-page="play"] #play.cq-expanded .cq-hud-end .cq-compact-pause{display:grid;place-items:center;width:30px;height:30px;min-height:30px;padding:0;color:#dbe9ff;background:#ffffff0b;border:1px solid #b5caff32;border-radius:10px;box-shadow:none;font-size:17px}
+body[data-page="play"] #play.cq-expanded .cq-hud-end .cq-theme-toggle{font-size:0}
+body[data-page="play"] #play.cq-expanded .cq-hud-end .cq-theme-toggle::after{content:'◈';font-size:19px}
+body[data-page="play"] #play.cq-expanded .cq-hud .cq-scorebox,body[data-page="play"] #play.cq-expanded .cq-hud .cq-moves{gap:3px}
+body[data-page="play"] #play.cq-expanded .cq-hud-end .cq-fullscreen{flex:none}
+body[data-page="play"] #play.cq-expanded[data-cq-view="result"] .cq-result-primary button{background:linear-gradient(140deg,#a8e861,#66bf42)!important;color:#173b13!important;box-shadow:0 3px 0 #4f932f}
+@media(max-width:390px){body[data-page="play"] #play.cq-expanded[data-cq-view="board"] .cq-hud{gap:5px!important}body[data-page="play"] #play.cq-expanded .cq-hud-end{gap:3px;margin-left:0}body[data-page="play"] #play.cq-expanded .cq-hud-end button{width:27px!important;height:30px!important;min-width:27px!important}body[data-page="play"] #play.cq-expanded .cq-hud #cqScore::before{content:''}body[data-page="play"] #play.cq-expanded .cq-hud #cqMoves,body[data-page="play"] #play.cq-expanded .cq-hud #cqScore{font-size:15px!important}}
+@media(max-height:500px){#play .cq-theme-preview{max-width:94px}#play .cq-theme-panel{padding:10px}#play .cq-theme-grid{gap:5px}}
+/* Compact HUD on ordinary mobile screen as well, without changing global lesson layout. */
+@media(max-width:600px){
+ body[data-page="play"] #play:not(.cq-expanded)>.cq-simple .cq-hud{display:flex;flex-wrap:wrap;justify-content:center;gap:6px!important}
+ body[data-page="play"] #play:not(.cq-expanded)>.cq-simple .cq-moves,body[data-page="play"] #play:not(.cq-expanded)>.cq-simple .cq-scorebox{flex-direction:row;align-items:baseline;gap:5px;min-width:0;padding:4px 8px!important;box-shadow:none!important}
+ body[data-page="play"] #play:not(.cq-expanded)>.cq-simple .cq-hud .cq-world-label,body[data-page="play"] #play:not(.cq-expanded)>.cq-simple .cq-hud .cq-starbar,body[data-page="play"] #play:not(.cq-expanded)>.cq-simple .cq-friend{display:none!important}
+ body[data-page="play"] #play:not(.cq-expanded)>.cq-simple .cq-hud-end{display:flex;flex-direction:row;gap:4px;justify-content:center;width:100%}
+ body[data-page="play"] #play:not(.cq-expanded)>.cq-simple .cq-hud .cq-scorebox>b{font-size:18px!important}
+}

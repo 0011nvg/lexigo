@@ -7,8 +7,31 @@ const btn=(text,cls,fn)=>{const b=el('button',cls||'btn',text);b.type='button';b
 const wait=ms=>new Promise(r=>setTimeout(r,ms));
 const moveWord=n=>n%100>=11&&n%100<=14?'ходов':n%10===1?'ход':n%10>=2&&n%10<=4?'хода':'ходов';
 let G=null,data;
+const THEMES=Object.freeze({
+ crystal:{name:'Crystal Magic',description:'Сияющие самоцветы',names:['синий ромб','фиолетовый шестигранник','зелёная капля','розовое сердце','золотая звезда','бирюзовый квадрат'],dir:'assets/crystal-v3',ext:'png',colors:['#bdeaff','#b5a2ff','#aff5ce','#ffbdcd','#ffe6a1','#b6ffff']},
+ christmas:{name:'Christmas Magic',description:'Рождественские фигурки',names:['пряничный человечек','рождественский леденец','снежинка','ёлочка','подарок','ёлочная игрушка'],dir:'assets/crystal-themes/christmas',ext:'webp',colors:['#e8b778','#fc8b86','#d7efff','#a5d7a4','#d6b3ff','#ffc07c']},
+ gingerbread:{name:'Gingerbread Village',description:'Пряничная деревня',names:['пряничный домик','пряничная звезда','пряничный человечек','пряничная ёлочка','пряничный колокольчик','пряничная рукавичка'],dir:'assets/crystal-themes/gingerbread',ext:'png',colors:['#e5bf91','#ffdf8a','#9bd9ff','#a2d4b2','#ffe8aa','#ffc5d4']},
+ candy:{name:'Candy Christmas',description:'Рождественские сладости',names:['леденец-трость','конфета в обёртке','мятный леденец','шоколад','маршмеллоу','леденец на палочке'],dir:'assets/crystal-themes/candy',ext:'png',colors:['#ffd4d4','#d3c0ff','#b8e9dc','#dfb493','#ffe1ec','#ffd59d']}
+});
+const currentTheme=()=>Object.hasOwn(THEMES,data?.theme)?data.theme:'crystal';
+const themeAsset=(theme,c)=>THEMES[theme].dir+'/gem-'+c+'.'+THEMES[theme].ext;
+function applyTheme(){const root=$('play');if(root)root.dataset.cqTheme=currentTheme();}
+function themeButton(){const b=btn('Тема игры','btn secondary cq-theme-toggle',()=>showThemes());b.title='Тема игры';b.setAttribute('aria-label','Тема игры');return b;}
+function preloadTheme(theme){return Promise.all(Array.from({length:6},(_,i)=>new Promise(resolve=>{const img=new Image();img.onload=()=>resolve(true);img.onerror=()=>resolve(false);img.src=themeAsset(theme,i);}))).then(a=>a.every(Boolean));}
+function showThemes(){
+ const g=G,root=$('play');if(!g||g.busy||root.querySelector('.cq-theme-dialog'))return;
+ g.busy=true;const overlay=el('div','cq-theme-dialog');overlay.setAttribute('role','dialog');overlay.setAttribute('aria-modal','true');overlay.setAttribute('aria-labelledby','cqThemeTitle');
+ const panel=el('div','cq-theme-panel'),title=el('h2',null,'Тема игры');title.id='cqThemeTitle';panel.append(title,el('p',null,'Выбери оформление. Уровень, ходы и очки сохранятся.'));
+ const grid=el('div','cq-theme-grid'),status=el('p','cq-theme-status');status.setAttribute('role','status');
+ let closed=false;
+ const close=()=>{closed=true;overlay.remove();if(G===g){g.busy=false;($('cqBoard')||root.querySelector('.cq-theme-toggle'))?.focus({preventScroll:true});}};
+ for(const [id,theme] of Object.entries(THEMES)){const b=btn('','cq-theme-card cq-theme-card-'+id,async()=>{if(id===currentTheme()){close();return;}grid.querySelectorAll('button').forEach(x=>x.disabled=true);status.textContent='Загружаем оформление…';const ok=await preloadTheme(id);if(closed||G!==g)return;if(!ok){status.textContent='Не удалось загрузить изображения. Попробуй ещё раз.';grid.querySelectorAll('button').forEach(x=>x.disabled=false);return;}data.theme=id;persist();applyTheme();if(g.st&&$('cqBoard'))draw(g.st.cells);close();});
+ b.dataset.theme=id;b.setAttribute('aria-pressed',String(id===currentTheme()));const preview=el('div','cq-theme-preview');for(let i=0;i<6;i++){const img=el('img');img.src=themeAsset(id,i);img.alt='';preview.append(img);}b.append(preview,el('strong',null,theme.name),el('small',null,theme.description));if(id===currentTheme())b.append(el('span','cq-theme-check','✓ Выбрано'));grid.append(b);}
+ panel.append(grid,status,btn('Закрыть','btn secondary cq-theme-close',close));overlay.append(panel);root.append(overlay);
+ overlay.addEventListener('keydown',e=>{if(e.key==='Escape'){e.preventDefault();e.stopPropagation();close();}});grid.querySelector('[aria-pressed="true"]')?.focus({preventScroll:true});
+}
 const key=()=> 'lexigo_crystal_v4'+(window.LexigoAccountHint?.uid()?':'+window.LexigoAccountHint.uid():'');
-function load(){try{data=JSON.parse(localStorage.getItem(key())||'null');}catch{}if(!data||typeof data!=='object')data={};if(!data.levels||typeof data.levels!=='object')data.levels={};data.calm=data.calm===true;}
+function load(){try{data=JSON.parse(localStorage.getItem(key())||'null');}catch{}if(!data||typeof data!=='object')data={};if(!data.levels||typeof data.levels!=='object')data.levels={};data.calm=data.calm===true;data.theme=currentTheme();}
 function persist(){try{localStorage.setItem(key(),JSON.stringify(data));}catch{}}
 const reduced=()=>data.calm||matchMedia('(prefers-reduced-motion: reduce)').matches;
 const alive=g=>G===g&&game===g.game&&!g.dead;
@@ -19,13 +42,13 @@ let nativeExpanded=false,fullscreenWanted=false,fullscreenEpoch=0;
 function expanded(){return !!$('play')?.classList.contains('cq-expanded');}
 function syncExpanded(on){const root=$('play');if(!root)return;root.classList.toggle('cq-expanded',on);document.documentElement.classList.toggle('cq-viewport-lock',on);const more=root.querySelector('.cq-result-more');if(more&&root.dataset.cqView==='result'){if(!on)more.open=true;else if(!more.dataset.touched)more.open=false;}root.querySelectorAll('.cq-fullscreen').forEach(b=>{b.textContent=on?(b.closest('.cq-hud-end')?'⤡':'⤡ Свернуть'):'⛶ На весь экран';b.setAttribute('aria-pressed',String(on));b.title=on?'Выйти из полноэкранного режима':'Развернуть игру на весь экран';b.setAttribute('aria-label',b.title);});}
 async function exitExpanded(){fullscreenWanted=false;fullscreenEpoch++;nativeExpanded=false;syncExpanded(false);if(document.fullscreenElement===$('play'))try{await document.exitFullscreen();}catch{}}
-function mountCrystal(view,node){const root=$('play');root.dataset.cqView=view;root.replaceChildren(node);root.scrollTop=0;root.scrollLeft=0;syncExpanded(fullscreenWanted);if(!expanded())window.scrollTo({top:0,behavior:'instant'});}
+function mountCrystal(view,node){const root=$('play');root.dataset.cqView=view;applyTheme();root.replaceChildren(node);root.scrollTop=0;root.scrollLeft=0;syncExpanded(fullscreenWanted);if(!expanded())window.scrollTo({top:0,behavior:'instant'});}
 
 async function toggleExpanded(){const root=$('play');if(!G||!root)return;if(fullscreenWanted||expanded()){await exitExpanded();return;}fullscreenWanted=true;const epoch=++fullscreenEpoch;syncExpanded(true);root.scrollTop=0;if(root.requestFullscreen){try{await root.requestFullscreen();if(epoch!==fullscreenEpoch||!fullscreenWanted||!G){if(document.fullscreenElement===root&&!fullscreenWanted)await document.exitFullscreen();return;}nativeExpanded=document.fullscreenElement===root;}catch{if(epoch===fullscreenEpoch)nativeExpanded=false;}}}
 function fullscreenButton(){const b=btn(expanded()?'⤡ Свернуть':'⛶ На весь экран','btn secondary cq-fullscreen',toggleExpanded);b.setAttribute('aria-pressed',String(expanded()));b.title=expanded()?'Выйти из полноэкранного режима':'Развернуть игру на весь экран';b.setAttribute('aria-label',b.title);return b;}
 document.addEventListener('fullscreenchange',()=>{if(document.fullscreenElement===$('play')){if(G&&fullscreenWanted){nativeExpanded=true;syncExpanded(true);}else exitExpanded();}else if(nativeExpanded){nativeExpanded=false;fullscreenWanted=false;fullscreenEpoch++;syncExpanded(false);}});
-document.addEventListener('keydown',e=>{if(e.key==='Escape'&&expanded()&&!document.fullscreenElement&&!$('play')?.querySelector('.cq-word,.cq-pause')){e.preventDefault();e.stopPropagation();exitExpanded();}},true);
-function end(){if(G){G.dead=true;G=null;}if(fullscreenWanted||expanded()||document.fullscreenElement===$('play'))exitExpanded();const root=$('play');if(root)delete root.dataset.cqView;}
+document.addEventListener('keydown',e=>{if(e.key==='Escape'&&expanded()&&!document.fullscreenElement&&!$('play')?.querySelector('.cq-word,.cq-pause,.cq-theme-dialog')){e.preventDefault();e.stopPropagation();exitExpanded();}},true);
+function end(){if(G){G.dead=true;G=null;}if(fullscreenWanted||expanded()||document.fullscreenElement===$('play'))exitExpanded();const root=$('play');if(root){delete root.dataset.cqView;delete root.dataset.cqTheme;}}
 function heading(text){$('gameTitle').textContent=text;$('timer').textContent='';}
 function showMap(){
  if(!G)return;if(G.st&&G.answers?.length&&!G.attemptSaved){saveLearningAttempt(G.game,false);G.attemptSaved=true;}G.revision++;G.st=null;G.busy=false;heading('💎 Кристалл');$('counter').textContent='Пять миров · '+E.LEVELS.length+' уровней';$('bar').style.width='0%';
@@ -36,7 +59,7 @@ function showMap(){
   const text=el('span','cq-level-txt');text.append(el('strong',null,L.name),el('small',null,L.target+' очков · '+L.moves+' '+moveWord(L.moves)+(L.ice.length?' · лёд: '+L.ice.length:'')));
   b.append(el('span','cq-num',unlocked?L.id:'🔒'),text,el('span','cq-stars',r?.won?'★'.repeat(r.stars||1):'☆'));group.append(b);
  }
- map.append(btn('↻ Начать с первого уровня','btn good',()=>startLevel(1)),fullscreenButton(),list,el('p','muted tiny','Пройденные уровни и рекорды сохраняются на этом устройстве. При каждом новом прохождении поле меняется.'));
+ map.append(btn('↻ Начать с первого уровня','btn good',()=>startLevel(1)),themeButton(),fullscreenButton(),list,el('p','muted tiny','Пройденные уровни и рекорды сохраняются на этом устройстве. При каждом новом прохождении поле меняется.'));
  mountCrystal('map',map);map.querySelector('h2').tabIndex=-1;map.querySelector('h2').focus({preventScroll:true});
 }
 function startLevel(id){
@@ -45,7 +68,7 @@ function startLevel(id){
  const play=el('section','cq-play cq-simple cq-world-'+E.WORLDS[L.world-1].theme+(reduced()?' calm':''));
  play.innerHTML='<div class="cq-hud"><div class="cq-moves"><b id="cqMoves"></b><small id="cqMovesLabel">ходов</small></div><div class="cq-scorebox"><b id="cqScore">0</b><small id="cqTarget"></small><small id="cqFocusTarget" class="cq-focus-target" aria-hidden="true"></small><small class="cq-world-label" id="cqWorld"></small><div class="cq-starbar"><i id="cqStarFill"></i></div></div><div class="cq-hud-end"><img class="cq-friend" src="assets/lexi-head.webp" alt="Лекси"></div></div><div class="cq-stage"><div class="cq-board" id="cqBoard" role="group" tabindex="0"></div></div><p id="cqMessage" class="cq-message" role="status" aria-live="polite"></p><p class="cq-help">Перетащи кристалл к соседнему или нажми два соседних. Клавиатура: стрелки — выбор, Enter — взять, стрелка — сдвиг. '+(L.ice.length?'Совпадение на ледяной клетке разбивает слой льда.':'Собери три или больше одинаковых в ряд.')+'</p><div class="cq-tools"></div>';
  const info=btn('ⓘ','btn secondary cq-legend-toggle',()=>showLegend());info.title='Что означают значки на кристаллах';info.setAttribute('aria-label',info.title);
- play.querySelector('.cq-hud-end').append(info,fullscreenButton());
+ const p=btn('Ⅱ','btn secondary cq-compact-pause',pause);p.setAttribute('aria-label','Пауза');p.title='Пауза';play.querySelector('.cq-hud-end').append(info,themeButton(),p,fullscreenButton());
  play.querySelector('.cq-tools').append(btn('💡 Подсказка','btn secondary',hint),btn('⏸ Пауза','btn secondary',pause),btn(data.calm?'Анимация: спокойная':'Анимация: обычная','btn secondary',()=>{data.calm=!data.calm;persist();startLevelAfterPreference();}));
  const soundButton=btn(data.muted?'Звук: выключен':'Звук: включён','btn secondary',()=>{data.muted=!data.muted;persist();soundButton.textContent=data.muted?'Звук: выключен':'Звук: включён';if(!data.muted)sound('swap');});soundButton.dataset.pref='muted';play.querySelector('.cq-tools').append(soundButton,btn('↻ Сначала','btn secondary',()=>{if(!G?.busy)startLevel(1);}),btn('Карта уровней','btn secondary',()=>{if(!G?.busy)showMap();}));
  mountCrystal('board',play);const board=$('cqBoard');board.style.setProperty('--n',G.st.size);bind(board);draw(G.st.cells);hud();message('Цель: '+L.target+' очков. За верный ответ — +'+E.WORD_POINTS+'. 5 из 5 — бомба.'+(L.ice.length?' Разбей лёд комбинациями.':''));board.focus({preventScroll:true});
@@ -56,7 +79,7 @@ function draw(cells,ice=G?.st?.ice||{}){
  cells.forEach((p,i)=>{if(!p)return;const b=el('button','cq-gem c'+p.c+(p.special?' s-'+p.special:'')+(ice[i]?' cq-frozen':''));b.type='button';b.tabIndex=-1;b.dataset.i=i;b.dataset.id=p.id;b.style.setProperty('--x',i%G.st.size);b.style.setProperty('--y',Math.floor(i/G.st.size));
   if(ice[i]){b.dataset.ice=ice[i];const frost=el('span','cq-frost');frost.setAttribute('aria-hidden','true');b.append(frost);}
   const specialName={row:'луч по горизонтали',col:'луч по вертикали',prism:'радужный кристалл'}[p.special]||'';
-  b.setAttribute('aria-label',(specialName||E.COLORS[p.c])+(ice[i]?', лёд: '+ice[i]:'')+', строка '+(Math.floor(i/G.st.size)+1)+', столбец '+(i%G.st.size+1));b.setAttribute('aria-pressed',String(i===G.sel));
+  b.setAttribute('aria-label',(THEMES[currentTheme()].names[p.c]+(specialName?' · '+specialName:''))+(ice[i]?', лёд: '+ice[i]:'')+', строка '+(Math.floor(i/G.st.size)+1)+', столбец '+(i%G.st.size+1));b.setAttribute('aria-pressed',String(i===G.sel));
   b.insertAdjacentHTML('beforeend',gemSVG(p.c));
   if(ice[i]){const badge=el('span','cq-ice-mark',ice[i]===2?'❄²':'❄');badge.setAttribute('aria-hidden','true');b.append(badge);}
   if(p.special){const mark=el('span','cq-special-mark cq-special-'+p.special,{row:'↔',col:'↕',prism:'✦'}[p.special]||'✦');mark.setAttribute('aria-hidden','true');b.append(mark);}
@@ -179,7 +202,7 @@ function showPoints(board,step){
 function burst(board,indices){
  if(!board||reduced())return;
  const layer=el('div','cq-burst');layer.setAttribute('aria-hidden','true');
- indices.slice(0,35).forEach(i=>{const x=(i%G.st.size+.5)/G.st.size*100,y=(Math.floor(i/G.st.size)+.5)/G.st.size*100;const ring=el('i','cq-shockwave');ring.style.cssText='left:'+x+'%;top:'+y+'%';layer.append(ring);for(let n=0;n<6;n++){const p=el('i','cq-shard'),angle=n*Math.PI/3,reach=25+Math.random()*30;p.style.cssText='left:'+x+'%;top:'+y+'%;--sx:'+Math.cos(angle)*reach+'px;--sy:'+Math.sin(angle)*reach+'px;--spin:'+(n*90)+'deg;background:'+['#bdeaff','#b5a2ff','#aff5ce','#ffbdcd','#ffe6a1','#b6ffff'][n];layer.append(p);}});
+ indices.slice(0,35).forEach(i=>{const x=(i%G.st.size+.5)/G.st.size*100,y=(Math.floor(i/G.st.size)+.5)/G.st.size*100;const ring=el('i','cq-shockwave');ring.style.cssText='left:'+x+'%;top:'+y+'%';layer.append(ring);for(let n=0;n<6;n++){const p=el('i','cq-shard'),angle=n*Math.PI/3,reach=25+Math.random()*30;p.style.cssText='left:'+x+'%;top:'+y+'%;--sx:'+Math.cos(angle)*reach+'px;--sy:'+Math.sin(angle)*reach+'px;--spin:'+(n*90)+'deg;background:'+THEMES[currentTheme()].colors[n];layer.append(p);}});
  board.append(layer);setTimeout(()=>layer.remove(),700);
 }
 function hint(){if(!G?.st||G.busy)return;let mv=E.findMove(G.st);if(!mv){E.shuffle(G.st);draw(G.st.cells);mv=E.findMove(G.st);message('Комбинаций не было — поле перемешано бесплатно.');}else message('Подсвеченные кристаллы можно поменять местами. Ход не потрачен.');document.querySelectorAll('.cq-gem.hint').forEach(b=>b.classList.remove('hint'));mv?.forEach(i=>$('cqBoard').querySelector('[data-i="'+i+'"]').classList.add('hint'));}
@@ -200,7 +223,7 @@ function result(){const st=G.st,f=st.finished;if(!f)return;const originalWords=G
  const secondary=el('details','cq-result-more');const summary=el('summary',null,'Другие действия');secondary.append(summary);summary.addEventListener('click',()=>secondary.dataset.touched='1');
  if(f.won)actions.append(retry);
  actions.append(btn('↻ С первого уровня','btn secondary',()=>startLevel(1)),btn('Карта уровней','btn secondary',showMap),btn('К выбору игр','btn secondary',()=>stop()));secondary.append(actions);
- const footer=el('div','cq-result-footer');footer.append(primary,fullscreenButton(),secondary);card.append(details,footer);mountCrystal('result',card);primary.querySelector('button')?.focus({preventScroll:true});
+ const footer=el('div','cq-result-footer');footer.append(primary,fullscreenButton(),secondary);actions.append(themeButton());card.append(details,footer);mountCrystal('result',card);primary.querySelector('button')?.focus({preventScroll:true});
 }
   let audio = null;
   function sound(kind, level = 1) {
@@ -253,7 +276,7 @@ function result(){const st=G.st,f=st.finished;if(!f)return;const originalWords=G
   }
   // Original Option 3 artwork, transparent 200px PNGs. Crop only transparent margins.
   const gemViews=['5 5 190 190','15 15 170 170','8 8 184 184','21 21 158 158','8 8 184 184','25 25 150 150'];
-  const gemSVG = c => c>=0&&c<6 ? `<svg class="cq-gem-art" viewBox="${gemViews[c]}" aria-hidden="true" focusable="false"><image href="assets/crystal-v3/gem-${c}.png" width="200" height="200" preserveAspectRatio="xMidYMid meet"/></svg>` : `<svg viewBox="0 0 100 100" aria-hidden="true" focusable="false"><use href="#cq-prism"/></svg>`;
+  const gemSVG = c => c>=0&&c<6 ? `<svg class="cq-gem-art" viewBox="${currentTheme()==='crystal'?gemViews[c]:'0 0 200 200'}" aria-hidden="true" focusable="false"><image href="${themeAsset(currentTheme(),c)}" width="200" height="200" preserveAspectRatio="xMidYMid meet"/></svg>` : `<svg viewBox="0 0 100 100" aria-hidden="true" focusable="false"><use href="#cq-prism"/></svg>`;
 
 window.LexiCrystalQuest=Object.freeze({begin,end,startLevel,showMap,tryMove:attempt,state:()=>G?.st,debug:()=>G});
 })();

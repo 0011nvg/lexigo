@@ -1,6 +1,10 @@
 import assert from 'node:assert/strict';
 import E from '../crystal-engine.js';
 const invariant=s=>{assert.equal(s.cells.length,s.n);assert.ok(s.cells.every(Boolean));assert.equal(new Set(s.cells.map(p=>p.id)).size,s.n);assert.equal(E.runs(s).length,0);assert.ok(E.findMove(s));for(const i of E.level(s.level).rocks)assert.ok(s.cells[i].rock);assert.equal(s.cells.filter(p=>p.rock).length,E.level(s.level).rocks.length);};
+assert.equal(E.LEVELS.length,10);
+assert.deepEqual(E.LEVELS.map(l=>l.rocks.length),[0,0,0,1,2,3,4,5,6,7]);
+assert.deepEqual(E.LEVELS.map(l=>l.colors),[4,5,6,6,6,6,6,6,6,6]);
+assert.ok(E.LEVELS.every((l,i,a)=>l.moves===10&&(!i||l.target>a[i-1].target)));
 let wins=0,total=0;
 for(const L of E.LEVELS)for(let seed=0;seed<100;seed++){
  const s=E.create(L.id,'audit-'+seed),same=E.create(L.id,'audit-'+seed);assert.deepEqual(s,same);invariant(s);
@@ -20,15 +24,15 @@ for(const L of E.LEVELS)for(let seed=0;seed<100;seed++){
  assert.equal(E.swap(s,0,8).ok,false,'diagonal swap is invalid');
 }
 {
- const s=E.create(3,'stone');const before=E.clone(s);assert.equal(E.swap(s,24,25).reason,'rock');assert.deepEqual(s,before);E.shuffle(s);invariant(s);assert.equal(s.cells[24].id,before.cells[24].id);
+ const s=E.create(4,'stone');const before=E.clone(s);assert.equal(E.swap(s,24,25).reason,'rock');assert.deepEqual(s,before);E.shuffle(s);invariant(s);assert.equal(s.cells[24].id,before.cells[24].id);
 }
 {
- const s=E.create(1,'shapes');s.cells.forEach((p,i)=>p.c=(i%7+Math.floor(i/7)*2)%5);for(const i of [0,8,16])s.cells[i].c=4;assert.equal(E.runs(s).length,0,'diagonals do not match');
+ const s=E.create(2,'shapes');s.cells.forEach((p,i)=>p.c=(i%7+Math.floor(i/7)*2)%5);for(const i of [0,8,16])s.cells[i].c=4;assert.equal(E.runs(s).length,0,'diagonals do not match');
  // A plus comprises two straight runs; it has no separate cross match or special bonus.
  s.cells.forEach((p,i)=>p.c=(i%7+Math.floor(i/7)*2)%5);for(const i of [17,23,24,25,31])s.cells[i].c=4;assert.deepEqual(E.runs(s).map(r=>r.dir).sort(),['h','v']);
 }
 {
- const s=E.create(1,'dead');s.cells.forEach((p,i)=>p.c=(i%7+Math.floor(i/7))%5);assert.equal(E.findMove(s),null);assert.equal(E.runs(s).length,0);const m=s.moves,r=E.swap(s,0,1);assert.equal(r.reason,'reshuffled');assert.equal(s.moves,m);invariant(s);
+ const s=E.create(2,'dead');s.cells.forEach((p,i)=>p.c=(i%7+Math.floor(i/7))%5);assert.equal(E.findMove(s),null);assert.equal(E.runs(s).length,0);const m=s.moves,r=E.swap(s,0,1);assert.equal(r.reason,'reshuffled');assert.equal(s.moves,m);invariant(s);
 }
 for(const won of [true,false]){
  const s=E.create(1,'last');s.moves=1;s.target=won?1:1e9;const r=E.swap(s,...E.findMove(s));assert.ok(r.ok);assert.equal(s.moves,0);assert.equal(s.finished.won,won);assert.strictEqual(E.finish(s),s.finished,'finish is idempotent');

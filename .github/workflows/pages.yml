@@ -40,6 +40,7 @@ jobs:
           node tests/lexi-next.mjs
           node tests/history-cabinets.mjs
           node tests/learning.mjs
+          node tests/journey.mjs
           node tests/game-layout.mjs
           node tests/crystal-play.mjs
           node tests/plus.mjs

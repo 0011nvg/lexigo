@@ -1,18 +1,19 @@
 /* LEXI Crystal v4. Straight horizontal/vertical runs only; deterministic and DOM-free. */
 (function(root,factory){const api=factory();if(typeof module==='object'&&module.exports)module.exports=api;else root.LexiCrystalEngine=api;})(typeof self!=='undefined'?self:this,function(){
 'use strict';
+const WORD_POINTS=20;
 const COLORS=['сапфир','аметист','изумруд','рубин','топаз','бирюза'];
 const LEVELS=[
- {id:1,name:'Первые кристаллы',size:7,colors:4,moves:10,target:300,rocks:[]},
- {id:2,name:'Цепная реакция',size:7,colors:5,moves:10,target:350,rocks:[]},
- {id:3,name:'Радужная пещера',size:7,colors:6,moves:10,target:400,rocks:[]},
- {id:4,name:'Каменная тропа',size:7,colors:6,moves:10,target:410,rocks:[24]},
- {id:5,name:'Сокровища Лекси',size:7,colors:6,moves:10,target:420,rocks:[16,32]},
- {id:6,name:'Тайная шахта',size:7,colors:6,moves:10,target:430,rocks:[14,24,34]},
- {id:7,name:'Хрустальный лабиринт',size:7,colors:6,moves:10,target:440,rocks:[14,20,28,34]},
- {id:8,name:'Ледяное ущелье',size:7,colors:6,moves:10,target:450,rocks:[14,20,24,28,34]},
- {id:9,name:'Алмазный путь',size:7,colors:6,moves:10,target:460,rocks:[14,20,21,27,28,34]},
- {id:10,name:'Корона Лекси',size:7,colors:6,moves:10,target:470,rocks:[14,20,21,24,27,28,34]}
+ {id:1,name:'Первые кристаллы',size:7,colors:4,moves:10,target:400,rocks:[]},
+ {id:2,name:'Цепная реакция',size:7,colors:5,moves:10,target:450,rocks:[]},
+ {id:3,name:'Радужная пещера',size:7,colors:6,moves:10,target:500,rocks:[]},
+ {id:4,name:'Каменная тропа',size:7,colors:6,moves:10,target:510,rocks:[24]},
+ {id:5,name:'Сокровища Лекси',size:7,colors:6,moves:10,target:520,rocks:[16,32]},
+ {id:6,name:'Тайная шахта',size:7,colors:6,moves:10,target:530,rocks:[14,24,34]},
+ {id:7,name:'Хрустальный лабиринт',size:7,colors:6,moves:10,target:540,rocks:[14,20,28,34]},
+ {id:8,name:'Ледяное ущелье',size:7,colors:6,moves:10,target:550,rocks:[14,20,24,28,34]},
+ {id:9,name:'Алмазный путь',size:7,colors:6,moves:10,target:560,rocks:[14,20,21,27,28,34]},
+ {id:10,name:'Корона Лекси',size:7,colors:6,moves:10,target:570,rocks:[14,20,21,24,27,28,34]}
 ].map(l=>Object.freeze({...l,rocks:Object.freeze(l.rocks),stars:Object.freeze([l.target,l.target+200,l.target+400])}));
 function level(id){return LEVELS.find(l=>l.id===Number(id))||null;}
 function hashSeed(s){let h=2166136261>>>0;for(const c of String(s)){h^=c.codePointAt(0);h=Math.imul(h,16777619)>>>0;}return h;}
@@ -59,7 +60,7 @@ function fillFresh(st){
  [st.cells[0].c,st.cells[1].c,st.cells[2].c,st.cells[st.size+2].c]=[0,0,1,0];
  if(runs(st).length||!findMove(st))throw Error('Cannot create playable board');
 }
-function create(id,seed){const L=level(id);if(!L)throw Error('Unknown level');const st={level:L.id,size:L.size,n:L.size*L.size,colors:L.colors,target:L.target,moves:L.moves,movesUsed:0,score:0,nextId:0,rng:hashSeed(seed),seed:String(seed),cells:[],over:false,finished:null,phase:'move',stats:{cleared:0,cascades:0,shuffles:0}};fillFresh(st);return st;}
+function create(id,seed){const L=level(id);if(!L)throw Error('Unknown level');const st={level:L.id,size:L.size,n:L.size*L.size,colors:L.colors,target:L.target,moves:L.moves,movesUsed:0,score:0,wordPoints:0,wordAnswers:{},nextId:0,rng:hashSeed(seed),seed:String(seed),cells:[],over:false,finished:null,phase:'move',stats:{cleared:0,cascades:0,shuffles:0}};fillFresh(st);return st;}
 function shuffle(st){
  const spots=st.cells.map((p,i)=>movable(p)?i:-1).filter(i=>i>=0),pieces=spots.map(i=>st.cells[i]);
  for(let attempt=0;attempt<200;attempt++){
@@ -85,6 +86,20 @@ function finish(st){
  const L=level(st.level),won=st.score>=st.target;st.over=true;st.phase='done';
  st.finished={won,score:st.score,stars:won?1+(st.moves>=Math.ceil(L.moves*.2)?1:0)+(st.moves>=Math.ceil(L.moves*.4)?1:0):0,movesLeft:st.moves,movesUsed:st.movesUsed,level:st.level,v:4};return st.finished;
 }
+// Count each cleared gem once; longer straight lines receive an increasing bonus.
+function matchPoints(matches){
+ const unique=new Set(matches.flatMap(r=>r.cells));
+ return unique.size*10+matches.reduce((sum,r)=>{const extra=Math.max(0,r.cells.length-3);return sum+20*extra+5*extra*(extra-1);},0);
+}
+// One answer per question, including final-move rescue. The learning block is
+// allowed to finish before the UI decides whether to show the level result.
+function awardWord(st,index,correct){
+ if(!Number.isInteger(index)||index<0||index>=5||typeof correct!=='boolean'||Object.prototype.hasOwnProperty.call(st.wordAnswers,index))return 0;
+ st.wordAnswers[index]=correct;if(!correct)return 0;
+ st.wordPoints+=WORD_POINTS;st.score+=WORD_POINTS;
+ if(st.finished){st.finished=null;finish(st);}
+ return WORD_POINTS;
+}
 function swap(st,a,b){
  if(st.over||st.moves<=0||!neighbors(st,a,b))return {ok:false,reason:'unavailable',steps:[]};
  if(!movable(st.cells[a])||!movable(st.cells[b]))return {ok:false,reason:'rock',steps:[]};
@@ -95,7 +110,7 @@ function swap(st,a,b){
  }
  [st.cells[a],st.cells[b]]=[st.cells[b],st.cells[a]];st.moves--;st.movesUsed++;
  const steps=[{t:'swap',cells:snap(st)}];let chain=0;
- while(runs(st).length&&chain<60){chain++;const cleared=[...new Set(runs(st).flatMap(r=>r.cells))],points=cleared.length*10;
+ while(runs(st).length&&chain<60){chain++;const matches=runs(st),cleared=[...new Set(matches.flatMap(r=>r.cells))],points=matchPoints(matches);
   for(const i of cleared)st.cells[i]=null;st.score+=points;st.stats.cleared+=cleared.length;if(chain>1)st.stats.cascades++;
   steps.push({t:'clear',cleared,points,chain,cells:snap(st)});const spawned=gravity(st);steps.push({t:'fall',spawned,cells:snap(st)});
  }
@@ -104,5 +119,5 @@ function swap(st,a,b){
  finish(st);return {ok:true,steps};
 }
 const goals=st=>[{type:'score',need:st.target,have:Math.min(st.target,st.score),done:st.score>=st.target,label:'Набери '+st.target+' очков'}];
-return Object.freeze({VERSION:4,LEVELS:Object.freeze(LEVELS),COLORS,level,create,swap,validSwap,findMove,allMoves,neighbors,runs,shuffle,finish,goals,goalsMet:st=>st.score>=st.target,clone:st=>JSON.parse(JSON.stringify(st)),xy,dailySeed:(id,day)=>'lexi-crystal-v4|'+id+'|'+day,hashSeed});
+return Object.freeze({VERSION:4,LEVELS:Object.freeze(LEVELS),COLORS,WORD_POINTS,matchPoints,awardWord,level,create,swap,validSwap,findMove,allMoves,neighbors,runs,shuffle,finish,goals,goalsMet:st=>st.score>=st.target,clone:st=>JSON.parse(JSON.stringify(st)),xy,dailySeed:(id,day)=>'lexi-crystal-v4|'+id+'|'+day,hashSeed});
 });

@@ -263,3 +263,16 @@
 .cq-level:nth-child(n+6) .cq-num{background:linear-gradient(145deg,#687eae,#374d79)}
 .cq-level:nth-child(n+9) .cq-num{background:linear-gradient(145deg,#b2a1ed,#6353b2)}
 .cq-level.locked .cq-num{background:#cfd5e6}
+
+/* Readable score feedback above a matching group, independent of board redraws. */
+.cq-points-pop{position:absolute;z-index:12;pointer-events:none;display:grid;justify-items:center;gap:1px;min-width:52px;padding:5px 10px 6px;border:1px solid #fff9;border-radius:13px;background:#172b52ed;color:#fff;box-shadow:0 3px 12px #02091e70;transform:translate(-50%,-50%);animation:cqPointRise .9s ease-out both}
+.cq-points-pop strong{font:900 clamp(20px,4vw,32px)/1 var(--w-display,system-ui);color:#fff;text-shadow:0 2px 3px #101e42}
+.cq-points-pop small{font-size:10px;font-weight:800;line-height:1.15;white-space:nowrap;color:#e3edff}
+.cq-points-pop.combo{background:#634410f5;border-color:#ffe8a0}
+.cq-points-pop.combo strong,.cq-points-pop.combo small{color:#fff0aa}
+.cq-points-pop.still{animation:none}
+@keyframes cqPointRise{0%{opacity:0;transform:translate(-50%,-35%) scale(.85)}12%{opacity:1;transform:translate(-50%,-50%) scale(1.05)}70%{opacity:1;transform:translate(-50%,-72%)}100%{opacity:0;transform:translate(-50%,-105%)}}
+.cq-word-reward{margin-left:auto;padding:5px 9px;border-radius:10px;background:#e4f7ed;color:#126447;font-size:12px;font-weight:800;text-align:center;flex:none}
+.cq-word-points{margin:4px 0 7px;text-align:center;color:#126447;background:#e4f7ed;border-radius:10px;padding:6px 9px;font-weight:800;font-variant-numeric:tabular-nums}
+@media(max-width:420px){.cq-word-reward{font-size:10px;max-width:90px;white-space:normal}}
+@media(prefers-reduced-motion:reduce){.cq-points-pop{animation:none}}

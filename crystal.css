@@ -342,3 +342,19 @@ body[data-page="play"] #play.cq-expanded .cq-hud .cq-moves,body[data-page="play"
 body[data-page="play"] #play.cq-expanded .cq-hud #cqMoves,body[data-page="play"] #play.cq-expanded .cq-hud #cqScore{font-size:clamp(16px,2.4vw,20px)!important;line-height:1.2!important}
 body[data-page="play"] #play.cq-expanded .cq-hud .cq-focus-target{font-size:11px!important}
 body[data-page="play"] #play.cq-expanded .cq-message{min-height:0!important}
+
+/* Compact bottom HUD and persistent fullscreen scene across board, results and map. */
+body[data-page="play"] #play.cq-expanded{background:url("assets/crystal-v3/starfield.svg") center/cover no-repeat,radial-gradient(ellipse at 48% 12%,#17264c 0%,#0b1533 45%,#060b22 100%)!important;align-items:center!important;justify-content:flex-start!important;box-sizing:border-box!important;--cq-top:env(safe-area-inset-top,0px);--cq-bottom:env(safe-area-inset-bottom,0px)}
+body[data-page="play"] #play.cq-expanded[data-cq-view="board"]>.cq-play{grid-template-rows:minmax(0,1fr) 32px!important;gap:4px!important;align-content:stretch!important;box-sizing:border-box!important;flex:1 1 0%!important}
+body[data-page="play"] #play.cq-expanded[data-cq-view="board"] .cq-stage{grid-row:1!important;grid-column:1!important;width:min(100%,calc(100dvh - 52px - var(--cq-top) - var(--cq-bottom)))!important;max-width:none!important}
+body[data-page="play"] #play.cq-expanded[data-cq-view="board"] .cq-hud{grid-row:2!important;grid-column:1!important;height:32px!important;min-height:0!important;max-width:min(100%,620px)!important;gap:12px!important;padding:0 40px!important;margin:0!important;align-self:center!important;justify-self:center!important}
+body[data-page="play"] #play.cq-expanded .cq-hud-end .cq-fullscreen{width:32px!important;height:32px!important;min-height:32px!important;font-size:20px!important}
+body[data-page="play"] #play.cq-expanded .cq-hud #cqMoves,body[data-page="play"] #play.cq-expanded .cq-hud #cqScore{font-size:16px!important;line-height:1!important}
+body[data-page="play"] #play.cq-expanded[data-cq-view="result"],body[data-page="play"] #play.cq-expanded[data-cq-view="map"]{overflow:auto!important;padding:calc(10px + var(--cq-top)) 12px calc(10px + var(--cq-bottom))!important}
+body[data-page="play"] #play.cq-expanded>.crystal-result{flex:0 0 auto!important;box-sizing:border-box!important;width:min(100%,490px)!important;max-width:490px!important;margin:auto!important;padding:18px!important;border-radius:22px;background:#f5f8ff!important;color:#172c53!important;box-shadow:0 12px 40px #0005}
+body[data-page="play"] #play.cq-expanded>.crystal-result .cq-result-actions{display:grid!important;grid-template-columns:repeat(2,minmax(0,1fr));gap:7px!important}
+body[data-page="play"] #play.cq-expanded>.crystal-result .cq-result-actions .btn{min-height:40px!important;white-space:normal!important;margin:0!important}
+body[data-page="play"] #play.cq-expanded>.crystal-result .cq-result-actions .good{grid-column:1/-1}
+body[data-page="play"] #play.cq-expanded>.crystal-result .cq-result-lexi{width:54px!important;height:54px!important}
+body[data-page="play"] #play.cq-expanded>.cq-map{flex:0 0 auto!important;width:min(100%,760px)!important;max-width:760px!important;margin:0 auto!important;background:#f3f6ff;padding:12px;border-radius:18px;box-sizing:border-box}
+@media(max-height:500px){body[data-page="play"] #play.cq-expanded>.crystal-result{padding:10px!important}body[data-page="play"] #play.cq-expanded>.crystal-result p{margin:4px 0!important}body[data-page="play"] #play.cq-expanded>.crystal-result .cq-result-lexi{display:none!important}}

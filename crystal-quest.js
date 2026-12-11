@@ -15,15 +15,17 @@ const alive=g=>G===g&&game===g.game&&!g.dead;
 const open=id=>id===1||data.levels[id-1]?.won===true;
 function begin(game){end();load();sprite();G={game,st:null,busy:false,sel:null,focus:0,revision:0};startLevel(E.LEVELS.find(L=>open(L.id)&&!data.levels[L.id]?.won)?.id||E.LEVELS.length);}
 // Keep the entire game (including word dialogs) inside the fullscreen root.
-let nativeExpanded=false;
+let nativeExpanded=false,fullscreenWanted=false,fullscreenEpoch=0;
 function expanded(){return !!$('play')?.classList.contains('cq-expanded');}
 function syncExpanded(on){const root=$('play');if(!root)return;root.classList.toggle('cq-expanded',on);document.documentElement.classList.toggle('cq-viewport-lock',on);root.querySelectorAll('.cq-fullscreen').forEach(b=>{b.textContent=on?(b.closest('.cq-hud-end')?'⤡':'⤡ Свернуть'):'⛶ На весь экран';b.setAttribute('aria-pressed',String(on));b.title=on?'Выйти из полноэкранного режима':'Развернуть игру на весь экран';b.setAttribute('aria-label',b.title);});}
-async function exitExpanded(){nativeExpanded=false;syncExpanded(false);if(document.fullscreenElement===$('play'))try{await document.exitFullscreen();}catch{}}
-async function toggleExpanded(){const root=$('play');if(!G||!root)return;if(expanded()){await exitExpanded();return;}syncExpanded(true);if(root.requestFullscreen){try{await root.requestFullscreen();if(document.fullscreenElement===root)nativeExpanded=true;else nativeExpanded=false;}catch{nativeExpanded=false;}}}
+async function exitExpanded(){fullscreenWanted=false;fullscreenEpoch++;nativeExpanded=false;syncExpanded(false);if(document.fullscreenElement===$('play'))try{await document.exitFullscreen();}catch{}}
+function mountCrystal(view,node){const root=$('play');root.dataset.cqView=view;root.replaceChildren(node);root.scrollTop=0;root.scrollLeft=0;syncExpanded(fullscreenWanted);if(!expanded())window.scrollTo({top:0,behavior:'instant'});}
+
+async function toggleExpanded(){const root=$('play');if(!G||!root)return;if(fullscreenWanted||expanded()){await exitExpanded();return;}fullscreenWanted=true;const epoch=++fullscreenEpoch;syncExpanded(true);root.scrollTop=0;if(root.requestFullscreen){try{await root.requestFullscreen();if(epoch!==fullscreenEpoch||!fullscreenWanted||!G){if(document.fullscreenElement===root&&!fullscreenWanted)await document.exitFullscreen();return;}nativeExpanded=document.fullscreenElement===root;}catch{if(epoch===fullscreenEpoch)nativeExpanded=false;}}}
 function fullscreenButton(){const b=btn(expanded()?'⤡ Свернуть':'⛶ На весь экран','btn secondary cq-fullscreen',toggleExpanded);b.setAttribute('aria-pressed',String(expanded()));b.title=expanded()?'Выйти из полноэкранного режима':'Развернуть игру на весь экран';b.setAttribute('aria-label',b.title);return b;}
-document.addEventListener('fullscreenchange',()=>{if(document.fullscreenElement===$('play')){if(G){nativeExpanded=true;syncExpanded(true);}else exitExpanded();}else if(nativeExpanded){nativeExpanded=false;syncExpanded(false);}});
+document.addEventListener('fullscreenchange',()=>{if(document.fullscreenElement===$('play')){if(G&&fullscreenWanted){nativeExpanded=true;syncExpanded(true);}else exitExpanded();}else if(nativeExpanded){nativeExpanded=false;fullscreenWanted=false;fullscreenEpoch++;syncExpanded(false);}});
 document.addEventListener('keydown',e=>{if(e.key==='Escape'&&expanded()&&!document.fullscreenElement&&!$('play')?.querySelector('.cq-word,.cq-pause')){e.preventDefault();e.stopPropagation();exitExpanded();}},true);
-function end(){if(G){G.dead=true;G=null;}if(expanded())exitExpanded();}
+function end(){if(G){G.dead=true;G=null;}if(fullscreenWanted||expanded()||document.fullscreenElement===$('play'))exitExpanded();const root=$('play');if(root)delete root.dataset.cqView;}
 function heading(text){$('gameTitle').textContent=text;$('timer').textContent='';}
 function showMap(){
  if(!G)return;if(G.st&&G.answers?.length&&!G.attemptSaved){saveLearningAttempt(G.game,false);G.attemptSaved=true;}G.revision++;G.st=null;G.busy=false;heading('💎 Кристалл');$('counter').textContent='Пять миров · '+E.LEVELS.length+' уровней';$('bar').style.width='0%';
@@ -35,7 +37,7 @@ function showMap(){
   b.append(el('span','cq-num',unlocked?L.id:'🔒'),text,el('span','cq-stars',r?.won?'★'.repeat(r.stars||1):'☆'));group.append(b);
  }
  map.append(btn('↻ Начать с первого уровня','btn good',()=>startLevel(1)),fullscreenButton(),list,el('p','muted tiny','Пройденные уровни и рекорды сохраняются на этом устройстве. При каждом новом прохождении поле меняется.'));
- $('play').replaceChildren(map);map.querySelector('h2').tabIndex=-1;map.querySelector('h2').focus({preventScroll:true});
+ mountCrystal('map',map);map.querySelector('h2').tabIndex=-1;map.querySelector('h2').focus({preventScroll:true});
 }
 function startLevel(id){
  if(!G||!open(id))return;const L=E.level(id);if(!L)return;
@@ -45,7 +47,7 @@ function startLevel(id){
  play.querySelector('.cq-hud-end').append(fullscreenButton());
  play.querySelector('.cq-tools').append(btn('💡 Подсказка','btn secondary',hint),btn('⏸ Пауза','btn secondary',pause),btn(data.calm?'Анимация: спокойная':'Анимация: обычная','btn secondary',()=>{data.calm=!data.calm;persist();startLevelAfterPreference();}));
  const soundButton=btn(data.muted?'Звук: выключен':'Звук: включён','btn secondary',()=>{data.muted=!data.muted;persist();soundButton.textContent=data.muted?'Звук: выключен':'Звук: включён';if(!data.muted)sound('swap');});soundButton.dataset.pref='muted';play.querySelector('.cq-tools').append(soundButton,btn('↻ Сначала','btn secondary',()=>{if(!G?.busy)startLevel(1);}),btn('Карта уровней','btn secondary',()=>{if(!G?.busy)showMap();}));
- $('play').replaceChildren(play);syncExpanded(expanded());const board=$('cqBoard');board.style.setProperty('--n',G.st.size);bind(board);draw(G.st.cells);hud();message('Цель: '+L.target+' очков. За верный ответ — +'+E.WORD_POINTS+'. 5 из 5 — бомба.'+(L.ice.length?' Разбей лёд комбинациями.':''));board.focus({preventScroll:true});window.scrollTo({top:0,behavior:'instant'});
+ mountCrystal('board',play);const board=$('cqBoard');board.style.setProperty('--n',G.st.size);bind(board);draw(G.st.cells);hud();message('Цель: '+L.target+' очков. За верный ответ — +'+E.WORD_POINTS+'. 5 из 5 — бомба.'+(L.ice.length?' Разбей лёд комбинациями.':''));board.focus({preventScroll:true});
 }
 function startLevelAfterPreference(){const p=document.querySelector('.cq-play');p?.classList.toggle('calm',reduced());const b=p?.querySelector('.cq-tools button:nth-child(3)');if(b)b.textContent=data.calm?'Анимация: спокойная':'Анимация: обычная';}
 function draw(cells,ice=G?.st?.ice||{}){
@@ -181,7 +183,7 @@ function pause(){if(!G?.st||G.busy)return;G.busy=true;const overlay=el('div','cq
 function result(){const st=G.st,f=st.finished;if(!f)return;const originalWords=G.game.words;G.game.words=G.askedWords.slice();saveLearningAttempt(G.game,true);G.attemptSaved=true;G.game.words=originalWords;sound(f.won?'win':'soft');G.busy=false;const prev=data.levels[st.level]||{};data.levels[st.level]={won:prev.won||f.won,best:Math.max(prev.best||0,f.score),stars:Math.max(prev.stars||0,f.stars)};persist();
  const card=el('section','lesson-result crystal-result'+(f.won?'':' lost'));card.innerHTML='<img class="cq-result-lexi" src="assets/lexi-head.webp" alt="Лекси"><h2 tabindex="-1">'+(f.won?'Уровень пройден!':'Ходы закончились')+'</h2><p>'+(f.won?'Ты собрал кристальные сокровища!':'Нужно ещё '+Math.max(0,st.target-st.score)+' очков до цели. Попробуем ещё раз?')+'</p><p class="cq-res-stars">'+(f.won?'★'.repeat(f.stars):'☆')+'</p><p>'+st.score+' из '+st.target+' очков · использовано ходов: '+st.movesUsed+'</p><p>За кристаллы: <strong>'+(st.score-st.wordPoints)+'</strong> · За английский: <strong>'+st.wordPoints+'</strong></p><p>Верных ответов: <strong>'+G.answers.filter(x=>x).length+' из '+G.askedWords.length+'</strong> · 💎 Получено кристаллов: <strong>'+G.earned+'</strong></p><p>Рекорд на этом устройстве: '+data.levels[st.level].best+'</p>';
  const actions=el('div','cq-result-actions');if(f.won&&E.level(st.level+1)){const next=E.level(st.level+1),newWorld=next.world!==E.level(st.level).world; if(newWorld)card.append(el('p','cq-world-unlocked','Новый мир открыт: '+E.WORLDS[next.world-1].name+'!'));actions.append(btn(newWorld?'Открыть новый мир →':'Следующий уровень →','btn good',()=>startLevel(st.level+1)));}if(f.won&&st.level===E.LEVELS.length){card.append(el('p',null,'Все '+E.LEVELS.length+' уровней пройдены! Начни новую экспедицию и побей свой рекорд.'));actions.append(btn('↻ Новая экспедиция','btn good',()=>startLevel(1)));}
- actions.append(fullscreenButton(),btn('Повторить уровень','btn',()=>startLevel(st.level)),btn('↻ С первого уровня','btn secondary',()=>startLevel(1)),btn('Карта уровней','btn secondary',showMap),btn('К выбору игр','btn secondary',()=>stop()));card.append(actions);$('play').replaceChildren(card);card.querySelector('h2').focus({preventScroll:true});window.scrollTo({top:0,behavior:'instant'});
+ actions.append(fullscreenButton(),btn('Повторить уровень','btn',()=>startLevel(st.level)),btn('↻ С первого уровня','btn secondary',()=>startLevel(1)),btn('Карта уровней','btn secondary',showMap),btn('К выбору игр','btn secondary',()=>stop()));card.append(actions);mountCrystal('result',card);(actions.querySelector('.good')||actions.querySelector('button'))?.focus({preventScroll:true});
 }
   let audio = null;
   function sound(kind, level = 1) {

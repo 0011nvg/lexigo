@@ -11,6 +11,14 @@ for(const [name,engine] of [['chromium',chromium],...(process.env.LEXIGO_WEBKIT?
   await page.locator('#cqBoard').waitFor();await page.locator('.cq-tools button',{hasText:'Пауза'}).click();await page.locator('.cq-pause').getByRole('button',{name:'Карта уровней',exact:true}).click();assert.equal(await page.locator('.cq-level').count(),50);assert.equal(await page.locator('.cq-level:disabled').count(),49);assert.equal(await page.locator('.cq-world-group').count(),5);
   await page.locator('.cq-level[data-level="1"]').click();
   assert.equal(await page.locator('.cq-gem').count(),49);assert.equal(await page.locator('#cqMoves').innerText(),'10');
+  assert.equal(await page.locator('.cq-gem-art image').count(),49);
+  assert.ok(await page.evaluate(async()=>{const imgs=await Promise.all(Array.from({length:6},(_,i)=>new Promise(resolve=>{const im=new Image();im.onload=()=>resolve(im.naturalWidth===200&&im.naturalHeight===200);im.onerror=()=>resolve(false);im.src='assets/crystal-v3/gem-'+i+'.png';})));return imgs.every(Boolean);}));
+  const initial=await page.evaluate(()=>JSON.stringify(LexiCrystalQuest.state()));
+  await page.locator('.cq-hud-end .cq-fullscreen').click();await page.waitForFunction(()=>document.getElementById('play').classList.contains('cq-expanded'));
+  assert.equal(await page.evaluate(()=>JSON.stringify(LexiCrystalQuest.state())),initial);
+  const expandedBoard=await page.locator('#cqBoard').boundingBox();assert.ok(expandedBoard.width>=500);
+  await page.locator('.cq-hud-end .cq-fullscreen').click();await page.waitForFunction(()=>!document.getElementById('play').classList.contains('cq-expanded'));
+  assert.equal(await page.evaluate(()=>JSON.stringify(LexiCrystalQuest.state())),initial);
   const board=await page.locator('#cqBoard').boundingBox();assert.ok(board.width>=265, 'desktop board should be large enough');const bottom=await page.locator('.cq-tools').boundingBox();assert.ok(board.width>=500, 'desktop board uses the available screen space');
   await page.evaluate(()=>LexiCrystalQuest.state().target=1e9);
   const idle=()=>page.waitForFunction(()=>!LexiCrystalQuest.debug().busy||document.querySelector('.cq-word'));
@@ -20,10 +28,10 @@ for(const [name,engine] of [['chromium',chromium],...(process.env.LEXIGO_WEBKIT?
   const before=await page.evaluate(()=>JSON.stringify(LexiCrystalQuest.state()));await move(bad);assert.equal(await page.evaluate(()=>JSON.stringify(LexiCrystalQuest.state())),before);assert.match(await page.locator('#cqMessage').innerText(),/Ход сохранён|ход сохранён/);
   await page.locator('.cq-tools button',{hasText:'Подсказка'}).click();assert.equal(await page.locator('.cq-gem.hint').count(),2);
   const good=await page.evaluate(()=>LexiCrystalEngine.findMove(LexiCrystalQuest.state()));
-  await page.locator('.cq-gem[data-i="'+good[0]+'"]').scrollIntoViewIfNeeded();
+  await page.locator('.cq-hud-end .cq-fullscreen').click();await page.waitForFunction(()=>document.getElementById('play').classList.contains('cq-expanded'));await page.locator('.cq-gem[data-i="'+good[0]+'"]').scrollIntoViewIfNeeded();
   const from=await page.locator('.cq-gem[data-i="'+good[0]+'"]').boundingBox(),to=await page.locator('.cq-gem[data-i="'+good[1]+'"]').boundingBox();
-  await page.mouse.move(from.x+from.width/2,from.y+from.height/2);await page.mouse.down();await page.mouse.move(to.x+to.width/2,to.y+to.height/2,{steps:5});await page.screenshot({path:'/tmp/crystal-drag.png'});assert.equal(await page.locator('.cq-gem.dragging').count(),1);await page.mouse.up();await page.locator('.cq-points-pop').waitFor();assert.match(await page.locator('.cq-points-pop strong').innerText(),/^\+\d+$/);await idle();
-  await page.screenshot({path:'/tmp/lexi-crystals-polished.png'});assert.equal(await page.locator('#cqMoves').innerText(),'9');assert.ok(Number(await page.locator('#cqScore').innerText())>=30);
+  await page.mouse.move(from.x+from.width/2,from.y+from.height/2);await page.mouse.down();await page.mouse.move(to.x+to.width/2,to.y+to.height/2,{steps:8});await page.waitForFunction(()=>document.querySelector('.cq-gem.dragging'));await page.screenshot({path:'/tmp/crystal-drag.png'});assert.equal(await page.locator('.cq-gem.dragging').count(),1);await page.mouse.up();await page.locator('.cq-points-pop').waitFor();assert.match(await page.locator('.cq-points-pop strong').innerText(),/^\+\d+$/);await idle();
+  await page.locator('.cq-hud-end .cq-fullscreen').click();await page.waitForFunction(()=>!document.getElementById('play').classList.contains('cq-expanded'));await page.screenshot({path:'/tmp/lexi-crystals-polished.png'});assert.equal(await page.locator('#cqMoves').innerText(),'9');assert.ok(Number(await page.locator('#cqScore').innerText())>=30);
   await page.locator('.cq-tools button',{hasText:'Пауза'}).click();await page.locator('.cq-pause button',{hasText:'Продолжить'}).click();await idle();
   // Drive the real board into the two terminal conditions through its final legal move.
   await page.evaluate(()=>{const s=LexiCrystalQuest.state();s.moves=1;s.target=s.score+1;});await move(await page.evaluate(()=>LexiCrystalEngine.findMove(LexiCrystalQuest.state())));

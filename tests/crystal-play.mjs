@@ -16,9 +16,15 @@ for(const [name,engine] of [['chromium',chromium],...(process.env.LEXIGO_WEBKIT?
   const initial=await page.evaluate(()=>JSON.stringify(LexiCrystalQuest.state()));
   await page.locator('.cq-hud-end .cq-fullscreen').click();await page.waitForFunction(()=>document.getElementById('play').classList.contains('cq-expanded'));
   assert.equal(await page.evaluate(()=>JSON.stringify(LexiCrystalQuest.state())),initial);
-  const expandedBoard=await page.locator('#cqBoard').boundingBox();assert.ok(expandedBoard.width>=500);
+  const expandedBoard=await page.locator('#cqBoard').boundingBox();assert.ok(expandedBoard.width>=640,'fullscreen board uses almost all available height');
+  assert.equal(await page.locator('.cq-tools').isVisible(),false);assert.equal(await page.locator('.cq-help').isVisible(),false);
+  assert.equal(await page.locator('.cq-friend').isVisible(),false);
+  assert.ok(Math.abs(expandedBoard.x+expandedBoard.width/2-640)<12,'fullscreen field centered horizontally');
+  assert.ok(await page.evaluate(()=>getComputedStyle(document.getElementById('play')).backgroundImage.includes('starfield.svg')));
   await page.locator('.cq-hud-end .cq-fullscreen').click();await page.waitForFunction(()=>!document.getElementById('play').classList.contains('cq-expanded'));
   assert.equal(await page.evaluate(()=>JSON.stringify(LexiCrystalQuest.state())),initial);
+  assert.equal(await page.locator('.cq-tools').isVisible(),true);
+  assert.ok(await page.evaluate(()=>{const p=document.querySelector('.cq-play'),stage=p.querySelector('.cq-stage');const original=getComputedStyle(stage).backgroundImage;p.classList.replace('cq-world-sapphire','cq-world-ruby');const other=getComputedStyle(stage).backgroundImage;p.classList.replace('cq-world-ruby','cq-world-sapphire');return original===other&&original.includes('starfield.svg');}));
   const board=await page.locator('#cqBoard').boundingBox();assert.ok(board.width>=265, 'desktop board should be large enough');const bottom=await page.locator('.cq-tools').boundingBox();assert.ok(board.width>=500, 'desktop board uses the available screen space');
   await page.evaluate(()=>LexiCrystalQuest.state().target=1e9);
   const idle=()=>page.waitForFunction(()=>!LexiCrystalQuest.debug().busy||document.querySelector('.cq-word'));

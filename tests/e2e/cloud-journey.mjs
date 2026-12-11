@@ -94,7 +94,7 @@ try {
   await signUp(cp, { role: 'student', name: 'Тест', email: crystalEmail });
   await cp.goto(SITE + 'index.html#/lesson/2/3/play/crystals');
   await cp.locator('#cqBoard').waitFor();
-  assert.equal(await cp.locator('#cqMoves').innerText(),'10');
+  assert.equal(await cp.locator('#cqMoves').innerText(),'10');await cp.evaluate(()=>LexiCrystalQuest.state().target=1e9);
   for (let i = 0; i < 3; i++) {
     const pair = await cp.evaluate(() => LexiCrystalEngine.findMove(LexiCrystalQuest.state()));
     for (const n of pair) await cp.locator(`.cq-gem[data-i="${n}"]`).click();
@@ -112,6 +112,7 @@ try {
     await cp.locator('.cq-continue').click();
   }
   await cp.waitForFunction(() => !LexiCrystalQuest.debug().busy);
+  assert.equal(await cp.evaluate(()=>LexiCrystalQuest.state().wordPoints),100);assert.equal(await cp.evaluate(()=>LexiCrystalQuest.state().bombUsed),true);
   const crystalSession=await cp.evaluate(()=>({id:game.cloud.id,events:game.cloud.events.map(e=>({w:e.w,ok:e.ok}))}));
   assert.equal(crystalSession.events.length,wordCount,'all crystal answers queued');
   assert.ok(crystalSession.events.every(e=>e.ok),'all queued crystal answers correct');

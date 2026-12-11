@@ -17,31 +17,31 @@ function begin(game){end();load();sprite();G={game,st:null,busy:false,sel:null,f
 function end(){if(G){G.dead=true;G=null;}}
 function heading(text){$('gameTitle').textContent=text;$('timer').textContent='';}
 function showMap(){
- if(!G)return;if(G.st&&G.answers?.length&&!G.attemptSaved){saveLearningAttempt(G.game,false);G.attemptSaved=true;}G.revision++;G.st=null;G.busy=false;heading('💎 Кристалл');$('counter').textContent='Один режим · пять уровней';$('bar').style.width='0%';
+ if(!G)return;if(G.st&&G.answers?.length&&!G.attemptSaved){saveLearningAttempt(G.game,false);G.attemptSaved=true;}G.revision++;G.st=null;G.busy=false;heading('💎 Кристалл');$('counter').textContent='Один режим · '+E.LEVELS.length+' уровней';$('bar').style.width='0%';
  const map=el('section','cq-map');map.innerHTML='<div class="cq-map-head"><img class="cq-map-lexi" src="assets/lexi-head.webp" alt=""><div><h2>Собери три в ряд</h2><p>Меняй соседние кристаллы местами. Ряд из трёх и более одинаковых по горизонтали или вертикали взрывается: каждый кристалл даёт 10 очков. Набери цель до окончания ходов. После трёх удачных ходов Лекси предложит 5 заданий со словами.</p></div></div>';
- const rules=el('p','cq-rules','Без ряда кристаллы возвращаются обратно, ход сохраняется. Новые кристаллы падают сверху; новые ряды взрываются автоматически. Диагонали не считаются. С уровня 3 появляются неподвижные камни.');map.append(rules);
+ const rules=el('p','cq-rules','Без ряда кристаллы возвращаются обратно, ход сохраняется. Новые кристаллы падают сверху; новые ряды взрываются автоматически. Диагонали не считаются. На первых трёх уровнях нет препятствий: добавляются новые цвета. С уровня 4 появляются неподвижные камни, и дальше их становится больше.');map.append(rules);
  const list=el('div','cq-levels');
  for(const L of E.LEVELS){const unlocked=open(L.id),r=data.levels[L.id];const b=btn('', 'cq-level'+(unlocked?'':' locked'),()=>{if(unlocked)startLevel(L.id);});b.dataset.level=L.id;b.disabled=!unlocked;b.setAttribute('aria-label','Уровень '+L.id+'. '+L.name+(unlocked?'':'. Сначала пройди предыдущий уровень'));
   const text=el('span','cq-level-txt');text.append(el('strong',null,L.name),el('small',null,L.target+' очков · '+L.moves+' '+moveWord(L.moves)+(L.rocks.length?' · камни: '+L.rocks.length:'')));
   b.append(el('span','cq-num',unlocked?L.id:'🔒'),text,el('span','cq-stars',r?.won?'★'.repeat(r.stars||1):'☆'));list.append(b);
  }
- map.append(list,el('p','muted tiny','Пройденные уровни и рекорды сохраняются на этом устройстве.'));
+ map.append(btn('↻ Начать с первого уровня','btn good',()=>startLevel(1)),list,el('p','muted tiny','Пройденные уровни и рекорды сохраняются на этом устройстве. При каждом новом прохождении поле меняется.'));
  $('play').replaceChildren(map);map.querySelector('h2').tabIndex=-1;map.querySelector('h2').focus({preventScroll:true});
 }
 function startLevel(id){
  if(!G||!open(id))return;const L=E.level(id);if(!L)return;
- if(G.st&&G.answers?.length&&!G.attemptSaved)saveLearningAttempt(G.game,false);G.attemptSaved=false;G.revision++;G.st=E.create(id,E.dailySeed(id,new Date().toLocaleDateString('sv-SE')));const available=shuffle(G.game.words.filter((w,i,a)=>a.findIndex(x=>x.id===w.id)===i));G.words=available.length?Array.from({length:5},(_,i)=>available[i%available.length]):[];G.answers=[];G.earned=0;G.wordsDone=false;G.game.score=0;G.game.firstCorrect=0;G.game.misses=0;G.game.savedAttempt=false;if(G.game.events)G.game.events=[];window.LexigoCloudSession?.restartRound?.(G.game);G.busy=false;G.sel=null;G.focus=0;heading('💎 '+L.id+'. '+L.name);
+ if(G.st&&G.answers?.length&&!G.attemptSaved)saveLearningAttempt(G.game,false);G.attemptSaved=false;G.revision++;G.st=E.create(id,E.dailySeed(id,new Date().toLocaleDateString('sv-SE'))+'|'+Date.now()+'|'+Math.random());const available=shuffle(G.game.words.filter((w,i,a)=>a.findIndex(x=>x.id===w.id)===i));G.words=available.length?Array.from({length:5},(_,i)=>available[i%available.length]):[];G.answers=[];G.earned=0;G.wordsDone=false;G.game.score=0;G.game.firstCorrect=0;G.game.misses=0;G.game.savedAttempt=false;if(G.game.events)G.game.events=[];window.LexigoCloudSession?.restartRound?.(G.game);G.busy=false;G.sel=null;G.focus=0;heading('💎 '+L.id+'. '+L.name);
  const play=el('section','cq-play cq-simple'+(reduced()?' calm':''));
- play.innerHTML='<div class="cq-hud"><div class="cq-moves"><b id="cqMoves"></b><small id="cqMovesLabel">ходов</small></div><div class="cq-scorebox"><b id="cqScore">0</b><small id="cqTarget"></small><div class="cq-starbar"><i id="cqStarFill"></i></div></div><img class="cq-friend" src="assets/lexi-head.webp" alt="Лекси"></div><div class="cq-stage"><div class="cq-board" id="cqBoard" role="group" tabindex="0"></div></div><p id="cqMessage" class="cq-message" role="status" aria-live="polite"></p><p class="cq-help">Перетащи кристалл к соседнему или нажми два соседних. Клавиатура: стрелки — выбор, Enter — взять, стрелка — сдвиг. Камни не двигаются.</p><div class="cq-tools"></div>';
+ play.innerHTML='<div class="cq-hud"><div class="cq-moves"><b id="cqMoves"></b><small id="cqMovesLabel">ходов</small></div><div class="cq-scorebox"><b id="cqScore">0</b><small id="cqTarget"></small><div class="cq-starbar"><i id="cqStarFill"></i></div></div><img class="cq-friend" src="assets/lexi-head.webp" alt="Лекси"></div><div class="cq-stage"><div class="cq-board" id="cqBoard" role="group" tabindex="0"></div></div><p id="cqMessage" class="cq-message" role="status" aria-live="polite"></p><p class="cq-help">Перетащи кристалл к соседнему или нажми два соседних. Клавиатура: стрелки — выбор, Enter — взять, стрелка — сдвиг. '+(L.rocks.length?'Камни не двигаются.':'Собери три или больше одинаковых в ряд.')+'</p><div class="cq-tools"></div>';
  play.querySelector('.cq-tools').append(btn('💡 Подсказка','btn secondary',hint),btn('⏸ Пауза','btn secondary',pause),btn(data.calm?'Анимация: спокойная':'Анимация: обычная','btn secondary',()=>{data.calm=!data.calm;persist();startLevelAfterPreference();}));
- const soundButton=btn(data.muted?'Звук: выключен':'Звук: включён','btn secondary',()=>{data.muted=!data.muted;persist();soundButton.textContent=data.muted?'Звук: выключен':'Звук: включён';if(!data.muted)sound('swap');});soundButton.dataset.pref='muted';play.querySelector('.cq-tools').append(soundButton);
- $('play').replaceChildren(play);const board=$('cqBoard');board.style.setProperty('--n',G.st.size);bind(board);draw(G.st.cells);hud();message('Цель: '+L.target+' очков за '+L.moves+' '+moveWord(L.moves)+'.'+(L.rocks.length?' Серые камни нельзя перемещать или разбить.':''));board.focus({preventScroll:true});window.scrollTo({top:0,behavior:'instant'});
+ const soundButton=btn(data.muted?'Звук: выключен':'Звук: включён','btn secondary',()=>{data.muted=!data.muted;persist();soundButton.textContent=data.muted?'Звук: выключен':'Звук: включён';if(!data.muted)sound('swap');});soundButton.dataset.pref='muted';play.querySelector('.cq-tools').append(soundButton,btn('↻ Сначала','btn secondary',()=>{if(!G?.busy)startLevel(1);}),btn('Карта уровней','btn secondary',()=>{if(!G?.busy)showMap();}));
+ $('play').replaceChildren(play);const board=$('cqBoard');board.style.setProperty('--n',G.st.size);bind(board);draw(G.st.cells);hud();message('Цель: '+L.target+' очков за '+L.moves+' '+moveWord(L.moves)+'.'+(L.rocks.length?' Каменные блоки нельзя перемещать или разбить.':''));board.focus({preventScroll:true});window.scrollTo({top:0,behavior:'instant'});
 }
 function startLevelAfterPreference(){const p=document.querySelector('.cq-play');p?.classList.toggle('calm',reduced());const b=p?.querySelector('.cq-tools button:nth-child(3)');if(b)b.textContent=data.calm?'Анимация: спокойная':'Анимация: обычная';}
 function draw(cells){
  const board=$('cqBoard');if(!board||!G?.st)return;board.replaceChildren();
  cells.forEach((p,i)=>{if(!p)return;const b=el('button','cq-gem'+(p.rock?' cq-rock':' c'+p.c));b.type='button';b.tabIndex=-1;b.dataset.i=i;b.dataset.id=p.id;b.style.setProperty('--x',i%G.st.size);b.style.setProperty('--y',Math.floor(i/G.st.size));
-  b.setAttribute('aria-label',(p.rock?'Неподвижный камень':E.COLORS[p.c])+', строка '+(Math.floor(i/G.st.size)+1)+', столбец '+(i%G.st.size+1));b.setAttribute('aria-pressed',String(i===G.sel));if(p.rock){b.textContent='◆';b.setAttribute('aria-disabled','true');}else b.innerHTML=gemSVG(p.c);board.append(b);
+  b.setAttribute('aria-label',(p.rock?'Неподвижный камень':E.COLORS[p.c])+', строка '+(Math.floor(i/G.st.size)+1)+', столбец '+(i%G.st.size+1));b.setAttribute('aria-pressed',String(i===G.sel));if(p.rock){b.innerHTML='<svg class="cq-rock-art" viewBox="0 0 100 100" aria-hidden="true"><path d="M16 12H76L89 25V78L76 91H23L10 78V25Z" fill="#495972" stroke="#26354d" stroke-width="2"/><path d="M16 12H76L69 25H27L10 25Z" fill="#adbacd"/><path d="M10 25L27 25V74L23 91L10 78Z" fill="#7e8da5"/><path d="M27 25H69L76 31V74L69 79H27Z" fill="#687b96"/><path d="M76 12L89 25V78L76 91L69 79L76 74V31L69 25Z" fill="#34445e"/><path d="M23 91L27 74L69 79L76 91Z" fill="#394b66"/><path d="M36 25L47 42L39 53L54 69L49 79M47 42L64 39" stroke="#34445c" stroke-width="3" stroke-linecap="round" fill="none"/><path d="M18 15H73M14 28V73" stroke="#d7e0eb" opacity=".55" stroke-width="2" fill="none"/></svg>';b.setAttribute('aria-disabled','true');}else b.innerHTML=gemSVG(p.c);board.append(b);
  });selection();
 }
 function selection(){if(!G)return;document.querySelectorAll('#cqBoard .cq-gem').forEach(b=>{const i=Number(b.dataset.i);b.classList.toggle('sel',i===G.sel);b.classList.toggle('kbd',!!G.keyboard&&i===G.focus);b.setAttribute('aria-pressed',String(i===G.sel));});}
@@ -130,11 +130,11 @@ function burst(board,indices){
  board.append(layer);setTimeout(()=>layer.remove(),700);
 }
 function hint(){if(!G?.st||G.busy)return;let mv=E.findMove(G.st);if(!mv){E.shuffle(G.st);draw(G.st.cells);mv=E.findMove(G.st);message('Комбинаций не было — поле перемешано бесплатно.');}else message('Подсвеченные кристаллы можно поменять местами. Ход не потрачен.');document.querySelectorAll('.cq-gem.hint').forEach(b=>b.classList.remove('hint'));mv?.forEach(i=>$('cqBoard').querySelector('[data-i="'+i+'"]').classList.add('hint'));}
-function pause(){if(!G?.st||G.busy)return;G.busy=true;const overlay=el('div','cq-pause');const card=el('div','cq-pause-card');card.append(el('h2',null,'Пауза'),btn('Продолжить','btn',()=>{overlay.remove();G.busy=false;$('cqBoard')?.focus({preventScroll:true});}),btn('Карта уровней','btn secondary',showMap));overlay.append(card);$('play').append(overlay);card.querySelector('button').focus();}
+function pause(){if(!G?.st||G.busy)return;G.busy=true;const overlay=el('div','cq-pause');const card=el('div','cq-pause-card');card.append(el('h2',null,'Пауза'),btn('Продолжить','btn',()=>{overlay.remove();G.busy=false;$('cqBoard')?.focus({preventScroll:true});}),btn('Карта уровней','btn secondary',showMap),btn('↻ Начать сначала','btn secondary',()=>startLevel(1)));overlay.append(card);$('play').append(overlay);card.querySelector('button').focus();}
 function result(){const st=G.st,f=st.finished;if(!f)return;const originalWords=G.game.words;G.game.words=G.words.slice();saveLearningAttempt(G.game,true);G.attemptSaved=true;G.game.words=originalWords;sound(f.won?'win':'soft');G.busy=false;const prev=data.levels[st.level]||{};data.levels[st.level]={won:prev.won||f.won,best:Math.max(prev.best||0,f.score),stars:Math.max(prev.stars||0,f.stars)};persist();
  const card=el('section','lesson-result crystal-result'+(f.won?'':' lost'));card.innerHTML='<img class="cq-result-lexi" src="assets/lexi-head.webp" alt="Лекси"><h2 tabindex="-1">'+(f.won?'Уровень пройден!':'Ходы закончились')+'</h2><p>'+(f.won?'Ты собрал кристальные сокровища!':'Нужно ещё '+Math.max(0,st.target-st.score)+' очков до цели. Попробуем ещё раз?')+'</p><p class="cq-res-stars">'+(f.won?'★'.repeat(f.stars):'☆')+'</p><p>'+st.score+' из '+st.target+' очков · использовано ходов: '+st.movesUsed+'</p><p>Верных ответов: <strong>'+G.answers.filter(x=>x).length+' из '+G.words.length+'</strong> · 💎 Получено кристаллов: <strong>'+G.earned+'</strong></p><p>Рекорд на этом устройстве: '+data.levels[st.level].best+'</p>';
- const actions=el('div','cq-result-actions');if(f.won&&E.level(st.level+1))actions.append(btn('Следующий уровень →','btn good',()=>startLevel(st.level+1)));if(f.won&&st.level===E.LEVELS.length)card.append(el('p',null,'Все пять уровней пройдены!'));
- actions.append(btn('Играть ещё','btn',()=>startLevel(st.level)),btn('Карта уровней','btn secondary',showMap),btn('К выбору игр','btn secondary',()=>stop()));card.append(actions);$('play').replaceChildren(card);card.querySelector('h2').focus({preventScroll:true});window.scrollTo({top:0,behavior:'instant'});
+ const actions=el('div','cq-result-actions');if(f.won&&E.level(st.level+1))actions.append(btn('Следующий уровень →','btn good',()=>startLevel(st.level+1)));if(f.won&&st.level===E.LEVELS.length){card.append(el('p',null,'Все '+E.LEVELS.length+' уровней пройдены! Начни новую экспедицию и побей свой рекорд.'));actions.append(btn('↻ Новая экспедиция','btn good',()=>startLevel(1)));}
+ actions.append(btn('Повторить уровень','btn',()=>startLevel(st.level)),btn('↻ С первого уровня','btn secondary',()=>startLevel(1)),btn('Карта уровней','btn secondary',showMap),btn('К выбору игр','btn secondary',()=>stop()));card.append(actions);$('play').replaceChildren(card);card.querySelector('h2').focus({preventScroll:true});window.scrollTo({top:0,behavior:'instant'});
 }
   let audio = null;
   function sound(kind, level = 1) {
@@ -153,22 +153,36 @@ function result(){const st=G.st,f=st.finished;if(!f)return;const originalWords=G
     } catch { /* звук необязателен */ }
   }
 
+  // Distinct silhouettes, a consistent upper-left light and individually cut facets.
   const GEMS = [
-    ['#7fb4ff', '#2f6bff', '#163c9e', '<polygon points="50,6 89,28 89,72 50,94 11,72 11,28"/>', '<path d="M50 6V40L89 28M50 40L11 28"/><polygon points="50,40 70,52 50,64 30,52" opacity=".35" fill="#fff"/>'],
-    ['#d5a8ff', '#8b3cf0', '#4c1593', '<polygon points="50,4 86,50 50,96 14,50"/>', '<polyline points="14,50 50,40 86,50"/><polyline points="50,4 50,40"/>'],
-    ['#8ff0b1', '#16b062', '#0b6337', '<polygon points="31,8 69,8 92,31 92,69 69,92 31,92 8,69 8,31"/>', '<rect x="30" y="30" width="40" height="40" rx="4" opacity=".3" fill="#fff"/>'],
-    ['#ff9a9a', '#ec2f45', '#8e0f22', '<path d="M50 90C22 70 8 54 8 34C8 18 20 9 32 9C41 9 47 14 50 21C53 14 59 9 68 9C80 9 92 18 92 34C92 54 78 70 50 90Z"/>', '<path d="M30 30C30 22 36 18 42 20" stroke-width="6" opacity=".7"/>'],
-    ['#ffe58a', '#f5b20a', '#9a5d00', '<circle cx="50" cy="50" r="42"/>', '<polygon points="50,20 58,42 80,42 62,56 69,78 50,64 31,78 38,56 20,42 42,42" opacity=".35" fill="#fff"/>'],
-    ['#9ff4f2', '#14b8c4', '#08626b', '<path d="M50 8L93 86Q95 92 88 92H12Q5 92 7 86Z"/>', '<path d="M50 8V62L93 86M50 62L7 86"/>']
+    ['#b5e3ff','#3e8af1','#17428e',[[50,5],[88,26],[88,72],[50,95],[12,72],[12,26]]],
+    ['#e7cbff','#a061e4','#4e258b',[[50,4],[88,50],[50,96],[12,50]]],
+    ['#c5f8d7','#2bb77b','#0b624c',[[31,8],[69,8],[91,30],[91,70],[69,92],[31,92],[9,70],[9,30]]],
+    ['#ffbfc3','#f05269','#941d3a',[[50,21],[32,8],[17,12],[7,29],[12,49],[50,94],[88,49],[93,29],[83,12],[68,8]]],
+    ['#fff0ae','#edb638','#a4660e',[[50,6],[76,15],[92,38],[92,63],[76,85],[50,94],[24,85],[8,63],[8,38],[24,15]]],
+    ['#b9fff4','#27bec1','#12616e',[[50,5],[94,87],[87,94],[13,94],[6,87]]]
   ];
+  const points=arr=>arr.map(p=>p.join(',')).join(' ');
   function sprite() {
     if ($('cqSprite')) return;
-    const defs = GEMS.map(([lite, mid, dark, shape, facets], c) => `<linearGradient id="cqg${c}" x1="0%" y1="0%" x2="75%" y2="100%"><stop offset="0" stop-color="${lite}"/><stop offset=".55" stop-color="${mid}"/><stop offset="1" stop-color="${dark}"/></linearGradient>
-      <symbol id="cq-gem${c}" viewBox="0 0 100 100"><g fill="url(#cqg${c})" stroke="${dark}" stroke-width="3" stroke-linejoin="round">${shape}</g><g fill="none" stroke="#fff" stroke-width="2.4" stroke-opacity=".55" stroke-linecap="round">${facets}</g><path d="M38 35L43 28" stroke="#fff" stroke-width="5" stroke-linecap="round" opacity=".8"/><circle cx="47" cy="24" r="2" fill="#fff" opacity=".9"/></symbol>`).join('');
-    const prism = `<radialGradient id="cqpr" cx=".5" cy=".45" r=".6"><stop offset="0" stop-color="#fff"/><stop offset=".35" stop-color="#ffe9a8"/><stop offset=".65" stop-color="#ff7ad9"/><stop offset="1" stop-color="#5b3fe0"/></radialGradient>
-      <symbol id="cq-prism" viewBox="0 0 100 100"><circle cx="50" cy="50" r="42" fill="url(#cqpr)" stroke="#3b2a9e" stroke-width="3"/><g stroke-width="7" stroke-linecap="round" fill="none" opacity=".9"><path d="M22 62a30 30 0 0 1 56 0" stroke="#ff5a6e"/><path d="M30 64a21 21 0 0 1 40 0" stroke="#ffc83a"/><path d="M38 66a12 12 0 0 1 24 0" stroke="#2fd18a"/></g><polygon points="50,14 55,28 70,28 58,37 62,51 50,42 38,51 42,37 30,28 45,28" fill="#fff"/></symbol>`;
+    const defs = GEMS.map(([lite,mid,dark,outer],c)=>{
+      const inner=outer.map(([x,y])=>[+(50+(x-50)*.53).toFixed(2),+(49+(y-49)*.53).toFixed(2)]);
+      const faces=outer.map((p,i)=>{
+        const j=(i+1)%outer.length,q=outer[j],x=(p[0]+q[0])/2,y=(p[1]+q[1])/2;
+        const light=Math.max(0,Math.min(1,(100-x-y)/80+.45));
+        const tint=light>.5?'#ffffff':dark,opacity=light>.5?(.12+(light-.5)*.8):(.10+(.5-light)*.65);
+        return '<polygon points="'+points([p,q,inner[j],inner[i]])+'" fill="'+tint+'" fill-opacity="'+opacity.toFixed(2)+'" stroke="'+dark+'" stroke-opacity=".22" stroke-width=".65"/>';
+      }).join('');
+      return '<linearGradient id="cqg'+c+'" x1="9%" y1="0%" x2="83%" y2="100%"><stop offset="0" stop-color="'+lite+'"/><stop offset=".46" stop-color="'+mid+'"/><stop offset="1" stop-color="'+dark+'"/></linearGradient>'+
+      '<linearGradient id="cqt'+c+'" x1="10%" y1="0%" x2="85%" y2="100%"><stop offset="0" stop-color="'+lite+'" stop-opacity=".85"/><stop offset=".55" stop-color="'+mid+'" stop-opacity=".60"/><stop offset="1" stop-color="'+dark+'" stop-opacity=".32"/></linearGradient>'+
+      '<symbol id="cq-gem'+c+'" viewBox="0 0 100 100"><polygon points="'+points(outer)+'" fill="url(#cqg'+c+')" stroke="'+dark+'" stroke-width="1.6" stroke-linejoin="round"/>'+faces+
+      '<polygon points="'+points(inner)+'" fill="url(#cqt'+c+')" stroke="#ffffff" stroke-opacity=".32" stroke-width=".9" stroke-linejoin="round"/>'+
+      '<path d="M'+outer[0].join(' ')+' L'+outer[outer.length-1].join(' ')+'" stroke="#ffffff" stroke-opacity=".68" stroke-width="1.8" stroke-linecap="round" fill="none"/>'+
+      '<path d="M'+inner[0].join(' ')+' L'+inner[inner.length-1].join(' ')+'" stroke="#ffffff" stroke-opacity=".58" stroke-width="1.15" stroke-linecap="round" fill="none"/>'+
+      '</symbol>';
+    }).join('');
     const holder = document.createElement('div'); holder.id = 'cqSprite'; holder.setAttribute('aria-hidden', 'true'); holder.style.cssText = 'position:absolute;width:0;height:0;overflow:hidden';
-    holder.innerHTML = `<svg xmlns="http://www.w3.org/2000/svg"><defs>${defs}${prism}</defs></svg>`;
+    holder.innerHTML = '<svg xmlns="http://www.w3.org/2000/svg"><defs>'+defs+'</defs></svg>';
     document.body.append(holder);
   }
   const gemSVG = c => `<svg viewBox="0 0 100 100" aria-hidden="true" focusable="false"><use href="#${c < 0 ? 'cq-prism' : 'cq-gem' + c}"/></svg>`;

@@ -276,3 +276,28 @@
 .cq-word-points{margin:4px 0 7px;text-align:center;color:#126447;background:#e4f7ed;border-radius:10px;padding:6px 9px;font-weight:800;font-variant-numeric:tabular-nums}
 @media(max-width:420px){.cq-word-reward{font-size:10px;max-width:90px;white-space:normal}}
 @media(prefers-reduced-motion:reduce){.cq-points-pop{animation:none}}
+
+/* Five expedition worlds: one consistent polished game system, five atmospheres. */
+.cq-world-sapphire{--cq-light:#446bc6;--cq-deep:#101b3d;--cq-accent:#a9d8ff}
+.cq-world-emerald{--cq-light:#287e6a;--cq-deep:#0b302e;--cq-accent:#a5f2ca}
+.cq-world-ice{--cq-light:#517fa8;--cq-deep:#163553;--cq-accent:#d0f7ff}
+.cq-world-ruby{--cq-light:#914c62;--cq-deep:#411e38;--cq-accent:#ffccab}
+.cq-world-diamond{--cq-light:#786fb0;--cq-deep:#282449;--cq-accent:#eee3ff}
+.cq-simple[class*="cq-world-"] .cq-stage{background:radial-gradient(ellipse at 20% 0%,var(--cq-light),var(--cq-deep) 85%)}
+.cq-simple[class*="cq-world-"] .cq-board{background:radial-gradient(ellipse at 15% 0%,var(--cq-light),var(--cq-deep) 90%)}
+.cq-world-group{display:grid;gap:7px;padding:8px 0 12px}
+.cq-world-heading{margin:0;padding:12px 15px;border-radius:12px;color:white;background:linear-gradient(120deg,var(--cq-light),var(--cq-deep));font-size:clamp(16px,3vw,20px)}
+.cq-world-group .cq-level:not(.locked) .cq-num{background:linear-gradient(135deg,var(--cq-light),var(--cq-deep))}
+.cq-world-unlocked{padding:10px;border-radius:12px;background:#e8f7ed;color:#17654d;font-weight:800}
+/* Ice stays on its board coordinate; a match removes one translucent layer. */
+.cq-gem .cq-frost{position:absolute;inset:3%;z-index:-1;pointer-events:none;border:1px solid #b6ecff;border-radius:13%;background:linear-gradient(135deg,#d9f9ff8c 0%,#87c6ee33 40%,#4fa7e940 100%);box-shadow:inset 0 0 0 2px #c5f8ff70,inset -3px -3px 6px #2375a65c}
+.cq-gem .cq-frost:before,.cq-gem .cq-frost:after{content:'';position:absolute;inset:0;pointer-events:none;border-radius:inherit}
+.cq-gem .cq-frost:before{background:linear-gradient(126deg,transparent 25%,#e0f9ffb0 26%,transparent 28%),linear-gradient(54deg,transparent 63%,#d1f6ffa0 64%,transparent 66%)}
+.cq-gem[data-ice="2"] .cq-frost{border:3px double #e1fbff;background:linear-gradient(135deg,#e1faffb0,#6bc3eb66)}
+.cq-gem[data-ice="2"] .cq-frost:after{background:linear-gradient(30deg,transparent 40%,#e9ffffc0 41%,transparent 43%)}
+.cq-simple .cq-gem.s-row svg,.cq-simple .cq-gem.s-col svg{filter:drop-shadow(0 0 4px #f4fbff) drop-shadow(0 4px 3px #0007)}
+.cq-simple .cq-gem.s-row::after,.cq-simple .cq-gem.s-col::after{z-index:3;font-size:clamp(15px,4vw,27px);text-shadow:0 1px 3px #1c254e}
+.cq-simple .cq-gem.s-prism svg{animation:none;filter:drop-shadow(0 0 5px #f7e1ff) saturate(.8)}
+.cq-prism-mark{position:absolute;inset:14%;display:grid;place-items:center;pointer-events:none;border-radius:50%;background:conic-gradient(#f6c6d6a0,#f8e98ab0,#a8ffdbb0,#90b8ffb0,#e6a7ffb0,#f6c6d6a0);color:#fff;font-size:clamp(19px,4vw,30px);text-shadow:0 1px 3px #42346c;box-shadow:inset 0 0 0 1px #fff9}
+.cq-rescue .cq-word-card h2{color:#253d77;margin-top:0}
+.cq-rescue .cq-word-card p{color:#445a80;line-height:1.5}

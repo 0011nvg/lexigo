@@ -334,3 +334,11 @@ html.cq-viewport-lock{overflow:hidden}
 #play.cq-expanded .cq-word,#play.cq-expanded .cq-pause{z-index:2147483001}
 #play.cq-expanded .cq-map,#play.cq-expanded .crystal-result{margin:0 auto}
 @media(max-width:350px){#play.cq-expanded .cq-hud{gap:7px;padding-left:4px}#play.cq-expanded .cq-hud #cqScore::before{font-size:10px}}
+
+/* Fullscreen must override the compact lesson layout in game-layout.css. */
+body[data-page="play"] #play.cq-expanded>.cq-play{width:100%!important;max-width:none!important;height:100%!important;min-height:0!important;gap:4px!important;flex:1 1 0%!important}
+body[data-page="play"] #play.cq-expanded .cq-stage{width:min(100%,calc(100dvh - 54px - var(--cq-top,0px) - var(--cq-bottom,0px)))!important;max-width:none!important;margin:0!important;padding:2px!important}
+body[data-page="play"] #play.cq-expanded .cq-hud .cq-moves,body[data-page="play"] #play.cq-expanded .cq-hud .cq-scorebox{padding:0!important;border-radius:0!important}
+body[data-page="play"] #play.cq-expanded .cq-hud #cqMoves,body[data-page="play"] #play.cq-expanded .cq-hud #cqScore{font-size:clamp(16px,2.4vw,20px)!important;line-height:1.2!important}
+body[data-page="play"] #play.cq-expanded .cq-hud .cq-focus-target{font-size:11px!important}
+body[data-page="play"] #play.cq-expanded .cq-message{min-height:0!important}

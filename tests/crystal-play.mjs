@@ -16,10 +16,10 @@ for(const [name,engine] of [['chromium',chromium],...(process.env.LEXIGO_WEBKIT?
   const initial=await page.evaluate(()=>JSON.stringify(LexiCrystalQuest.state()));
   await page.locator('.cq-hud-end .cq-fullscreen').click();await page.waitForFunction(()=>document.getElementById('play').classList.contains('cq-expanded'));
   assert.equal(await page.evaluate(()=>JSON.stringify(LexiCrystalQuest.state())),initial);
-  const expandedBoard=await page.locator('#cqBoard').boundingBox();assert.ok(expandedBoard.width>=640,'fullscreen board uses almost all available height');
+  const expandedBoard=await page.locator('#cqBoard').boundingBox();const viewport=await page.evaluate(()=>({w:innerWidth,h:innerHeight}));assert.ok(expandedBoard.width>=Math.min(viewport.w-16,viewport.h-54)-8,`fullscreen board must fill available space: ${JSON.stringify({expandedBoard,viewport})}`);
   assert.equal(await page.locator('.cq-tools').isVisible(),false);assert.equal(await page.locator('.cq-help').isVisible(),false);
   assert.equal(await page.locator('.cq-friend').isVisible(),false);
-  assert.ok(Math.abs(expandedBoard.x+expandedBoard.width/2-640)<12,'fullscreen field centered horizontally');
+  assert.ok(Math.abs(expandedBoard.x+expandedBoard.width/2-viewport.w/2)<12,'fullscreen field centered horizontally');
   assert.ok(await page.evaluate(()=>getComputedStyle(document.getElementById('play')).backgroundImage.includes('starfield.svg')));
   await page.locator('.cq-hud-end .cq-fullscreen').click();await page.waitForFunction(()=>!document.getElementById('play').classList.contains('cq-expanded'));
   assert.equal(await page.evaluate(()=>JSON.stringify(LexiCrystalQuest.state())),initial);

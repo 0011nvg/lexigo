@@ -103,13 +103,13 @@ window.LexiJourneyData={
           "id": "journey-hello-5",
           "en": "yes",
           "ru": "да",
-          "example": "Is it a cat? ___!"
+          "example": "Is it a cat? ___, it is."
         },
         {
           "id": "journey-hello-6",
           "en": "no",
           "ru": "нет",
-          "example": "Is it a dog? ___!"
+          "example": "Is it a dog? ___, it isn't."
         },
         {
           "id": "journey-hello-7",

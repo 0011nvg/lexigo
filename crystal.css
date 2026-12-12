@@ -540,3 +540,11 @@ body[data-page="play"] #play.cq-expanded[data-cq-view="result"] .cq-result-prima
 /* Three original 3D themes: use the clean asset edges directly, not extra blurred glow. */
 #play:is([data-cq-theme="cats"],[data-cq-theme="space"],[data-cq-theme="sweets"]) .cq-simple .cq-gem:not(.pop):not(.dragging) .cq-gem-art{width:98%;height:98%;filter:none!important;image-rendering:auto}
 #play:is([data-cq-theme="cats"],[data-cq-theme="space"],[data-cq-theme="sweets"]) .cq-simple .cq-gem.pop .cq-gem-art{filter:brightness(1.13)!important}
+
+/* Approved artwork: preserve its original colors and outlines, including during moves. */
+#play:is([data-cq-theme="cats"],[data-cq-theme="space"],[data-cq-theme="sweets"]) .cq-simple .cq-gem .cq-gem-art,
+#play:is([data-cq-theme="cats"],[data-cq-theme="space"],[data-cq-theme="sweets"]) .cq-simple .cq-gem.pop .cq-gem-art,
+#play:is([data-cq-theme="cats"],[data-cq-theme="space"],[data-cq-theme="sweets"]) .cq-simple .cq-gem.dragging .cq-gem-art,
+#play:is([data-cq-theme="cats"],[data-cq-theme="space"],[data-cq-theme="sweets"]) .cq-simple .cq-gem:not(.pop):not(.dragging) .cq-gem-art{width:98%;height:98%;filter:none!important;image-rendering:auto}
+#play:is([data-cq-theme="cats"],[data-cq-theme="space"],[data-cq-theme="sweets"]) .cq-unlocked-gem img{filter:none!important}
+#play .cq-theme-card:is(.cq-theme-card-cats,.cq-theme-card-space,.cq-theme-card-sweets) .cq-theme-preview img{filter:none!important}

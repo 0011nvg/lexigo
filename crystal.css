@@ -617,3 +617,26 @@ body[data-page="play"] #play.cq-expanded[data-cq-theme]{background:var(--cq-them
 #play .cq-certificate-seal{background:#162b56;border-color:#e5c27d;color:#fff5da}
 #play .cq-certificate-seal span{color:#f6ca63}
 @media(max-height:500px){#play .cq-certificate-gift{height:94px}#play .cq-champion-award{padding:10px;gap:4px}}
+
+/* Approved native-resolution portrait artwork; no resampling at export or color filters. */
+#play[data-cq-theme="crystal"]{--cq-theme-scene:url("assets/crystal-themes/hd/crystal.webp")}
+#play .cq-theme-card-crystal{background:linear-gradient(180deg,#07122612 0%,#07122638 45%,#071226dc 100%),url("assets/crystal-themes/hd/crystal.webp") center 12%/cover no-repeat}
+#play[data-cq-theme="christmas"]{--cq-theme-scene:url("assets/crystal-themes/hd/christmas.webp")}
+#play .cq-theme-card-christmas{background:linear-gradient(180deg,#07122612 0%,#07122638 45%,#071226dc 100%),url("assets/crystal-themes/hd/christmas.webp") center 12%/cover no-repeat}
+#play[data-cq-theme="cats"]{--cq-theme-scene:url("assets/crystal-themes/hd/cats.webp")}
+#play .cq-theme-card-cats{background:linear-gradient(180deg,#07122612 0%,#07122638 45%,#071226dc 100%),url("assets/crystal-themes/hd/cats.webp") center 12%/cover no-repeat}
+#play[data-cq-theme="space"]{--cq-theme-scene:url("assets/crystal-themes/hd/space.webp")}
+#play .cq-theme-card-space{background:linear-gradient(180deg,#07122612 0%,#07122638 45%,#071226dc 100%),url("assets/crystal-themes/hd/space.webp") center 12%/cover no-repeat}
+#play[data-cq-theme="sweets"]{--cq-theme-scene:url("assets/crystal-themes/hd/sweets.webp")}
+#play .cq-theme-card-sweets{background:linear-gradient(180deg,#07122612 0%,#07122638 45%,#071226dc 100%),url("assets/crystal-themes/hd/sweets.webp") center 12%/cover no-repeat}
+#play[data-cq-theme="ocean"]{--cq-theme-scene:url("assets/crystal-themes/hd/ocean.webp")}
+#play .cq-theme-card-ocean{background:linear-gradient(180deg,#07122612 0%,#07122638 45%,#071226dc 100%),url("assets/crystal-themes/hd/ocean.webp") center 12%/cover no-repeat}
+body[data-page="play"] #play.cq-expanded[data-cq-theme]{background-image:var(--cq-theme-scene)!important;background-color:#101d39!important;background-position:center!important;background-size:cover!important;background-repeat:no-repeat!important}
+#play[data-cq-theme]:not(.cq-expanded) .cq-simple[class*="cq-world-"] .cq-stage{background-image:var(--cq-theme-scene)!important;background-size:cover!important;background-position:center!important}
+@media(min-aspect-ratio: 4/3){body[data-page="play"] #play.cq-expanded[data-cq-theme]{background-size:auto 100%!important}}
+#play .cq-champion-award{display:block;width:min(100%,400px);max-width:400px;padding:0!important;border:0!important;background:transparent!important;box-shadow:none!important;border-radius:12px;overflow:visible}
+#play .cq-champion-award::before{display:none}
+#play .cq-champion-poster{display:block;width:100%;height:auto;object-fit:contain;border-radius:12px;filter:none!important;box-shadow:0 6px 20px #07122630}
+#play.cq-expanded .cq-champion-award{width:min(100%,400px);max-width:100%}
+#play.cq-expanded .cq-champion-poster{max-height:48dvh;object-fit:contain}
+@media(max-height:500px){#play.cq-expanded .cq-champion-poster{max-height:37dvh}}

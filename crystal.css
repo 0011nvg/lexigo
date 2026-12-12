@@ -533,3 +533,6 @@ body[data-page="play"] #play.cq-expanded[data-cq-view="result"] .cq-result-prima
 #play[data-cq-theme="crystal"] .cq-unlocked-gem img[src$="/gem-6.png"]{
  --cq-gem-hue:13deg;--cq-gem-sat:.75;--cq-gem-light:1.10;
 }
+
+/* Approved 3D image tiles include their own transparent padding and shading. */
+#play:is([data-cq-theme="cats"],[data-cq-theme="space"],[data-cq-theme="sweets"]) .cq-simple .cq-gem .cq-gem-art{width:98%;height:98%;filter:drop-shadow(0 2px 2px #0005)!important}

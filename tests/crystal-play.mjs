@@ -25,14 +25,14 @@ for(const [name,engine] of [['chromium',chromium],...(process.env.LEXIGO_WEBKIT?
   assert.equal(await page.locator('.cq-friend').isVisible(),false);
   const hud=await page.locator('.cq-hud').boundingBox();assert.ok(hud.y>=expandedBoard.y+expandedBoard.height-4&&hud.height<=36,'compact bottom HUD');
   assert.ok(Math.abs(expandedBoard.x+expandedBoard.width/2-viewport.w/2)<12,'fullscreen field centered horizontally');
-  assert.ok(await page.evaluate(()=>getComputedStyle(document.getElementById('play')).backgroundImage.includes('starfield.svg')));
+  assert.ok(await page.evaluate(()=>getComputedStyle(document.getElementById('play')).backgroundImage.includes('crystal-themes/scenes/crystal.webp')));
   await page.screenshot({path:'test-results/crystal-themes/'+name+'-desktop-crystal.png'});
   await pickTheme('christmas');assert.equal(await page.evaluate(()=>JSON.stringify(LexiCrystalQuest.state())),initial);await page.screenshot({path:'test-results/crystal-themes/'+name+'-desktop-christmas.png'});
   await pickTheme('crystal');
   await page.locator('.cq-hud-end .cq-fullscreen').click();await page.waitForFunction(()=>!document.getElementById('play').classList.contains('cq-expanded'));
   assert.equal(await page.evaluate(()=>JSON.stringify(LexiCrystalQuest.state())),initial);
   assert.equal(await page.locator('.cq-tools').isVisible(),true);
-  assert.ok(await page.evaluate(()=>{const p=document.querySelector('.cq-play'),stage=p.querySelector('.cq-stage');const original=getComputedStyle(stage).backgroundImage;p.classList.replace('cq-world-sapphire','cq-world-ruby');const other=getComputedStyle(stage).backgroundImage;p.classList.replace('cq-world-ruby','cq-world-sapphire');return original===other&&original.includes('starfield.svg');}));
+  assert.ok(await page.evaluate(()=>{const p=document.querySelector('.cq-play'),stage=p.querySelector('.cq-stage');const original=getComputedStyle(stage).backgroundImage;p.classList.replace('cq-world-sapphire','cq-world-ruby');const other=getComputedStyle(stage).backgroundImage;p.classList.replace('cq-world-ruby','cq-world-sapphire');return original===other&&original.includes('crystal-themes/scenes/crystal.webp');}));
   const board=await page.locator('#cqBoard').boundingBox();assert.ok(board.width>=265, 'desktop board should be large enough');const bottom=await page.locator('.cq-tools').boundingBox();assert.ok(board.width>=500, 'desktop board uses the available screen space');
   await page.evaluate(()=>LexiCrystalQuest.state().target=1e9);
   const idle=()=>page.waitForFunction(()=>!LexiCrystalQuest.debug().busy||document.querySelector('.cq-word'));

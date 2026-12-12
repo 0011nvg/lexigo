@@ -52,7 +52,7 @@ const WORLD_ART=(()=>{
  return Object.freeze({cats:Object.freeze(cats),space:Object.freeze(space),sweets:Object.freeze(sweets)});
 })();
 const THEMES=Object.freeze({
- crystal:{name:'Crystal Magic',description:'Сияющие самоцветы',names:['синий ромб','фиолетовый шестигранник','зелёная капля','розовое сердце','золотая звезда','бирюзовый квадрат','красный рубин','белый бриллиант'],dir:'assets/crystal-v3',ext:'png',colors:['#bdeaff','#b5a2ff','#aff5ce','#ffbdcd','#ffe6a1','#b6ffff','#f29aa4','#e2f1ff']},
+ crystal:{name:'Crystal Magic',description:'Сияющие самоцветы',names:['синий ромб','лавандовый шестигранник','зелёная капля','розовое сердце','золотая звезда','бирюзовый квадрат','красный рубин','белый бриллиант'],dir:'assets/crystal-v3',ext:'png',colors:['#bdeaff','#b8baff','#aff5ce','#ffb8d0','#ffe6a1','#b6ffff','#f29aa4','#e2f1ff']},
  christmas:{name:'Christmas Magic',description:'Уютное Рождество',names:['пряничный человечек','рождественский леденец','снежинка','ёлочка','подарок','рождественский носок','снеговик','золотой колокольчик'],dir:'assets/crystal-themes/christmas',ext:'webp',colors:['#e8b778','#fc8b86','#d7efff','#a5d7a4','#d6b3ff','#e5a292','#eff8ff','#ffe09a']},
  cats:{name:'Кошачий мир',description:'Играй с Лекси',names:['котёнок','лапка','клубочек','рыбка','колокольчик','мисочка','мышка','печенье'],colors:['#ffbb6a','#ff83b7','#c68aff','#57d5ff','#ffdb71','#81e0aa','#b5c5e1','#e9ad67']},
  space:{name:'Космос',description:'Путешествие к звёздам',names:['Сатурн','Земля','Луна','звезда','ракета','летающая тарелка','фиолетовая планета','Солнце'],colors:['#ffd17f','#7ee9ff','#d6d5f7','#ffe85a','#ff7796','#a18bff','#e18aff','#ffc753']},

@@ -458,3 +458,27 @@ body[data-page="play"] #play.cq-expanded[data-cq-view="result"] .cq-result-prima
 
 /* Lexi's brief English speech bubble never blocks a move or shrinks the board. */
 #play .cq-lexi-toast{position:absolute;z-index:25;top:8px;left:50%;transform:translateX(-50%);display:flex;align-items:center;gap:8px;width:max-content;max-width:calc(100% - 16px);box-sizing:border-box;padding:8px 12px;border:1px solid #e6d5aa;border-radius:16px;background:#102545f5;color:#fff4db;box-shadow:0 4px 18px #0005;font-size:clamp(12px,2.4vw,16px);font-weight:750;line-height:1.3;pointer-events:none}#play .cq-lexi-toast img{width:34px;height:34px;object-fit:contain;flex:none}#play .cq-champion-award{display:grid;justify-items:center;gap:4px;padding:12px;margin:10px auto;border:1px solid #dcb967;border-radius:16px;background:linear-gradient(145deg,#fff3cf,#ffe3a2);color:#67420c;max-width:360px}#play .cq-champion-award strong{font-size:clamp(18px,4vw,27px);color:#67420c}#play .cq-champion-award p{margin:0;color:#67420c}#play .cq-champion-crown{font-size:clamp(36px,8vh,64px);line-height:1;color:#a86a0d;text-shadow:0 2px 0 #fff9db}
+
+
+/* Five visual themes: distinct pieces, quiet playfields, and responsive picker. */
+#play[data-cq-theme="cats"]{--cq-theme-accent:#f5bbdd;--cq-theme-scene:radial-gradient(ellipse at 18% 0%,#6a4269 0%,transparent 55%),radial-gradient(ellipse at 92% 90%,#315d69 0%,transparent 57%);--cq-theme-night:linear-gradient(145deg,#32253f,#182338)}
+#play[data-cq-theme="space"]{--cq-theme-accent:#b9c9ff;--cq-theme-scene:url("assets/crystal-v3/starfield.svg");--cq-theme-night:radial-gradient(ellipse at 20% 5%,#332069,#10173e 52%,#090d25)}
+#play[data-cq-theme="sweets"]{--cq-theme-accent:#ffd2eb;--cq-theme-scene:radial-gradient(ellipse at 15% 0%,#8c496d 0%,transparent 55%),radial-gradient(ellipse at 95% 100%,#61528c 0%,transparent 60%);--cq-theme-night:linear-gradient(145deg,#472846,#292741)}
+#play:is([data-cq-theme="cats"],[data-cq-theme="space"],[data-cq-theme="sweets"]) .cq-simple[class*="cq-world-"] .cq-board{background:#10182bdc!important;box-shadow:inset 0 0 0 1px var(--cq-theme-accent),0 8px 32px #0004!important}
+#play:is([data-cq-theme="cats"],[data-cq-theme="space"],[data-cq-theme="sweets"]) .cq-simple .cq-gem .cq-gem-art{width:91%;height:91%;filter:drop-shadow(0 2px 2px #0008)!important}
+#play .cq-theme-panel{width:min(100%,660px);padding:16px;max-height:calc(100dvh - 24px);overscroll-behavior:contain}
+#play .cq-theme-grid{grid-template-columns:repeat(3,minmax(0,1fr));gap:10px}
+#play .cq-theme-card{min-height:0;padding:9px 7px;border:2px solid #879bc847;transition:border-color .15s,background-color .15s}
+#play .cq-theme-card:focus-visible,#play .cq-theme-close:focus-visible{outline:3px solid #c9e6ff;outline-offset:3px}
+#play .cq-theme-card[aria-pressed="true"]{border-color:#ffe0a6}
+#play .cq-theme-card-cats{background:linear-gradient(145deg,#553b59,#233347)}
+#play .cq-theme-card-space{background:linear-gradient(145deg,#38216b,#131c40)}
+#play .cq-theme-card-sweets{background:linear-gradient(145deg,#713b66,#382e56)}
+#play .cq-theme-preview{max-width:126px;gap:2px}
+#play .cq-theme-card strong{font-size:14px;line-height:1.2}
+#play .cq-theme-card small{font-size:11px;color:#e5e9f4}
+#play .cq-theme-close{min-height:44px}
+@media(hover:hover){#play .cq-theme-card:hover:not(:disabled){border-color:#d6e3ff}}
+@media(max-width:480px) and (min-height:501px){#play .cq-theme-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}#play .cq-theme-preview{max-width:105px}#play .cq-theme-panel{padding:12px}#play .cq-theme-card{padding:7px 5px}}
+@media(max-height:500px){#play .cq-theme-panel{padding:10px}#play .cq-theme-grid{grid-template-columns:repeat(3,minmax(0,1fr));gap:6px}#play .cq-theme-preview{max-width:88px}#play .cq-theme-card{padding:5px}#play .cq-theme-panel p{margin-bottom:5px}#play .cq-theme-card strong{font-size:12px}}
+@media(prefers-reduced-motion:reduce){#play .cq-theme-card{transition:none}}

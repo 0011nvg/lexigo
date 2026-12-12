@@ -2,7 +2,7 @@ import assert from 'node:assert/strict';
 import E from '../crystal-engine.js';
 const invariant=s=>{assert.equal(s.cells.length,s.n);assert.ok(s.cells.every(Boolean));assert.equal(new Set(s.cells.map(p=>p.id)).size,s.n);assert.equal(E.runs(s).length,0);assert.ok(E.findMove(s));assert.ok(s.cells.every(p=>!p.rock));assert.ok(Object.entries(s.ice).every(([i,l])=>E.level(s.level).ice.some(x=>x.index===Number(i)&&x.layers>=l)&&l>0));};
 assert.equal(E.LEVELS.length,15);assert.equal(E.WORLDS.length,5);assert.deepEqual(E.WORLDS.map(w=>E.LEVELS.filter(l=>l.world===w.id).length),[3,3,3,3,3]);
-assert.deepEqual(E.LEVELS.map(l=>l.ice.length),[0,0,0,0,0,0,0,0,0,1,1,1,2,2,2]);assert.deepEqual([1,3,4,9,10,15].map(id=>E.level(id).words),[6,6,8,8,10,10]);
+assert.deepEqual(E.LEVELS.map(l=>l.ice.length),[0,0,0,0,1,1,1,1,1,1,1,1,2,2,2]);assert.deepEqual([1,3,4,9,10,15].map(id=>E.level(id).words),[6,6,8,8,10,10]);
 assert.deepEqual(E.LEVELS.map(l=>l.colors),[4,4,4,4,5,5,5,5,5,6,6,6,6,6,6]);
 assert.ok(E.LEVELS.every((l,i,a)=>l.moves===25&&l.target>=1200&&(!i||l.minMoves>=a[i-1].minMoves)));
 let wins=0,total=0;
@@ -84,5 +84,5 @@ console.log('PASS plain pieces, progressive questions, automatic bomb and rescue
 }
 console.log('PASS round pacing: 20–25 successful moves, no premature victory, progressive vocabulary checkpoints');
 
-for(const id of [10,13,15])for(let seed=0;seed<12;seed++){const s=E.create(id,'ice-'+seed);for(const [k,v] of Object.entries(s.ice)){const n=Number(k),neighbor=n+1,before=E.clone(s);assert.equal(v,4);assert.equal(E.swap(s,n,neighbor).reason,'frozen');assert.deepEqual(s,before);assert.equal(E.validSwap(s,n,neighbor),false);}const fixed=Object.fromEntries(Object.keys(s.ice).map(k=>[k,s.cells[k].id]));E.shuffle(s);for(const k of Object.keys(s.ice))assert.equal(s.cells[k].id,fixed[k]);while(!s.over){const before={...s.ice},ids=Object.fromEntries(Object.keys(before).map(k=>[k,s.cells[k].id]));const res=E.swap(s,...E.findMove(s));assert.ok(res.ok);for(const [k,v] of Object.entries(s.ice)){assert.equal(s.cells[k].id,ids[k]);assert.ok(v<=before[k]);}invariant(s);}} 
+for(const id of [5,10,13,15])for(let seed=0;seed<12;seed++){const s=E.create(id,'ice-'+seed);for(const [k,v] of Object.entries(s.ice)){const n=Number(k),neighbor=n+1,before=E.clone(s);assert.equal(v,4);assert.equal(E.swap(s,n,neighbor).reason,'frozen');assert.deepEqual(s,before);assert.equal(E.validSwap(s,n,neighbor),false);}const fixed=Object.fromEntries(Object.keys(s.ice).map(k=>[k,s.cells[k].id]));E.shuffle(s);for(const k of Object.keys(s.ice))assert.equal(s.cells[k].id,fixed[k]);while(!s.over){const before={...s.ice},ids=Object.fromEntries(Object.keys(before).map(k=>[k,s.cells[k].id]));const res=E.swap(s,...E.findMove(s));assert.ok(res.ok);for(const [k,v] of Object.entries(s.ice)){assert.equal(s.cells[k].id,ids[k]);assert.ok(v<=before[k]);}invariant(s);}} 
 console.log('PASS frozen pieces: no swapping, no gravity or shuffle movement, progressive thaw');

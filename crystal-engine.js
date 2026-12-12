@@ -16,7 +16,7 @@ const names=['Первые кристаллы','Цепная реакция','Ц
 const LEVELS=Array.from({length:15},(_,i)=>{
  const world=Math.floor(i/3),stage=i%3+1,words=wordCount(i+1);
  const target=[1800,2100,2400,2700,1450,1550,1650,1750,1850,1200,1300,1400,1300,1400,1500][i],minMoves=i<5?20:i<9?21:i<12?22:23;
- const ice=i<9?[]:i<12?[{index:24,layers:4}]:[{index:17,layers:4},{index:31,layers:4}];
+ const ice=i<4?[]:i<12?[{index:24,layers:4}]:[{index:17,layers:4},{index:31,layers:4}];
  return Object.freeze({id:i+1,world:world+1,stage,name:i===14?'Корона Лекси':names[i%9],size:7,colors:i<4?4:i<9?5:6,moves:ROUND_MOVES,minMoves,target,words,wordSteps:Object.freeze(wordSteps(words,minMoves)),ice:Object.freeze(ice.map(Object.freeze)),rocks:Object.freeze([]),stars:Object.freeze([target,target+200,target+400])});
 });
 function level(id){return LEVELS.find(l=>l.id===Number(id))||null;}

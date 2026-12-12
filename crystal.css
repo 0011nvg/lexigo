@@ -640,3 +640,8 @@ body[data-page="play"] #play.cq-expanded[data-cq-theme]{background-image:var(--c
 #play.cq-expanded .cq-champion-award{width:min(100%,400px);max-width:100%}
 #play.cq-expanded .cq-champion-poster{max-height:48dvh;object-fit:contain}
 @media(max-height:500px){#play.cq-expanded .cq-champion-poster{max-height:37dvh}}
+
+/* Global level counter stays visible in every board layout, including fullscreen. */
+#play .cq-level-count{display:block;flex:none;white-space:nowrap;font-size:clamp(12px,2.4vw,16px);font-weight:800;color:inherit;font-variant-numeric:tabular-nums}
+#play.cq-expanded .cq-level-count{color:#eaf3ff}
+@media(max-width:600px){body[data-page="play"] #play.cq-expanded[data-cq-view="board"] .cq-hud{flex-wrap:wrap;row-gap:2px!important}#play.cq-expanded .cq-level-count{flex-basis:100%;text-align:center;line-height:16px}body[data-page="play"] #play.cq-expanded>.cq-play{grid-template-rows:54px minmax(0,1fr)!important}body[data-page="play"] #play.cq-expanded .cq-stage{width:min(100%,calc(100dvh - 72px - var(--cq-top,0px) - var(--cq-bottom,0px)))!important}}

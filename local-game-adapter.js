@@ -47,7 +47,14 @@ function question(mode,w){
   if(!prep.ok){model.kind='spell';model.instruction='Напиши английское слово или выражение';if(prep.reason==='tiles')console.warn('LEXI builder: tiles do not match',w.id)}
   else{Object.assign(model,{kind:'builder',instruction:'Собери слово из букв',prompt:w.ru,tiles:prep.tiles,joiner:''});actions.submitBuild=text=>answerUI(w,window.LexiWordBuilder.check(text,prep.answer),'Правильный порядок: «'+prep.answer+'» — '+w.ru,'recognition')}}
 else if(mode==='listen'){const others=shuffle(pool.filter(x=>x.id!==w.id&&normalize(x.en)!==normalize(w.en))).filter((x,i,a)=>a.findIndex(y=>normalize(y.en)===normalize(x.en))===i).slice(0,3);if(!audioAvailable()||!others.length){if(others.length){model.kind='quiz';model.instruction='Выбери правильный перевод';model.prompt=w.en;model.choices=shuffle([w,...others]).map(x=>({label:x.ru,value:x.id}));actions.answer=id=>answerUI(w,id===w.id,feedback())}else model.kind='spell'}else{Object.assign(model,{kind:'listen',instruction:'Послушай и выбери слово, которое прозвучало',prompt:null,autoplay:true,choices:shuffle([w,...others]).map(x=>({label:x.en,value:x.id}))});actions.speak=()=>speak(w.en);actions.answer=id=>answerUI(w,id===w.id,feedback())}}
-// Capture only submitted answers, never keystrokes or an unfinished input.
+// Long expressions remain in recognition tasks, including fallback from other modes.
+ if(!window.LexiWritten.eligible(w)&&['spell','audio','fix'].includes(model.kind)){
+  const other=shuffle(pool.filter(x=>x.id!==w.id&&normalize(x.ru)!==normalize(w.ru)))[0];
+  const truth=!other||Math.random()>.5;
+  Object.assign(model,{mode:'truefalse',kind:'truefalse',instruction:'Верно ли указан перевод?',prompt:w.en,proposed:truth?w.ru:other.ru,autoplay:false,choices:[{label:'✓ Верно',value:true,className:'btn good'},{label:'✕ Неверно',value:false,className:'btn warn'}]});
+  game.activeQuestionMode='truefalse';actions.answer=value=>answerUI(w,value===truth,feedback(),'recognition');
+ }
+ // Capture only submitted answers, never keystrokes or an unfinished input.
  const capture=(answer,expected)=>{game.answerDetail={wordId:w.id,answer:String(answer).slice(0,200),expected:String(expected).slice(0,200),answered_at:new Date().toISOString()};};
  const submit=actions.submit;actions.submit=(input,button)=>{if(normalize(input.value))capture(input.value,w.en);return submit(input,button);};
  if(actions.submitBuild){const build=actions.submitBuild;actions.submitBuild=text=>{capture(text,window.LexiWordBuilder.answer(w.en));return build(text);};}

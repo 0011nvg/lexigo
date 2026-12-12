@@ -2,9 +2,9 @@ import assert from 'node:assert/strict';
 import E from '../crystal-engine.js';
 const invariant=s=>{assert.equal(s.cells.length,s.n);assert.ok(s.cells.every(Boolean));assert.equal(new Set(s.cells.map(p=>p.id)).size,s.n);assert.equal(E.runs(s).length,0);assert.ok(E.findMove(s));assert.ok(s.cells.every(p=>!p.rock));assert.ok(Object.entries(s.ice).every(([i,l])=>E.level(s.level).ice.some(x=>x.index===Number(i)&&x.layers>=l)&&l>0));};
 assert.equal(E.LEVELS.length,15);assert.equal(E.WORLDS.length,5);assert.deepEqual(E.WORLDS.map(w=>E.LEVELS.filter(l=>l.world===w.id).length),[3,3,3,3,3]);
-assert.ok(E.LEVELS.every(l=>l.ice.length===0));assert.deepEqual([1,3,4,9,10,15].map(id=>E.level(id).words),[6,6,8,8,10,10]);
+assert.deepEqual(E.LEVELS.map(l=>l.ice.length),[0,0,0,0,0,0,0,0,0,1,1,1,2,2,2]);assert.deepEqual([1,3,4,9,10,15].map(id=>E.level(id).words),[6,6,8,8,10,10]);
 assert.deepEqual(E.LEVELS.map(l=>l.colors),[4,4,4,4,5,5,5,5,5,6,6,6,6,6,6]);
-assert.ok(E.LEVELS.every((l,i,a)=>l.moves===25&&(!i||l.target>a[i-1].target)));
+assert.ok(E.LEVELS.every((l,i,a)=>l.moves===25&&l.target>=1200&&(!i||l.minMoves>=a[i-1].minMoves)));
 let wins=0,total=0;
 for(const L of E.LEVELS)for(let seed=0;seed<20;seed++){
  const s=E.create(L.id,'audit-'+seed),same=E.create(L.id,'audit-'+seed);assert.deepEqual(s,same);invariant(s);assert.equal(new Set(s.cells.map(p=>p.c)).size,L.colors);
@@ -15,7 +15,7 @@ for(const L of E.LEVELS)for(let seed=0;seed<20;seed++){
   const candidates=options.map(m=>{const t=E.clone(s);E.swap(t,...m);return {m,score:t.score};}).sort((a,b)=>b.score-a.score);
   const res=E.swap(s,...candidates[0].m);assert.ok(res.ok);assert.equal(s.moves,before-1);invariant(s);assert.ok(Object.values(s.ice).reduce((a,b)=>a+b,0)<=initialIce);
  }
- assert.ok(s.finished);assert.ok(s.finished.won,'every greedy run must be winnable');assert.ok(s.movesUsed>=E.MIN_MOVES&&s.movesUsed<=E.ROUND_MOVES);assert.equal(s.finished.won,s.score>=L.target);assert.ok(s.finished.won||s.moves===0);assert.equal(s.movesUsed+s.moves,L.moves);assert.equal(E.swap(s,0,1).ok,false);if(s.finished.won)wins++;total++;
+ assert.ok(s.finished);assert.ok(s.finished.won,'every greedy run must be winnable');assert.ok(s.movesUsed>=L.minMoves&&s.movesUsed<=E.ROUND_MOVES);assert.equal(s.finished.won,s.score>=L.target);assert.ok(s.finished.won||s.moves===0);assert.equal(s.movesUsed+s.moves,L.moves);assert.equal(E.swap(s,0,1).ok,false);if(s.finished.won)wins++;total++;
 }
 {
  const s=E.create(1,'bad'),before=E.clone(s);let invalid;
@@ -72,7 +72,7 @@ console.log('PASS crystal score: longer runs, intersections, answer bonuses, dup
  assert.equal(s.finished.won,true);assert.equal(s.wordPoints,60);
 }
 {
- for(const L of E.LEVELS){const steps=L.wordSteps;assert.equal(steps.length,L.words);assert.equal(steps.at(-1),20);assert.ok(steps.every((v,i)=>!i||v>steps[i-1]));}
+ for(const L of E.LEVELS){const steps=L.wordSteps;assert.equal(steps.length,L.words);assert.equal(steps.at(-1),L.minMoves);assert.ok(steps.every((v,i)=>!i||v>steps[i-1]));}
  for(let seed=0;seed<30;seed++){const s=E.create(3,'plain-'+seed);for(let n=0;n<10;n++){const r=E.swap(s,...E.findMove(s));assert.ok(r.ok);assert.ok(s.cells.every(p=>!p.special));assert.ok(r.steps.filter(x=>x.t==='clear').every(x=>x.cleared.length>=3));}}
 }
 console.log('PASS plain pieces, progressive questions, automatic bomb and rescue');
@@ -83,3 +83,6 @@ console.log('PASS plain pieces, progressive questions, automatic bomb and rescue
  assert.equal(s.moves,5);assert.equal(s.finished.stars,3);
 }
 console.log('PASS round pacing: 20–25 successful moves, no premature victory, progressive vocabulary checkpoints');
+
+for(const id of [10,13,15])for(let seed=0;seed<12;seed++){const s=E.create(id,'ice-'+seed);for(const [k,v] of Object.entries(s.ice)){const n=Number(k),neighbor=n+1,before=E.clone(s);assert.equal(v,4);assert.equal(E.swap(s,n,neighbor).reason,'frozen');assert.deepEqual(s,before);assert.equal(E.validSwap(s,n,neighbor),false);}const fixed=Object.fromEntries(Object.keys(s.ice).map(k=>[k,s.cells[k].id]));E.shuffle(s);for(const k of Object.keys(s.ice))assert.equal(s.cells[k].id,fixed[k]);while(!s.over){const before={...s.ice},ids=Object.fromEntries(Object.keys(before).map(k=>[k,s.cells[k].id]));const res=E.swap(s,...E.findMove(s));assert.ok(res.ok);for(const [k,v] of Object.entries(s.ice)){assert.equal(s.cells[k].id,ids[k]);assert.ok(v<=before[k]);}invariant(s);}} 
+console.log('PASS frozen pieces: no swapping, no gravity or shuffle movement, progressive thaw');

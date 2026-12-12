@@ -482,3 +482,54 @@ body[data-page="play"] #play.cq-expanded[data-cq-view="result"] .cq-result-prima
 @media(max-width:480px) and (min-height:501px){#play .cq-theme-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}#play .cq-theme-preview{max-width:105px}#play .cq-theme-panel{padding:12px}#play .cq-theme-card{padding:7px 5px}}
 @media(max-height:500px){#play .cq-theme-panel{padding:10px}#play .cq-theme-grid{grid-template-columns:repeat(3,minmax(0,1fr));gap:6px}#play .cq-theme-preview{max-width:88px}#play .cq-theme-card{padding:5px}#play .cq-theme-panel p{margin-bottom:5px}#play .cq-theme-card strong{font-size:12px}}
 @media(prefers-reduced-motion:reduce){#play .cq-theme-card{transition:none}}
+
+/* Crystal Magic: softer original faceted artwork, no effect on other themes.
+   Filter the image itself so the palette survives selection, drag and pop effects.
+   Violet is cooler and lighter; rose is warmer and softer. */
+#play[data-cq-theme="crystal"] .cq-simple[class*="cq-world-"] .cq-board{
+ background:#18233a88!important;
+ box-shadow:inset 0 0 0 1px #b1caff24!important;
+}
+#play[data-cq-theme="crystal"] .cq-simple .cq-gem:not(.pop):not(.dragging) .cq-gem-art{
+ filter:drop-shadow(0 2px 2px #07112470)!important;
+}
+#play[data-cq-theme="crystal"] .cq-simple .cq-gem.pop .cq-gem-art{
+ filter:brightness(1.13) drop-shadow(0 2px 2px #07112460)!important;
+}
+#play[data-cq-theme="crystal"] .cq-gem-art image,
+#play .cq-theme-card-crystal .cq-theme-preview img,
+#play[data-cq-theme="crystal"] .cq-unlocked-gem img{
+ --cq-gem-hue:0deg;--cq-gem-sat:.68;--cq-gem-light:1.10;
+ filter:hue-rotate(var(--cq-gem-hue)) saturate(var(--cq-gem-sat)) brightness(var(--cq-gem-light)) contrast(.94);
+}
+/* Blue sapphire — sky blue; violet — icy periwinkle; emerald — soft green. */
+#play[data-cq-theme="crystal"] .cq-gem.c0 .cq-gem-art image,
+#play .cq-theme-card-crystal .cq-theme-preview img:nth-child(1){
+ --cq-gem-hue:-7deg;--cq-gem-sat:.77;--cq-gem-light:1.12;
+}
+#play[data-cq-theme="crystal"] .cq-gem.c1 .cq-gem-art image,
+#play .cq-theme-card-crystal .cq-theme-preview img:nth-child(2){
+ --cq-gem-hue:-38deg;--cq-gem-sat:.53;--cq-gem-light:1.22;
+}
+#play[data-cq-theme="crystal"] .cq-gem.c2 .cq-gem-art image,
+#play .cq-theme-card-crystal .cq-theme-preview img:nth-child(3){
+ --cq-gem-hue:7deg;--cq-gem-sat:.65;--cq-gem-light:1.12;
+}
+/* Rose heart remains pink, with a warmer raspberry undertone. */
+#play[data-cq-theme="crystal"] .cq-gem.c3 .cq-gem-art image,
+#play .cq-theme-card-crystal .cq-theme-preview img:nth-child(4){
+ --cq-gem-hue:15deg;--cq-gem-sat:.62;--cq-gem-light:1.15;
+}
+#play[data-cq-theme="crystal"] .cq-gem.c4 .cq-gem-art image,
+#play .cq-theme-card-crystal .cq-theme-preview img:nth-child(5){
+ --cq-gem-sat:.72;--cq-gem-light:1.05;
+}
+#play[data-cq-theme="crystal"] .cq-gem.c5 .cq-gem-art image,
+#play .cq-theme-card-crystal .cq-theme-preview img:nth-child(6),
+#play[data-cq-theme="crystal"] .cq-unlocked-gem img[src$="/gem-5.png"]{
+ --cq-gem-hue:-8deg;--cq-gem-sat:.65;--cq-gem-light:1.10;
+}
+#play[data-cq-theme="crystal"] .cq-gem.c6 .cq-gem-art image,
+#play[data-cq-theme="crystal"] .cq-unlocked-gem img[src$="/gem-6.png"]{
+ --cq-gem-hue:13deg;--cq-gem-sat:.75;--cq-gem-light:1.10;
+}

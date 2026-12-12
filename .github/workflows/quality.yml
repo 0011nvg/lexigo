@@ -17,6 +17,7 @@ jobs:
       - run: node tests/materials.mjs
       - run: node tests/balanced-groups.mjs
       - run: node tests/retry-policy.mjs
+      - run: node tests/written-policy.mjs
       - run: node tests/attempt-history.mjs
       - run: node tests/inventory.mjs
       - run: node tests/word-builder.mjs

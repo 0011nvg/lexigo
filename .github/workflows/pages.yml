@@ -33,6 +33,7 @@ jobs:
           node tests/inventory.mjs
           node tests/balanced-groups.mjs
           node tests/retry-policy.mjs
+          node tests/written-policy.mjs
           node tests/attempt-history.mjs
           node tests/sql/core.mjs
       - name: Verify critical browser journeys and A4 output

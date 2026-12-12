@@ -8,11 +8,13 @@ const rows=H.rows(sessions);assert.equal(rows.length,4);assert.equal(rows[0].dat
 assert.deepEqual(H.summary(rows),{answered:3,correct:1,wrong:2,retries:1,accuracy:0});
 assert.equal(H.filter(rows,{word:'pear'}).length,1);assert.equal(H.filter(rows,{mode:'quiz'}).length,2);assert.equal(H.filter(rows,{from:'2026-11-09'}).length,0);assert.equal(H.filter(rows,{errors:true}).length,2);
 const state={mode:'boss',words:[{id:'a',en:'apple',ru:'яблоко'},{id:'b',en:'pear',ru:'груша'}]};let result;
-const window={isSingleWordEntry:()=>true,wordForm:s=>s};
+const window={isSingleWordEntry:()=>true,wordForm:s=>s,LexiWritten:require('../written-policy.js')};
 vm.runInNewContext(fs.readFileSync('local-game-adapter.js','utf8'),{window,console});
 const A=window.LexigoLocalGameAdapter.create({getState:()=>state,shuffle:a=>a.slice(),normalize:s=>s.trim().toLowerCase(),audioAvailable:()=>true,speak(){},record(){},renderQuestion(){},answerUI:(...args)=>result=args,textAnswerHints(){}});
 let q=A.question('audio',state.words[0]);assert.equal(q.model.prompt,null);assert.equal(q.model.autoplay,true);assert.equal(state.answerDetail,null);
 const input={value:'aplpe',focus(){}};q.actions.submit(input,{});assert.equal(result[1],false);assert.equal(state.answerDetail.answer,'aplpe');assert.equal(state.answerDetail.expected,'apple');assert.ok(Number.isFinite(Date.parse(state.answerDetail.answered_at)));
 q=A.question('quiz',state.words[0]);assert.equal(state.answerDetail,null);q.actions.answer('b');assert.equal(state.answerDetail.answer,'груша');assert.equal(state.answerDetail.expected,'яблоко');assert.equal(result[1],false);
 q=A.question('spell',state.words[0]);q.actions.submit({value:'x'.repeat(300)},{});assert.equal(state.answerDetail.answer.length,200);
+const long={id:'c',en:'go to school',ru:'ходить в школу'};state.words.push(long);q=A.question('spell',long);assert.equal(q.model.kind,'truefalse');assert.ok(q.model.choices.length===2);
+q=A.question('spell',{id:'d',en:'get up',ru:'вставать'});assert.equal(q.model.kind,'spell');
 console.log('PASS: historical gaps, first/retry accuracy, filters, audio and submitted-answer capture');

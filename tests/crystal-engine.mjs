@@ -27,9 +27,9 @@ for(const L of E.LEVELS)for(let seed=0;seed<20;seed++){
  const s=E.create(4,'plain');assert.equal(Object.keys(s.ice).length,0);const before={...s.ice};E.shuffle(s);invariant(s);assert.deepEqual(s.ice,before);
 }
 {
- const s=E.create(5,'shapes');s.cells.forEach((p,i)=>p.c=(i%7+Math.floor(i/7)*2)%5);for(const i of [0,8,16])s.cells[i].c=4;assert.equal(E.runs(s).length,0,'diagonals do not match');
+ const s=E.create(4,'shapes');s.cells.forEach((p,i)=>p.c=(i%7+Math.floor(i/7)*2)%4);for(const i of [0,8,16])s.cells[i].c=3;assert.equal(E.runs(s).length,0,'diagonals do not match');
  // A plus comprises two straight runs; it has no separate cross match or special bonus.
- s.cells.forEach((p,i)=>p.c=(i%7+Math.floor(i/7)*2)%5);for(const i of [17,23,24,25,31])s.cells[i].c=4;assert.deepEqual(E.runs(s).map(r=>r.dir).sort(),['h','v']);
+ s.cells.forEach((p,i)=>p.c=(i%7+Math.floor(i/7)*2)%4);for(const i of [17,23,24,25,31])s.cells[i].c=3;assert.deepEqual(E.runs(s).map(r=>r.dir).sort(),['h','v']);
 }
 {
  const s=E.create(2,'dead');s.cells.forEach((p,i)=>p.c=(i%7+Math.floor(i/7))%s.colors);assert.equal(E.findMove(s),null);assert.equal(E.runs(s).length,0);const m=s.moves,r=E.swap(s,0,1);assert.equal(r.reason,'reshuffled');assert.equal(s.moves,m);invariant(s);

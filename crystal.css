@@ -548,3 +548,10 @@ body[data-page="play"] #play.cq-expanded[data-cq-view="result"] .cq-result-prima
 #play:is([data-cq-theme="cats"],[data-cq-theme="space"],[data-cq-theme="sweets"]) .cq-simple .cq-gem:not(.pop):not(.dragging) .cq-gem-art{width:98%;height:98%;filter:none!important;image-rendering:auto}
 #play:is([data-cq-theme="cats"],[data-cq-theme="space"],[data-cq-theme="sweets"]) .cq-unlocked-gem img{filter:none!important}
 #play .cq-theme-card:is(.cq-theme-card-cats,.cq-theme-card-space,.cq-theme-card-sweets) .cq-theme-preview img{filter:none!important}
+
+/* Ocean Kingdom: original artwork on a calm, dark ocean scene. */
+#play[data-cq-theme="ocean"]{--cq-theme-accent:#a5d9ec;--cq-theme-scene:radial-gradient(ellipse at 50% 0%,#23628380 0%,transparent 60%);--cq-theme-night:linear-gradient(150deg,#123b53,#081a2b 62%,#091727)}
+#play[data-cq-theme="ocean"] .cq-simple[class*="cq-world-"] .cq-board{background:#102539e8!important;box-shadow:inset 0 0 0 1px #8acbdf77,0 8px 32px #0004!important}
+#play[data-cq-theme="ocean"] .cq-simple .cq-gem .cq-gem-art,#play[data-cq-theme="ocean"] .cq-simple .cq-gem.pop .cq-gem-art,#play[data-cq-theme="ocean"] .cq-simple .cq-gem.dragging .cq-gem-art,#play[data-cq-theme="ocean"] .cq-simple .cq-gem:not(.pop):not(.dragging) .cq-gem-art{width:98%;height:98%;filter:none!important;image-rendering:auto}
+#play[data-cq-theme="ocean"] .cq-unlocked-gem img,#play .cq-theme-card-ocean .cq-theme-preview img{filter:none!important}
+#play .cq-theme-card-ocean{background:linear-gradient(145deg,#20526b,#102739)}

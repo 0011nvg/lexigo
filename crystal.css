@@ -572,3 +572,48 @@ body[data-page="play"] #play.cq-expanded[data-cq-view="result"] .cq-result-prima
 #play .cq-certificate-seal span{color:#b77d1d;letter-spacing:2px}
 #play .cq-champion-award small{font-size:12px;color:#76572c}
 @media(max-height:500px){#play .cq-champion-award{padding:9px;gap:2px}#play .cq-certificate-medal{width:56px}}
+
+/* Illustrated theme scenes: the board stays dark and clear, the world is visible around it. */
+#play[data-cq-theme="crystal"]{--cq-theme-scene:linear-gradient(#07122655,#07122677),url("assets/crystal-themes/scenes/crystal.webp")}
+#play .cq-theme-card-crystal{background:linear-gradient(180deg,#07122620 0%,#07122638 42%,#071226c9 80%,#071226ee),url("assets/crystal-themes/scenes/crystal.webp") center/cover no-repeat}
+#play[data-cq-theme="christmas"]{--cq-theme-scene:linear-gradient(#07122655,#07122677),url("assets/crystal-themes/scenes/christmas.webp")}
+#play .cq-theme-card-christmas{background:linear-gradient(180deg,#07122620 0%,#07122638 42%,#071226c9 80%,#071226ee),url("assets/crystal-themes/scenes/christmas.webp") center/cover no-repeat}
+#play[data-cq-theme="cats"]{--cq-theme-scene:linear-gradient(#07122655,#07122677),url("assets/crystal-themes/scenes/cats.webp")}
+#play .cq-theme-card-cats{background:linear-gradient(180deg,#07122620 0%,#07122638 42%,#071226c9 80%,#071226ee),url("assets/crystal-themes/scenes/cats.webp") center/cover no-repeat}
+#play[data-cq-theme="space"]{--cq-theme-scene:linear-gradient(#07122655,#07122677),url("assets/crystal-themes/scenes/space.webp")}
+#play .cq-theme-card-space{background:linear-gradient(180deg,#07122620 0%,#07122638 42%,#071226c9 80%,#071226ee),url("assets/crystal-themes/scenes/space.webp") center/cover no-repeat}
+#play[data-cq-theme="sweets"]{--cq-theme-scene:linear-gradient(#07122655,#07122677),url("assets/crystal-themes/scenes/sweets.webp")}
+#play .cq-theme-card-sweets{background:linear-gradient(180deg,#07122620 0%,#07122638 42%,#071226c9 80%,#071226ee),url("assets/crystal-themes/scenes/sweets.webp") center/cover no-repeat}
+#play[data-cq-theme="ocean"]{--cq-theme-scene:linear-gradient(#07122655,#07122677),url("assets/crystal-themes/scenes/ocean.webp")}
+#play .cq-theme-card-ocean{background:linear-gradient(180deg,#07122620 0%,#07122638 42%,#071226c9 80%,#071226ee),url("assets/crystal-themes/scenes/ocean.webp") center/cover no-repeat}
+/* Theme scene contains two layers; give each layer its own background sizing. */
+body[data-page="play"] #play.cq-expanded[data-cq-theme]{background:var(--cq-theme-scene),var(--cq-theme-night)!important;background-position:center!important;background-size:cover!important;background-repeat:no-repeat!important}
+#play[data-cq-theme]:not(.cq-expanded) .cq-simple[class*="cq-world-"] .cq-stage{background:var(--cq-theme-scene),var(--cq-theme-night)!important;background-position:center!important;background-size:cover!important;background-repeat:no-repeat!important}
+#play[data-cq-theme] .cq-simple[class*="cq-world-"] .cq-board{background:#071225db!important}
+#play .cq-theme-panel{background:radial-gradient(ellipse at 70% 0%,#263e78,#101d39 65%);border-color:#869ee66b}
+#play .cq-theme-panel h2{color:#f4f7ff!important}
+#play .cq-theme-panel p{color:#c8d6f1!important}
+#play .cq-theme-card{padding:10px 6px;min-height:120px;align-content:center;border-radius:16px;text-shadow:0 2px 6px #030816}
+#play .cq-theme-card strong{color:#fff!important;font-size:clamp(12px,3vw,16px);font-weight:800}
+#play .cq-theme-card small{color:#e2e9fc!important;line-height:1.25}
+#play .cq-theme-card[aria-pressed="true"]{border-color:#ffe3a2;box-shadow:0 0 0 1px #fff0b6,0 0 13px #e6c57655}
+#play .cq-theme-check{color:#ffe8b0!important}
+#play .cq-theme-preview{max-width:122px}
+@media(min-width:481px) and (min-height:501px){#play .cq-theme-card{min-height:155px}#play .cq-theme-preview{max-width:140px}}
+@media(max-height:500px){#play .cq-theme-card{min-height:85px;padding:4px}#play .cq-theme-preview{max-width:76px}}
+/* Authentic Lexi from the home page presents the final crystal. */
+#play .cq-champion-award{width:min(100%,400px);max-width:400px;border:2px solid #e8c67a;box-shadow:inset 0 0 0 4px #d9b36b55,0 8px 24px #17234a35;background:radial-gradient(ellipse at 50% 46%,#3e427b,#18264e 75%);padding:17px 12px 15px;gap:8px;color:#fff4d8}
+#play .cq-champion-award::before{border-color:#efd18a80}
+#play .cq-champion-award .cq-certificate-kicker{color:#f6dfa3}
+#play .cq-champion-award strong{color:#ffe4a3;font-family:inherit;font-weight:850;font-size:clamp(23px,6vw,32px);text-shadow:0 2px 5px #090e27}
+#play .cq-champion-award p,#play .cq-champion-award small{color:#e4ebff!important}
+#play .cq-certificate-gift{position:relative;width:min(100%,280px);height:clamp(110px,35vw,176px);display:flex;align-items:center;justify-content:center;gap:0;isolation:isolate}
+#play .cq-certificate-lexi{width:63%;height:100%;object-fit:contain;filter:drop-shadow(0 5px 7px #080f2b80)}
+#play .cq-certificate-prize{position:relative;width:38%;height:75%;display:grid;place-items:center;align-content:center;gap:0;filter:drop-shadow(0 3px 4px #0b1536)}
+#play .cq-certificate-prize img{width:100%;max-height:90px;object-fit:contain;z-index:1}
+#play .cq-certificate-prize span{position:absolute;color:#ffe8a2;font-size:19px;top:3%;left:0}
+#play .cq-certificate-prize span:nth-of-type(2){left:auto;right:0;top:20%;font-size:13px}
+#play .cq-certificate-prize i{width:58%;height:13px;border-radius:5px 5px 8px 8px;background:linear-gradient(#fff0aa,#c38c29);border:1px solid #f4d18c;margin-top:-3px}
+#play .cq-certificate-seal{background:#162b56;border-color:#e5c27d;color:#fff5da}
+#play .cq-certificate-seal span{color:#f6ca63}
+@media(max-height:500px){#play .cq-certificate-gift{height:94px}#play .cq-champion-award{padding:10px;gap:4px}}

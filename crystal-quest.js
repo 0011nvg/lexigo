@@ -43,7 +43,7 @@ function persist(){try{localStorage.setItem(key(),JSON.stringify(data));}catch{}
 const reduced=()=>data.calm||matchMedia('(prefers-reduced-motion: reduce)').matches;
 const alive=g=>G===g&&game===g.game&&!g.dead;
 const open=id=>id===1||data.levels[id-1]?.won===true;
-function begin(game){end();load();sprite();G={game,st:null,busy:false,sel:null,focus:0,revision:0};startLevel(E.LEVELS.find(L=>open(L.id)&&!data.levels[L.id]?.won)?.id||E.LEVELS.length);}
+function begin(game){end();load();sprite();G={game,st:null,busy:false,sel:null,focus:0,revision:0};startLevel(1);}
 // Keep the entire game (including word dialogs) inside the fullscreen root.
 let nativeExpanded=false,fullscreenWanted=false,fullscreenEpoch=0;
 function expanded(){return !!$('play')?.classList.contains('cq-expanded');}
@@ -59,14 +59,14 @@ function end(){if(G){G.dead=true;G=null;}if(fullscreenWanted||expanded()||docume
 function heading(text){$('gameTitle').textContent=text;$('timer').textContent='';}
 function showMap(){
  if(!G)return;if(G.st&&G.answers?.length&&!G.attemptSaved){saveLearningAttempt(G.game,false);G.attemptSaved=true;}G.revision++;G.st=null;G.busy=false;heading('💎 Кристалл');$('counter').textContent='Пять миров · '+E.LEVELS.length+' уровней';$('bar').style.width='0%';
- const map=el('section','cq-map');map.innerHTML='<div class="cq-map-head"><img class="cq-map-lexi" src="assets/lexi-head.webp" alt=""><div><h2>Собери три в ряд</h2><p>Меняй соседние кристаллы местами. Ряд из трёх и более одинаковых по горизонтали или вертикали взрывается: за 3 кристалла — 30 очков, за 4 — 60, за 5 — 100, за 6 — 150, за 7 — 210. Каждый правильный ответ по английскому добавляет 20 очков. Набери цель за 25 ходов. Раунд продолжается минимум 20 удачных ходов. Лекси предложит 6, 8 или 10 заданий по английскому. Вспоминай перевод и пиши слова самостоятельно каждые 2–4 успешных хода. На уровнях 5 и 10 открываются новые фигурки.</p></div></div>';
+ const map=el('section','cq-map');map.innerHTML='<div class="cq-map-head"><img class="cq-map-lexi" src="assets/lexi-head.webp" alt=""><div><h2>Собери три в ряд</h2><p>Меняй соседние кристаллы местами. Ряд из трёх и более одинаковых по горизонтали или вертикали взрывается: за 3 кристалла — 30 очков, за 4 — 60, за 5 — 100, за 6 — 150, за 7 — 210. Каждый правильный ответ по английскому добавляет 20 очков. Набери цель за 16 ходов. В зависимости от уровня нужно сделать минимум 10–13 удачных ходов. Лекси предложит 6–8 заданий по английскому. Вспоминай перевод и пиши слова самостоятельно. На уровнях 5 и 10 открываются новые фигурки.</p></div></div>';
  const rules=el('p','cq-rules','Без ряда кристаллы возвращаются обратно, ход сохраняется. Новые кристаллы падают сверху; новые ряды взрываются автоматически. Диагонали не считаются. Чем длиннее ряд, тем больше очков. Все правильные ответы на уровне дают автоматическую бонусную бомбу. Цепные реакции умножают очки до ×3.');map.append(rules);
  const list=el('div','cq-levels');let group;
  for(const L of E.LEVELS){if(L.stage===1){const W=E.WORLDS[L.world-1];group=el('section','cq-world-group cq-world-'+W.theme);const summary=el('h3','cq-world-heading',W.icon+' '+W.name+' · '+E.LEVELS.filter(x=>x.world===W.id&&data.levels[x.id]?.won).length+'/'+E.LEVELS.filter(x=>x.world===W.id).length);group.append(summary);list.append(group);}const unlocked=open(L.id),r=data.levels[L.id];const b=btn('', 'cq-level'+(unlocked?'':' locked'),()=>{if(unlocked)startLevel(L.id);});b.dataset.level=L.id;b.disabled=!unlocked;b.setAttribute('aria-label','Уровень '+L.id+'. '+L.name+(unlocked?'':'. Сначала пройди предыдущий уровень'));
   const text=el('span','cq-level-txt');text.append(el('strong',null,L.id+' из '+E.LEVELS.length+' · '+L.name),el('small',null,L.target+' очков · '+L.moves+' '+moveWord(L.moves)+' · '+L.words+' заданий · '+L.colors+' видов'+(L.ice.length?' · ❄ '+L.ice.length:'' )));
   if(L.id===5||L.id===10)text.append(el('small','cq-unlock-note','Новая фигурка: '+THEMES[currentTheme()].names[L.colors-1]));b.append(el('span','cq-num',unlocked?L.id:'🔒'),text,el('span','cq-stars',r?.won?'★'.repeat(r.stars||1):'☆'));group.append(b);
  }
- map.append(btn('↻ Начать с первого уровня','btn good',()=>startLevel(1)),themeButton(),fullscreenButton(),list,el('p','muted tiny','Пройденные уровни и рекорды сохраняются на этом устройстве. При каждом новом прохождении поле меняется.'));
+ map.append(btn('↻ Начать с первого уровня','btn good',()=>startLevel(1)),themeButton(),fullscreenButton(),list,el('p','muted tiny','Новая игра начинается с первого уровня. Пройденные уровни и рекорды сохраняются на этом устройстве; к ним можно вернуться через карту уровней. При каждом новом прохождении поле меняется.'));
  mountCrystal('map',map);map.querySelector('h2').tabIndex=-1;map.querySelector('h2').focus({preventScroll:true});
 }
 function startLevel(id){

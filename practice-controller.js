@@ -158,10 +158,11 @@ document.addEventListener('keydown',e=>{if(e.key==='Escape'&&document.querySelec
  * wider than the whole board needs a smaller font. Every row still expands to fill. */
 function fitPairBoard(grid){
  if(!grid.isConnected||!grid.clientWidth)return;
- const cards=[...grid.querySelectorAll('.pair')],width=grid.clientWidth,gap=parseFloat(getComputedStyle(grid).columnGap)||10;
+ const cards=[...grid.querySelectorAll('.pair')],gridStyle=getComputedStyle(grid),width=grid.clientWidth-(parseFloat(gridStyle.paddingLeft)||0)-(parseFloat(gridStyle.paddingRight)||0),gap=parseFloat(gridStyle.columnGap)||10;
  const bubbles=grid.closest('.pair-arena')?.dataset.mode==='bubbles';
  const columns=Math.min(cards.length,bubbles?(width>=720?6:width>=500?4:3):(width>=720?4:width>=500?3:2));
- const base=bubbles?Math.max(76,Math.min(126,Math.floor((width-gap*(columns-1))/columns))):Math.floor((width-gap*(columns-1))/columns);
+ const base=bubbles?Math.max(68,Math.min(112,Math.floor((width-gap*(columns-1))/columns))):Math.floor((width-gap*(columns-1))/columns);
+ grid.style.setProperty('--bubble-size',base+'px');
  for(const card of cards){const label=card.querySelector('.pair-label');if(label)label.style.fontSize='';}
  const measured=cards.map(card=>{const label=card.querySelector('.pair-label'),cs=getComputedStyle(card);const inset=(parseFloat(cs.paddingLeft)||0)+(parseFloat(cs.paddingRight)||0)+(parseFloat(cs.borderLeftWidth)||0)+(parseFloat(cs.borderRightWidth)||0);return {card,label,inset,need:label?Math.ceil(label.getBoundingClientRect().width)+inset+3:base}});
  for(const item of measured)item.card.style.setProperty('--pair-width',Math.min(width,Math.max(base,item.need))+'px');

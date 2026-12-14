@@ -174,3 +174,6 @@ body[data-page="play"] #play .pair-arena .pair-grid .pair{white-space:nowrap!imp
 #play .pair-arena.pair-expanded[data-mode="bubbles"] .pair-grid .pair{min-height:clamp(84px,11dvh,118px)!important;font-size:clamp(16px,1.8vw,20px)!important}
 @media(max-width:600px){#play .pair-arena{padding:9px;gap:9px}#play .pair-style-picker{max-width:290px}#play .pair-style-option{min-height:34px;font-size:13px}#play .pair-arena .pair-hud{padding:6px 8px!important}#play .pair-arena[data-mode="bubbles"] .pair-grid{--pair-gap:12px;padding:5px 0}#play .pair-arena[data-mode="bubbles"] .pair-grid .pair,#play .pair-arena.pair-expanded[data-mode="bubbles"] .pair-grid .pair{min-height:76px!important;padding:8px 10px!important;font-size:clamp(13px,3.8vw,16px)!important}}
 @media(prefers-reduced-motion:reduce){#play .pair-arena[data-mode="bubbles"] .pair-grid .pair,#play .pair-arena[data-mode="magic"] .pair-grid .pair{animation:none!important;translate:none!important}}
+
+/* Short words sit in true circles; longer expressions use an oval with the same height. */
+#play .pair-arena[data-mode="bubbles"] .pair-grid .pair,#play .pair-arena.pair-expanded[data-mode="bubbles"] .pair-grid .pair{height:var(--bubble-size,88px)!important;min-height:var(--bubble-size,88px)!important;max-height:none;align-self:center}

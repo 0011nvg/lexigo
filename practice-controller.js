@@ -154,6 +154,28 @@ function pairFullscreenButton(arena){
 }
 document.addEventListener('fullscreenchange',()=>{const arena=document.querySelector('#play .pair-arena.pair-expanded');if(!arena)return;if(document.fullscreenElement===arena){arena.dataset.nativeFullscreen='1'}else if(arena.dataset.nativeFullscreen){delete arena.dataset.nativeFullscreen;closePairFullscreen()}});
 document.addEventListener('keydown',e=>{if(e.key==='Escape'&&document.querySelector('#play .pair-arena.pair-expanded')&&!document.fullscreenElement){e.preventDefault();closePairFullscreen()}});
+/* Measure actual rendered word widths. Longer labels get wider cards; only a phrase
+ * wider than the whole board needs a smaller font. Every row still expands to fill. */
+function fitPairBoard(grid){
+ if(!grid.isConnected||!grid.clientWidth)return;
+ const cards=[...grid.querySelectorAll('.pair')],width=grid.clientWidth,gap=parseFloat(getComputedStyle(grid).columnGap)||10;
+ const columns=Math.min(cards.length,width>=720?4:width>=500?3:2);
+ const base=Math.floor((width-gap*(columns-1))/columns);
+ for(const card of cards){const label=card.querySelector('.pair-label');if(label)label.style.fontSize='';}
+ const measured=cards.map(card=>{const label=card.querySelector('.pair-label'),cs=getComputedStyle(card);const inset=(parseFloat(cs.paddingLeft)||0)+(parseFloat(cs.paddingRight)||0)+(parseFloat(cs.borderLeftWidth)||0)+(parseFloat(cs.borderRightWidth)||0);return {card,label,inset,need:label?Math.ceil(label.getBoundingClientRect().width)+inset+3:base}});
+ for(const item of measured)item.card.style.setProperty('--pair-width',Math.min(width,Math.max(base,item.need))+'px');
+ for(const {card,label} of measured){if(!label)continue;const cs=getComputedStyle(card),available=card.clientWidth-(parseFloat(cs.paddingLeft)||0)-(parseFloat(cs.paddingRight)||0)-2;const actual=label.getBoundingClientRect().width;if(actual>available&&available>0){const size=parseFloat(getComputedStyle(label).fontSize);label.style.fontSize=Math.max(1,Math.floor(size*available/actual*10)/10)+'px';}}
+}
+function watchPairBoard(grid,arena){
+ let frame=0,lastWidth=-1,lastFont='';
+ const refresh=()=>{if(!grid.isConnected)return;const width=grid.clientWidth,font=grid.querySelector('.pair')?getComputedStyle(grid.querySelector('.pair')).fontSize:'';if(width===lastWidth&&font===lastFont)return;lastWidth=width;lastFont=font;fitPairBoard(grid)};
+ const schedule=()=>{cancelAnimationFrame(frame);frame=requestAnimationFrame(refresh)};
+ const observer=typeof ResizeObserver==='function'?new ResizeObserver(schedule):null;observer?.observe(grid);
+ window.addEventListener('resize',schedule);document.fonts?.ready.then(()=>{lastWidth=-1;schedule()});
+ const mutation=new MutationObserver(()=>{if(!grid.isConnected){observer?.disconnect();mutation.disconnect();window.removeEventListener('resize',schedule);cancelAnimationFrame(frame)}else if(arena.hidden){observer?.disconnect();mutation.disconnect();window.removeEventListener('resize',schedule);cancelAnimationFrame(frame)}else schedule()});
+ mutation.observe($('play'),{childList:true,subtree:true});mutation.observe(arena,{attributes:true,attributeFilter:['class','hidden']});
+ refresh();
+}
 function renderPairs(){
  const current=game,w=current.words,p=$('play');
  clearInterval(current.pairClock);current.pairEngine?.dispose();clearInterval(tick);tick=null;
@@ -192,7 +214,8 @@ function renderPairs(){
   }
   return {correct,complete:current.matched===w.length};
  }});
- for(const tile of items){const button=current.pairEngine.buttons.get(tile.id+':'+tile.side);button.dataset.side=tile.side}
+ for(const tile of items){const button=current.pairEngine.buttons.get(tile.id+':'+tile.side);button.dataset.side=tile.side;button.replaceChildren(pairElement('span','pair-label',tile.text))}
+ watchPairBoard(grid,arena);
  renderPairLeaderboard(p,pairScores().filter(scoreFilter));p.querySelector('.pair-leaderboard').hidden=true;
 }
 const localGameAdapter=LexigoLocalGameAdapter.create({getState:()=>game,shuffle,normalize,audioAvailable,speak,record,renderQuestion,answerUI,textAnswerHints});

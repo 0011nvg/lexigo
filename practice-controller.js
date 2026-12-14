@@ -185,8 +185,8 @@ function floatPairBubbles(grid){
   const diameter=Math.round(Math.min(maxDiameter,Math.max(base,fullWidth+26)));
   card.style.setProperty('--bubble-diameter',diameter+'px');
   if(x+diameter>W-edge+.1&&x>edge){x=edge;y+=rowHeight+gap;rowHeight=0}
-  const angle=(i*2.399963+Math.random()*.7),speed=22+(i%5)*4;
-  bodies.push({card,r:diameter/2,x:x+diameter/2,y:y+diameter/2,vx:Math.cos(angle)*speed,vy:Math.sin(angle)*speed,speed,held:false});
+  const angle=(i*2.399963+Math.random()*.7),speed=(narrow?53:64)+(i%5)*6;
+  bodies.push({card,r:diameter/2,x:x+diameter/2,y:y+diameter/2,vx:Math.cos(angle)*speed,vy:Math.sin(angle)*speed,speed,held:false,goal:null,goalUntil:0});
   x+=diameter+gap;rowHeight=Math.max(rowHeight,diameter);
   const available=diameter-22,actual=label.getBoundingClientRect().width;
   if(actual>available){const size=parseFloat(getComputedStyle(label).fontSize);label.style.fontSize=Math.max(1,Math.floor(size*available/actual*10)/10)+'px'}
@@ -194,14 +194,21 @@ function floatPairBubbles(grid){
  const packed=y+rowHeight+edge;
  const arena=grid.closest('.pair-arena');
  const remaining=arena?.classList.contains('pair-expanded')?arena.clientHeight-(grid.getBoundingClientRect().top-arena.getBoundingClientRect().top)-12:0;
- const H=Math.ceil(Math.max(packed+Math.max(28,base*.42),remaining,Math.min(narrow?410:500,base*2.8)));
+ const bubbleArea=bodies.reduce((sum,b)=>sum+Math.PI*b.r*b.r,0);
+ const H=Math.ceil(Math.max(packed+Math.max(38,base*.65),remaining,bubbleArea/(W*.49),Math.min(narrow?430:510,base*3.4)));
  grid.style.height=H+'px';
  const motion=matchMedia('(prefers-reduced-motion: reduce)');
- const hover=matchMedia('(hover: hover) and (pointer: fine)');
- const frozen=b=>b.held||b.card.disabled||b.card.classList.contains('selected')||b.card.matches(':focus-visible')||(hover.matches&&b.card.matches(':hover'));
+ const frozen=b=>b.held||b.card.disabled||b.card.classList.contains('selected')||b.card.matches(':focus-visible');
  const clamp=b=>{const left=b.r+edge,right=W-b.r-edge,top=b.r+edge,bottom=H-b.r-edge;
   if(b.x<left){b.x=left;b.vx=Math.abs(b.vx)}else if(b.x>right){b.x=right;b.vx=-Math.abs(b.vx)}
   if(b.y<top){b.y=top;b.vy=Math.abs(b.vy)}else if(b.y>bottom){b.y=bottom;b.vy=-Math.abs(b.vy)}
+ };
+ // Choose distant destinations in the opposite half of the field, not a local orbit.
+ const chooseGoal=(b,now)=>{
+  const left=b.r+edge,right=W-b.r-edge,top=b.r+edge,bottom=H-b.r-edge;
+  let best=null,dist=-1;
+  for(let i=0;i<8;i++){const gx=left+Math.random()*(right-left),gy=top+Math.random()*(bottom-top),d=Math.hypot(gx-b.x,gy-b.y);if(d>dist){best={x:gx,y:gy};dist=d}}
+  b.goal=best;b.goalUntil=now+Math.max(3500,dist/b.speed*1800);
  };
  const draw=()=>{for(const b of bodies){b.card.style.left=(b.x-b.r).toFixed(2)+'px';b.card.style.top=(b.y-b.r).toFixed(2)+'px'}};
  const hit=e=>bodies.find(b=>b.card===e.target.closest?.('.pair'));
@@ -213,7 +220,15 @@ function floatPairBubbles(grid){
   if(dead||!grid.isConnected||arena.hidden||arena.dataset.mode!=='bubbles'||motion.matches){last=0;frame=0;return}
   const dt=last?Math.min(.04,(now-last)/1000):0;last=now;
   const fixed=bodies.map(frozen);
-  for(let i=0;i<bodies.length;i++){const b=bodies[i];if(fixed[i])continue;b.x+=b.vx*dt;b.y+=b.vy*dt;clamp(b)}
+  for(let i=0;i<bodies.length;i++){
+   const b=bodies[i];if(fixed[i])continue;
+   if(!b.goal||Math.hypot(b.goal.x-b.x,b.goal.y-b.y)<Math.max(24,b.r*.6)||now>b.goalUntil)chooseGoal(b,now);
+   const dx=b.goal.x-b.x,dy=b.goal.y-b.y,d=Math.hypot(dx,dy)||1;
+   // Gradual steering preserves momentum after collisions and sends the bubble across the board.
+   const turn=Math.min(.09,dt*.65);
+   b.vx+=(dx/d*b.speed-b.vx)*turn;b.vy+=(dy/d*b.speed-b.vy)*turn;
+   b.x+=b.vx*dt;b.y+=b.vy*dt;clamp(b);
+  }
   for(let pass=0;pass<3;pass++)for(let i=0;i<bodies.length;i++)for(let j=i+1;j<bodies.length;j++){
    const a=bodies[i],b=bodies[j];if(fixed[i]&&fixed[j])continue;
    let dx=b.x-a.x,dy=b.y-a.y,d=Math.hypot(dx,dy);const min=a.r+b.r+3;if(d>=min)continue;

@@ -89,7 +89,16 @@ async function run(viewport){
  assert.equal(await page.locator('.pair-grid .pair[data-side="ru"]').count(),4);
  assert.equal(await page.locator('.pair-grid .pair.matched:disabled').count(),2);
  const tileShape=await page.locator('.pair-grid .pair').first().evaluate(e=>{const r=e.getBoundingClientRect();return r.width/r.height});
- assert.ok(tileShape>=0.6&&tileShape<=1.5,'Clean Match tiles remain approximately square: '+tileShape);
+ assert.ok(tileShape>=1.15,'Clean Match tiles are rectangular: '+tileShape);
+ assert.equal(await page.locator('.pair-grid .pair.matched').first().evaluate(e=>getComputedStyle(e,'::after').content),'""','Success uses shine, not a check mark');
+ const filled=await page.locator('.pair-grid').evaluate(grid=>{const box=grid.getBoundingClientRect(),rows=new Map();for(const e of grid.querySelectorAll('.pair')){const r=e.getBoundingClientRect(),y=Math.round(r.top);const a=rows.get(y)||[];a.push(r);rows.set(y,a)}return [...rows.values()].every(row=>Math.abs(row[0].left-box.left)<2&&Math.abs(row.at(-1).right-box.right)<2)});
+ assert.ok(filled,'Each row fills the board');
+ await page.evaluate(()=>{Object.defineProperty(document.querySelector('.pair-arena'),'requestFullscreen',{value:undefined,configurable:true})});
+ await page.locator('.pair-fullscreen').click();
+ assert.equal(await page.locator('.pair-arena.pair-expanded').count(),1);
+ assert.equal(await page.evaluate(()=>game.matched),1,'Fullscreen preserves matched cards');
+ await page.locator('.pair-fullscreen').click();
+ assert.equal(await page.locator('.pair-arena.pair-expanded').count(),0);
  assert.equal(await page.locator('.pair-grid .pair').count(),8);
  assert.equal(await page.locator('[data-pair-mode]').count(),0);
  assert.equal(await page.locator('.pair-leaderboard').isVisible(),false);

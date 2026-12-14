@@ -92,8 +92,9 @@
 
 
 
-/* Clean Match: one neutral, compact board with near-square tiles. */
-#play .pair-arena{display:grid;gap:12px;padding:12px 14px 15px;border:1px solid #e1e6ef;border-radius:20px;background:#f8fafc;color:#26344c;min-width:0;width:100%;max-width:790px;margin-inline:auto;box-shadow:0 3px 14px #26344c08}
+
+/* Clean Match: wide word tiles, filled rows, synchronized success glow. */
+#play .pair-arena{display:grid;gap:12px;padding:14px 16px 18px;border:1px solid #e1e6ef;border-radius:20px;background:#f8fafc;color:#26344c;min-width:0;width:100%;max-width:860px;margin-inline:auto;box-shadow:0 3px 14px #26344c08;box-sizing:border-box}
 #play .pair-arena[hidden],#play .pair-leaderboard[hidden]{display:none!important}
 body[data-page="play"] #game:has(.pair-arena:not([hidden]))>#counter,body[data-page="play"] #game:has(.pair-arena:not([hidden]))>.progress,body[data-page="play"] #game:has(.pair-arena:not([hidden]))>.progress-note,body[data-page="play"] #game:has(.pair-arena:not([hidden])) #lexiCoach{display:none!important}
 #play .pair-arena .pair-hud{display:grid;grid-template-columns:1fr minmax(0,1.3fr) 1fr;gap:8px;align-items:center;margin:0!important;padding:4px 8px!important;background:transparent;border:0;border-radius:0;min-height:44px}
@@ -107,24 +108,33 @@ body[data-page="play"] #game:has(.pair-arena:not([hidden]))>#counter,body[data-p
 #play .pair-cheer{font-size:clamp(11px,1.5vw,14px);font-weight:700;line-height:1.2;text-align:center;color:#64748b;overflow-wrap:anywhere}
 #play .pair-cheer-win{color:#287453}#play .pair-cheer-miss{color:#a24555}
 #play .pair-lexi-happy{animation:pairLexiHop .26s ease}
-#play .pair-progress-row{display:flex;gap:12px;align-items:center;padding:0 2px}
-#play .pair-progress-track{height:6px;border-radius:99px;background:#e2e8f0;flex:1;overflow:hidden}
+#play .pair-progress-row{display:flex;gap:10px;align-items:center;padding:0 2px}
+#play .pair-progress-track{height:6px;border-radius:99px;background:#e2e8f0;flex:1;overflow:hidden;min-width:24px}
 #play .pair-progress-track i{height:100%;display:block;width:0;border-radius:99px;background:#49ab87;transition:width .18s ease}
 #play .pair-personal-best{color:#64748b;font-size:12px;font-weight:600;white-space:nowrap}
-body[data-page="play"] #play .pair-arena .pair-grid{position:relative;display:grid;grid-template-columns:repeat(var(--pair-columns,6),minmax(0,1fr))!important;grid-auto-rows:1fr;gap:10px!important;align-content:start;align-items:stretch;width:100%;max-width:calc(var(--pair-columns,6) * 112px + (var(--pair-columns,6) - 1) * 10px);margin:2px auto 0!important}
-body[data-page="play"] #play .pair-arena .pair-grid .pair{position:relative;display:grid;place-items:center;min-width:0;width:100%;aspect-ratio:1.12;min-height:76px!important;height:auto;padding:10px 9px!important;border-radius:13px;border:1px solid #d6deea;background:#fff;box-shadow:0 3px 0 #e1e6ee,0 4px 7px #26344c05;color:#25344c;font-size:clamp(13px,1.6vw,16px)!important;font-weight:700;line-height:1.25!important;text-align:center;overflow-wrap:anywhere;word-break:normal;transition:background .12s,border-color .12s,box-shadow .12s,transform .12s;touch-action:manipulation}
-body[data-page="play"] #play .pair-arena .pair-grid .pair[data-side="ru"]{background:#fcfdff;border-color:#d6deea}
-body[data-page="play"] #play .pair-arena .pair-grid .pair:hover:not(:disabled):not(.selected){border-color:#9cacc6;background:#f7faff;transform:translateY(-1px)}
-body[data-page="play"] #play .pair-arena .pair-grid .pair:active:not(:disabled){transform:translateY(2px);box-shadow:0 1px 0 #dce3ed}
-body[data-page="play"] #play .pair-arena .pair-grid .pair.selected{border-color:#6681ca;background:#eaf1ff;box-shadow:0 0 0 2px #b3c5f3,0 3px 0 #c6d4f0;color:#294587;transform:translateY(-1px);z-index:2}
-body[data-page="play"] #play .pair-arena .pair-grid .pair:focus-visible{outline:3px solid #6681ca;outline-offset:3px}
-body[data-page="play"] #play .pair-arena .pair-grid .pair.matched{pointer-events:none;opacity:1;transform:none;box-shadow:0 2px 0 #dcebe3;background:#eaf6ef;border-color:#b9ddc9;color:#3f715b;animation:pairMatchPop .24s ease both}
-#play .pair-arena .pair.matched::after{content:'✓';position:absolute;right:5px;top:3px;color:#31835b;font-size:12px;font-weight:900;line-height:1}
-body[data-page="play"] #play .pair-arena .pair-grid .pair.pair-error{border-color:#dba2ac;background:#fdf0f2;box-shadow:0 2px 0 #edced5;color:#8e4056;animation:pairShake .22s ease}
-@keyframes pairMatchPop{0%{box-shadow:0 0 0 2px #a4d5b9}100%{box-shadow:0 2px 0 #dcebe3}}
+#play .pair-fullscreen{display:inline-flex;align-items:center;justify-content:center;gap:5px;flex:none;min-height:36px;padding:6px 10px;border:1px solid #d6deea;border-radius:10px;background:white;color:#435879;font-size:12px;font-weight:700;cursor:pointer}
+#play .pair-fullscreen:hover{border-color:#9cacc6;background:#f1f5fb}
+#play .pair-fullscreen:focus-visible{outline:2px solid #6681ca;outline-offset:2px}
+#play .pair-arena .pair-grid{--pair-gap:10px;--cols:var(--pair-columns,6);position:relative;display:flex!important;flex-wrap:wrap;gap:var(--pair-gap)!important;align-items:stretch;width:100%;max-width:none;margin:0!important}
+#play .pair-arena .pair-grid .pair{position:relative;display:grid;place-items:center;flex:1 1 calc((100% - (var(--cols) - 1) * var(--pair-gap)) / var(--cols));min-width:0;width:auto;max-width:none;aspect-ratio:auto;min-height:64px!important;height:auto;padding:10px 12px!important;border-radius:12px;border:1px solid #d6deea;background:linear-gradient(180deg,#fff,#fbfcfe);box-shadow:0 3px 0 #e1e6ee,0 4px 7px #26344c05;color:#25344c;font-size:clamp(14px,1.55vw,17px)!important;font-weight:700;line-height:1.28!important;text-align:center;overflow-wrap:anywhere;word-break:normal;box-sizing:border-box;overflow:hidden;transition:background .12s,border-color .12s,box-shadow .12s,transform .12s;touch-action:manipulation}
+#play .pair-arena .pair-grid .pair[data-side="ru"]{background:linear-gradient(180deg,#fff,#f8f9fc);border-color:#d6deea}
+#play .pair-arena .pair-grid .pair:hover:not(:disabled):not(.selected){border-color:#9cacc6;background:#f7faff;transform:translateY(-1px)}
+#play .pair-arena .pair-grid .pair:active:not(:disabled){transform:translateY(2px);box-shadow:0 1px 0 #dce3ed}
+#play .pair-arena .pair-grid .pair.selected{border-color:#6681ca;background:#eaf1ff;box-shadow:0 0 0 2px #b3c5f3,0 3px 0 #c6d4f0;color:#294587;transform:translateY(-1px);z-index:2}
+#play .pair-arena .pair-grid .pair:focus-visible{outline:3px solid #6681ca;outline-offset:3px}
+#play .pair-arena .pair-grid .pair.matched{pointer-events:none;opacity:1;transform:none;box-shadow:0 2px 0 #a6d9c0,inset 0 1px 0 #eafff3;background:linear-gradient(155deg,#d9f9e8,#b8edd4);border-color:#79cba4;color:#205d46;animation:pairMatchGlow .62s ease both}
+#play .pair-arena .pair-grid .pair.matched::after{content:'';position:absolute;inset:0;pointer-events:none;background:linear-gradient(115deg,transparent 25%,#ffffffb0 48%,transparent 70%);transform:translateX(-120%);animation:pairMirror .62s ease-out both}
+#play .pair-arena .pair-grid .pair.pair-error{border-color:#dba2ac;background:#fdf0f2;box-shadow:0 2px 0 #edced5;color:#8e4056;animation:pairShake .22s ease}
+@keyframes pairMatchGlow{0%{box-shadow:0 0 0 2px #9ae5bf,0 0 18px #98e9bd}40%{background:#e2fff0;box-shadow:0 0 0 3px #a5e9c7,0 0 22px #98e9bd}100%{box-shadow:0 2px 0 #a6d9c0,inset 0 1px 0 #eafff3}}
+@keyframes pairMirror{0%{transform:translateX(-120%);opacity:0}20%{opacity:1}100%{transform:translateX(120%);opacity:0}}
 @keyframes pairLexiHop{0%,100%{transform:translateY(0)}45%{transform:translateY(-3px)}}
-@media(min-width:601px) and (max-width:760px){body[data-page="play"] #play .pair-arena .pair-grid{grid-template-columns:repeat(4,minmax(0,1fr))!important;max-width:478px}}
-@media(min-width:761px) and (max-height:680px){body[data-page="play"] #play .pair-arena .pair-grid{max-width:calc(var(--pair-columns,6) * 96px + (var(--pair-columns,6) - 1) * 10px)}#play .pair-arena{gap:9px;padding-block:9px}}
-@media(max-width:600px){#play .pair-arena{padding:9px;gap:9px;border-radius:15px}body[data-page="play"] #play .pair-arena .pair-grid{grid-template-columns:repeat(3,minmax(0,1fr))!important;gap:7px!important;max-width:365px}body[data-page="play"] #play .pair-arena .pair-grid .pair{aspect-ratio:1.07;min-height:74px!important;padding:9px 5px!important;font-size:clamp(12px,3.3vw,15px)!important;border-radius:10px}#play .pair-lexi{width:27px;height:27px}#play .pair-arena .pair-hud{padding:3px!important}#play .pair-progress-row{gap:7px}#play .pair-personal-best{font-size:11px}}
-@media(max-width:350px){body[data-page="play"] #play .pair-arena .pair-grid{grid-template-columns:repeat(2,minmax(0,1fr))!important;max-width:260px}}
-@media(prefers-reduced-motion:reduce){#play .pair-arena *{animation:none!important;transition:none!important}}
+@media(min-width:601px) and (max-width:760px){#play .pair-arena .pair-grid{--cols:4}}
+@media(max-width:600px){#play .pair-arena{padding:9px;gap:9px;border-radius:15px}#play .pair-arena .pair-grid{--cols:2;--pair-gap:7px}#play .pair-arena .pair-grid .pair{min-height:48px!important;padding:8px 7px!important;font-size:clamp(13px,3.8vw,16px)!important;border-radius:10px}#play .pair-lexi{width:27px;height:27px}#play .pair-arena .pair-hud{padding:3px!important}#play .pair-progress-row{gap:7px}#play .pair-personal-best{font-size:11px}#play .pair-fullscreen{min-height:32px;padding:5px 7px;font-size:11px}}
+/* Native fullscreen where supported, a viewport-filling fallback on iOS. */
+#play .pair-arena.pair-expanded{position:fixed;inset:0;z-index:2147482000;width:100%;height:100%;height:100dvh;max-width:none;margin:0;padding:max(14px,env(safe-area-inset-top)) max(16px,env(safe-area-inset-right)) max(18px,env(safe-area-inset-bottom)) max(16px,env(safe-area-inset-left));border:0;border-radius:0;display:flex;flex-direction:column;justify-content:flex-start;align-items:stretch;overflow:auto;overscroll-behavior:contain;background:#f8fafc;color:#26344c;box-sizing:border-box}
+#play .pair-arena.pair-expanded .pair-hud,#play .pair-arena.pair-expanded .pair-progress-row{width:100%;max-width:1120px;align-self:center;flex:none}
+#play .pair-arena.pair-expanded .pair-grid{width:100%;max-width:1120px;align-self:center;flex:none;margin-block:auto!important}
+#play .pair-arena.pair-expanded .pair-grid .pair{min-height:clamp(66px,12dvh,100px)!important;font-size:clamp(16px,2vw,22px)!important}
+html:has(#play .pair-arena.pair-expanded:not([hidden])){overflow:hidden}
+@media(max-width:600px){#play .pair-arena.pair-expanded{padding:max(9px,env(safe-area-inset-top)) max(9px,env(safe-area-inset-right)) max(12px,env(safe-area-inset-bottom)) max(9px,env(safe-area-inset-left));gap:8px}#play .pair-arena.pair-expanded .pair-grid .pair{min-height:clamp(48px,7dvh,76px)!important;font-size:clamp(14px,4vw,17px)!important}}
+@media(prefers-reduced-motion:reduce){#play .pair-arena *,#play .pair-arena *::after{animation:none!important;transition:none!important}}

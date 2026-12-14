@@ -220,13 +220,14 @@ function floatPairBubbles(grid){
   if(dead||!grid.isConnected||arena.hidden||arena.dataset.mode!=='bubbles'||motion.matches){last=0;frame=0;return}
   const dt=last?Math.min(.04,(now-last)/1000):0;last=now;
   const fixed=bodies.map(frozen);
+  const multiplier=[.86,1.12,1.42][Math.max(0,Math.min(2,Number(arena.dataset.stage||1)-1))];
   for(let i=0;i<bodies.length;i++){
    const b=bodies[i];if(fixed[i])continue;
    if(!b.goal||Math.hypot(b.goal.x-b.x,b.goal.y-b.y)<Math.max(24,b.r*.6)||now>b.goalUntil)chooseGoal(b,now);
    const dx=b.goal.x-b.x,dy=b.goal.y-b.y,d=Math.hypot(dx,dy)||1;
    // Gradual steering preserves momentum after collisions and sends the bubble across the board.
    const turn=Math.min(.09,dt*.65);
-   b.vx+=(dx/d*b.speed-b.vx)*turn;b.vy+=(dy/d*b.speed-b.vy)*turn;
+   b.vx+=(dx/d*b.speed*multiplier-b.vx)*turn;b.vy+=(dy/d*b.speed*multiplier-b.vy)*turn;
    b.x+=b.vx*dt;b.y+=b.vy*dt;clamp(b);
   }
   for(let pass=0;pass<3;pass++)for(let i=0;i<bodies.length;i++)for(let j=i+1;j<bodies.length;j++){
@@ -239,7 +240,7 @@ function floatPairBubbles(grid){
    if(approach>0){const impulse=approach*2;a.vx-=impulse*wa*nx;a.vy-=impulse*wa*ny;b.vx+=impulse*wb*nx;b.vy+=impulse*wb*ny}
    if(!fixed[i])clamp(a);if(!fixed[j])clamp(b);
   }
-  for(let i=0;i<bodies.length;i++){const b=bodies[i];if(fixed[i])continue;const v=Math.hypot(b.vx,b.vy);if(v<1){b.vx=b.speed;b.vy=0}else{const k=Math.max(.85,Math.min(1.15,b.speed/v));b.vx*=k;b.vy*=k}}
+  for(let i=0;i<bodies.length;i++){const b=bodies[i];if(fixed[i])continue;const v=Math.hypot(b.vx,b.vy);if(v<1){b.vx=b.speed*multiplier;b.vy=0}else{const k=Math.max(.85,Math.min(1.15,b.speed*multiplier/v));b.vx*=k;b.vy*=k}}
   draw();frame=requestAnimationFrame(step);
  };
  const sync=()=>{if(frame)cancelAnimationFrame(frame);frame=0;last=0;if(!dead&&!motion.matches)frame=requestAnimationFrame(step)};
@@ -262,7 +263,7 @@ function renderPairs(){
  const items=shuffle(w.flatMap(x=>[{id:x.id,side:'en',text:x.en},{id:x.id,side:'ru',text:x.ru}]));
  current.pairArena='magic';try{if(localStorage.getItem('lexigo_pair_style_v2')==='bubbles')current.pairArena='bubbles'}catch{}current.pairStart=performance.now();current.pairMistakes=0;current.matched=0;current.pairCombo=0;current.pairBestCombo=0;
  $('counter').textContent='0 / '+w.length+' пар';$('bar').style.width='0%';$('timer').textContent='';
- p.replaceChildren();const arena=pairElement('section','pair-arena');arena.dataset.mode=current.pairArena;p.append(arena);
+ p.replaceChildren();const arena=pairElement('section','pair-arena');arena.dataset.mode=current.pairArena;arena.dataset.stage='1';p.append(arena);
  const scoreFilter=x=>x.pairs===w.length&&(x.arena||'magic')===current.pairArena;
  const bestText=()=>{const best=pairScores().filter(scoreFilter)[0];return best?'Рекорд: '+best.seconds+' с':'Твой первый рекорд!'};
  const styles=pairElement('div','pair-style-picker');styles.setAttribute('role','group');styles.setAttribute('aria-label','Стиль игры');
@@ -275,6 +276,8 @@ function renderPairs(){
  const feedback=pairElement('div','pair-feedback');const mascot=pairElement('img','pair-lexi');mascot.src='assets/lexi-head.webp';mascot.alt='';const status=pairElement('span','pair-cheer',current.pairArena==='bubbles'?'Лови пары!':'Найди пару!');status.setAttribute('role','status');feedback.append(mascot,status);
  const progressBlock=pairElement('div','pair-progress-block');const progressLabel=pairElement('strong','', '0 / '+w.length);progressLabel.id='pairProgress';progressBlock.append(pairElement('span','pair-hud-label','ПАРЫ'),progressLabel);
  hud.append(timing,feedback,progressBlock);arena.append(hud);
+ const stageIndicator=pairElement('div','pair-stage');stageIndicator.dataset.stage='1';stageIndicator.setAttribute('role','status');for(let i=0;i<3;i++){const dot=pairElement('i');dot.setAttribute('aria-hidden','true');stageIndicator.append(dot)}const stageText=pairElement('span','','Разминка');stageIndicator.append(stageText);arena.append(stageIndicator);
+ const updateStage=()=>{const progress=current.matched/Math.max(1,w.length),stage=progress>=2/3?3:progress>=1/3?2:1;arena.dataset.stage=String(stage);stageIndicator.dataset.stage=String(stage);stageText.textContent=['Разминка','Ускорение','Финальная погоня'][stage-1]};
  const progressRow=pairElement('div','pair-progress-row'),track=pairElement('div','pair-progress-track'),fill=pairElement('i');track.setAttribute('role','progressbar');track.setAttribute('aria-label','Найдено пар');track.setAttribute('aria-valuemin','0');track.setAttribute('aria-valuemax',String(w.length));track.setAttribute('aria-valuenow','0');track.append(fill);const recordLabel=pairElement('span','pair-personal-best',bestText());progressRow.append(track,recordLabel,pairFullscreenButton(arena));arena.append(progressRow);
  const grid=pairElement('div','pairs pair-grid');grid.setAttribute('role','group');grid.setAttribute('aria-label','Перемешанные английские слова и переводы');grid.style.setProperty('--pair-columns',items.length>=16?'6':items.length>=10?'5':items.length>=8?'4':items.length>=6?'3':'2');arena.append(grid);
  const clock=setInterval(()=>{if(game!==current||!clockLabel.isConnected){clearInterval(clock);return}clockLabel.textContent=((performance.now()-current.pairStart)/1000).toFixed(1)+' с'},100);current.pairClock=clock;
@@ -288,6 +291,7 @@ function renderPairs(){
    mascot.classList.remove('pair-lexi-happy');void mascot.offsetWidth;mascot.classList.add('pair-lexi-happy');
    pairChime(combo);
    const popping=current.pairArena==='bubbles';
+   if(popping)updateStage();
    if(popping){const caught=[current.pairEngine.buttons.get(first.id),current.pairEngine.buttons.get(x.id)];setTimeout(()=>{for(const button of caught)if(button?.classList.contains('matched'))button.classList.add('pair-popped')},360)}
    $('counter').textContent=current.matched+' / '+w.length+' пар';progressLabel.textContent=current.matched+' / '+w.length;fill.style.width=(current.matched/w.length*100)+'%';track.setAttribute('aria-valuenow',String(current.matched));$('bar').style.width=fill.style.width;
    if(current.matched===w.length){

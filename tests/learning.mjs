@@ -119,6 +119,7 @@ async function run(viewport){
  await page.emulateMedia({reducedMotion:'reduce'});
  assert.equal(await page.locator('.pair-grid .pair[data-tone="7"]').count(),1,'Eight pearl tones');
  assert.ok(await page.locator('.pair-grid .pair').first().evaluate(e=>getComputedStyle(e).backgroundImage.includes('radial-gradient')),'Layered pearl film');
+ assert.equal(await page.locator('.pair-arena').getAttribute('data-stage'),'1');
  const bubbleWord=await page.evaluate(()=>game.words[0]);
  await page.getByRole('button',{name:'Английское слово: '+bubbleWord.en,exact:true}).click();
  await page.getByRole('button',{name:'Перевод: '+bubbleWord.ru,exact:true}).click();
@@ -126,6 +127,14 @@ async function run(viewport){
  await page.waitForFunction(()=>document.querySelectorAll('.pair-grid .pair.pair-popped').length===2);
  assert.equal(await page.locator('.pair-grid .pair:visible').count(),6,'Matched bubbles disappear from play');
  assert.equal(await page.evaluate(()=>game.matched),1,'Popping retains learning progress');
+ const bubbleWord2=await page.evaluate(()=>game.words[1]);
+ await page.getByRole('button',{name:'Английское слово: '+bubbleWord2.en,exact:true}).click();
+ await page.getByRole('button',{name:'Перевод: '+bubbleWord2.ru,exact:true}).click();
+ assert.equal(await page.locator('.pair-arena').getAttribute('data-stage'),'2');
+ const bubbleWord3=await page.evaluate(()=>game.words[2]);
+ await page.getByRole('button',{name:'Английское слово: '+bubbleWord3.en,exact:true}).click();
+ await page.getByRole('button',{name:'Перевод: '+bubbleWord3.ru,exact:true}).click();
+ assert.equal(await page.locator('.pair-arena').getAttribute('data-stage'),'3');
  assert.equal(await page.locator('.pair-grid .pair.matched').first().evaluate(e=>getComputedStyle(e,'::after').content),'none');
  await page.evaluate(()=>{localStorage.removeItem('lexigo_pair_style_v2');start('pairs')});
  // A restarted round must not be affected by stale callbacks from the previous round.

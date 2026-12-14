@@ -251,3 +251,48 @@ body[data-page="play"] #play .pair-arena .pair-grid .pair{white-space:nowrap!imp
  background:radial-gradient(circle at 33% 24%,#fff,#fde6ed 55%,#f2b9cb);
  border-color:#e3a1b5;color:#8e4056;box-shadow:0 0 0 2px #e5a5b366;
 }
+
+/* Pearl Studio: nacre, optical interference and a slow aurora backdrop. */
+#play .pair-arena[data-mode="bubbles"]{
+ background-color:#f0f3fb;
+ background-image:radial-gradient(ellipse at 18% 22%,#fff5ffb8,transparent 55%),radial-gradient(ellipse at 82% 15%,#c9e8f4aa,transparent 58%),radial-gradient(ellipse at 78% 86%,#d1efe5a8,transparent 57%),radial-gradient(ellipse at 8% 85%,#ead4f5b0,transparent 59%),linear-gradient(125deg,#dce5fc,#fff4f8 32%,#e0f3f1 65%,#e9def9);
+ background-size:160% 150%,155% 150%,155% 150%,150% 160%,250% 250%;
+ background-position:0% 0%,100% 0%,100% 100%,0% 100%,0% 50%;
+ animation:lexiPearlAurora 24s ease-in-out infinite alternate;
+}
+@keyframes lexiPearlAurora{
+ 0%{background-position:0% 0%,100% 0%,100% 100%,0% 100%,0% 50%}
+ 50%{background-position:45% 28%,65% 35%,60% 75%,28% 80%,50% 70%}
+ 100%{background-position:100% 65%,15% 70%,25% 35%,80% 10%,100% 50%}
+}
+#play .pair-arena[data-mode="bubbles"] .pair-grid.pair-floating{background:transparent}
+#play .pair-arena[data-mode="bubbles"] .pair-grid.pair-floating .pair:not(.matched):not(.pair-error){
+ --pearl-d:252,219,179;
+ border:1px solid rgba(var(--pearl-a),.54);
+ background:radial-gradient(ellipse 52% 25% at 29% 15%,rgba(255,255,255,.98),rgba(255,255,255,.62) 45%,transparent 100%),radial-gradient(ellipse 31% 29% at 82% 70%,rgba(var(--pearl-d),.75),transparent 100%),radial-gradient(ellipse 45% 43% at 17% 69%,rgba(var(--pearl-c),.80),transparent 100%),radial-gradient(ellipse 47% 42% at 79% 23%,rgba(var(--pearl-b),.68),transparent 100%),radial-gradient(ellipse 56% 45% at 47% 41%,rgba(255,255,255,.91),rgba(255,255,255,.70) 59%,transparent 100%),radial-gradient(circle at 50% 50%,rgba(255,255,255,.18),rgba(var(--pearl-a),.36) 53%,rgba(var(--pearl-b),.65) 76%,rgba(var(--pearl-c),.90) 91%,rgba(255,255,255,.96) 98%,rgba(var(--pearl-a),.74) 100%);
+ background-clip:border-box;
+ box-shadow:inset 0 0 0 1px #ffffffc9,inset 0 0 8px rgba(var(--pearl-a),.28),inset -4px -6px 12px rgba(var(--pearl-b),.19),0 0 0 1px rgba(255,255,255,.64),0 4px 12px #6472a81e;
+}
+#play .pair-arena[data-mode="bubbles"] .pair-grid.pair-floating .pair:not(.matched):not(.pair-error)::before{
+ inset:0;border-radius:50%;
+ background:radial-gradient(ellipse at 24% 14%,#fff9,transparent 45%),conic-gradient(from var(--pearl-angle),#fff1c8 0%,rgba(var(--pearl-b),.96) 11%,#f8c3e9 23%,#d6ccff 35%,#9fddfb 48%,#b1efde 62%,#fff0c1 75%,rgba(var(--pearl-a),.96) 87%,#fff1c8 100%);
+ -webkit-mask:radial-gradient(circle,transparent 48%,#0002 57%,#0009 69%,#000e 82%,#000 94%,#0007 100%);
+ mask:radial-gradient(circle,transparent 48%,#0002 57%,#0009 69%,#000e 82%,#000 94%,#0007 100%);
+ opacity:.92;
+}
+#play .pair-arena[data-mode="bubbles"] .pair-grid.pair-floating .pair:not(.matched):not(.pair-error)::after{
+ background:radial-gradient(ellipse 24% 7% at 30% 16%,#fff 0%,#fffffff5 35%,transparent 100%),radial-gradient(ellipse 8% 3% at 55% 9%,#fff 0%,transparent 92%),radial-gradient(ellipse 30% 4% at 57% 91%,#ffffffea 0%,transparent 100%),radial-gradient(ellipse 5% 21% at 93% 46%,#ffffffa8 0%,transparent 100%);
+ transform:rotate(-30deg);
+}
+#play .pair-arena[data-mode="bubbles"] .pair-grid.pair-floating .pair:not(.matched):not(.pair-error).selected{
+ border-color:#547dcb;box-shadow:0 0 0 3px #789de6a8,0 0 21px #8caef3b0,inset 0 0 9px #fff;
+}
+#play .pair-arena[data-mode="bubbles"] .pair-grid.pair-floating .pair-label{
+ color:inherit;text-shadow:0 0 3px #fff,0 0 6px #fff,0 1px 1px #fffd;font-weight:750;
+}
+#play .pair-arena .pair-stage{display:none;align-items:center;justify-content:center;gap:6px;color:#625b87;font-size:12px;font-weight:700;letter-spacing:.015em;text-align:center;min-height:20px;flex:none}
+#play .pair-arena[data-mode="bubbles"] .pair-stage{display:flex}
+#play .pair-stage i{display:block;width:8px;height:8px;border-radius:50%;background:#c9c4dc}
+#play .pair-stage[data-stage="1"] i:nth-child(1),#play .pair-stage[data-stage="2"] i:nth-child(-n+2),#play .pair-stage[data-stage="3"] i{background:#8876c3;box-shadow:0 0 6px #a597d580}
+#play .pair-arena[data-stage="3"] .pair-stage{color:#694ba1}
+@media(prefers-reduced-motion:reduce){#play .pair-arena[data-mode="bubbles"]{animation:none!important}}

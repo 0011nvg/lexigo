@@ -101,12 +101,22 @@ async function run(viewport){
  assert.equal(await page.locator('.pair-arena.pair-expanded').count(),0);
  await page.waitForFunction(()=>[...document.querySelectorAll('.pair-label')].every(e=>{const card=e.parentElement,cs=getComputedStyle(card);return cs.whiteSpace==='nowrap'&&getComputedStyle(e).whiteSpace==='nowrap'&&e.getBoundingClientRect().width<=card.clientWidth-parseFloat(cs.paddingLeft)-parseFloat(cs.paddingRight)+1}),'All words fit on one line');
  assert.equal(await page.locator('.pair-grid .pair').count(),8);
- assert.equal(await page.locator('[data-pair-mode]').count(),0);
+ assert.equal(await page.locator('[data-pair-mode]').count(),2);
+ assert.equal(await page.locator('[data-pair-mode="bubbles"]').isDisabled(),true);
  assert.equal(await page.locator('.pair-leaderboard').isVisible(),false);
  assert.equal(await page.locator('.pair-progress-track').getAttribute('aria-valuenow'),'1');
  await page.evaluate(()=>{localStorage.setItem('lexigo_pair_arena','treasure');start('pairs')});
  assert.equal(await page.locator('.pair-grid .pair').count(),8,'Old theme preference does not change the board');
  assert.equal(await page.locator('.pair-arena').getAttribute('data-mode'),'magic');
+ await page.locator('[data-pair-mode="bubbles"]').click();
+ assert.equal(await page.locator('.pair-arena').getAttribute('data-mode'),'bubbles');
+ assert.equal(await page.locator('.pair-grid .pair').count(),8);
+ const bubbleWord=await page.evaluate(()=>game.words[0]);
+ await page.getByRole('button',{name:'Английское слово: '+bubbleWord.en,exact:true}).click();
+ await page.getByRole('button',{name:'Перевод: '+bubbleWord.ru,exact:true}).click();
+ assert.equal(await page.locator('.pair-grid .pair.matched:disabled').count(),2);
+ assert.equal(await page.locator('.pair-grid .pair.matched').first().evaluate(e=>getComputedStyle(e,'::after').content),'none');
+ await page.evaluate(()=>{localStorage.removeItem('lexigo_pair_style_v2');start('pairs')});
  // A restarted round must not be affected by stale callbacks from the previous round.
  await page.evaluate(()=>start('pairs'));
  assert.equal(await page.locator('#play .pair-leaderboard').count(),1,'Only one active leaderboard');

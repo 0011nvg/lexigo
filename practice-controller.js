@@ -135,7 +135,7 @@ function speak(s){if(window.LexiSpeech)return LexiSpeech.speak(s);if(!audioAvail
 function pairScores(){try{return LexigoLocalStorage.read('lexigo_pair_scores')}catch{return []}}
 function savePairScore(entry){const scores=[...pairScores(),entry].sort((a,b)=>a.seconds-b.seconds||a.mistakes-b.mistakes).slice(0,100);try{LexigoLocalStorage.write('lexigo_pair_scores',scores)}catch{}return scores}
 function renderPairLeaderboard(root,scores){const table=document.createElement('section');table.className='pair-leaderboard';const heading=document.createElement('h3');heading.textContent='🏅 Мои рекорды на этом устройстве (столько же пар)';table.append(heading);const list=document.createElement('ol');scores.slice(0,5).forEach(x=>{const li=document.createElement('li');li.textContent=x.pairs+' пар · '+x.seconds+' сек. · '+x.mistakes+' ошибок';list.append(li)});if(!scores.length){const p=document.createElement('p');p.textContent='Пока нет результатов. Твой первый рекорд ждёт!';table.append(p)}else table.append(list);root.append(table)}
-/* Lexi Match: one mixed-language speed board; learning and records stay intact. */
+/* Lexi Match: Signature cards and floating bubbles share one learning engine. */
 function pairElement(tag,cls,text){const n=document.createElement(tag);if(cls)n.className=cls;if(text!==undefined)n.textContent=text;return n}
 let pairAudio=null;
 function pairChime(combo){
@@ -159,41 +159,47 @@ document.addEventListener('keydown',e=>{if(e.key==='Escape'&&document.querySelec
 function fitPairBoard(grid){
  if(!grid.isConnected||!grid.clientWidth)return;
  const cards=[...grid.querySelectorAll('.pair')],width=grid.clientWidth,gap=parseFloat(getComputedStyle(grid).columnGap)||10;
- const columns=Math.min(cards.length,width>=720?4:width>=500?3:2);
- const base=Math.floor((width-gap*(columns-1))/columns);
+ const bubbles=grid.closest('.pair-arena')?.dataset.mode==='bubbles';
+ const columns=Math.min(cards.length,bubbles?(width>=720?6:width>=500?4:3):(width>=720?4:width>=500?3:2));
+ const base=bubbles?Math.max(76,Math.min(126,Math.floor((width-gap*(columns-1))/columns))):Math.floor((width-gap*(columns-1))/columns);
  for(const card of cards){const label=card.querySelector('.pair-label');if(label)label.style.fontSize='';}
  const measured=cards.map(card=>{const label=card.querySelector('.pair-label'),cs=getComputedStyle(card);const inset=(parseFloat(cs.paddingLeft)||0)+(parseFloat(cs.paddingRight)||0)+(parseFloat(cs.borderLeftWidth)||0)+(parseFloat(cs.borderRightWidth)||0);return {card,label,inset,need:label?Math.ceil(label.getBoundingClientRect().width)+inset+3:base}});
  for(const item of measured)item.card.style.setProperty('--pair-width',Math.min(width,Math.max(base,item.need))+'px');
  for(const {card,label} of measured){if(!label)continue;const cs=getComputedStyle(card),available=card.clientWidth-(parseFloat(cs.paddingLeft)||0)-(parseFloat(cs.paddingRight)||0)-2;const actual=label.getBoundingClientRect().width;if(actual>available&&available>0){const size=parseFloat(getComputedStyle(label).fontSize);label.style.fontSize=Math.max(1,Math.floor(size*available/actual*10)/10)+'px';}}
 }
 function watchPairBoard(grid,arena){
- let frame=0,lastWidth=-1,lastFont='';
- const refresh=()=>{if(!grid.isConnected)return;const width=grid.clientWidth,font=grid.querySelector('.pair')?getComputedStyle(grid.querySelector('.pair')).fontSize:'';if(width===lastWidth&&font===lastFont)return;lastWidth=width;lastFont=font;fitPairBoard(grid)};
+ let frame=0,lastWidth=-1,lastFont='',lastMode='';
+ const refresh=()=>{if(!grid.isConnected)return;const width=grid.clientWidth,font=grid.querySelector('.pair')?getComputedStyle(grid.querySelector('.pair')).fontSize:'';const mode=arena.dataset.mode;if(width===lastWidth&&font===lastFont&&mode===lastMode)return;lastWidth=width;lastFont=font;lastMode=mode;fitPairBoard(grid)};
  const schedule=()=>{cancelAnimationFrame(frame);frame=requestAnimationFrame(refresh)};
  const observer=typeof ResizeObserver==='function'?new ResizeObserver(schedule):null;observer?.observe(grid);
  window.addEventListener('resize',schedule);document.fonts?.ready.then(()=>{lastWidth=-1;schedule()});
  const mutation=new MutationObserver(()=>{if(!grid.isConnected){observer?.disconnect();mutation.disconnect();window.removeEventListener('resize',schedule);cancelAnimationFrame(frame)}else if(arena.hidden){observer?.disconnect();mutation.disconnect();window.removeEventListener('resize',schedule);cancelAnimationFrame(frame)}else schedule()});
- mutation.observe($('play'),{childList:true,subtree:true});mutation.observe(arena,{attributes:true,attributeFilter:['class','hidden']});
+ mutation.observe($('play'),{childList:true,subtree:true});mutation.observe(arena,{attributes:true,attributeFilter:['class','hidden','data-mode']});
  refresh();
 }
 function renderPairs(){
  const current=game,w=current.words,p=$('play');
  clearInterval(current.pairClock);current.pairEngine?.dispose();clearInterval(tick);tick=null;
  const items=shuffle(w.flatMap(x=>[{id:x.id,side:'en',text:x.en},{id:x.id,side:'ru',text:x.ru}]));
- current.pairArena='magic';current.pairStart=performance.now();current.pairMistakes=0;current.matched=0;current.pairCombo=0;current.pairBestCombo=0;
+ current.pairArena='magic';try{if(localStorage.getItem('lexigo_pair_style_v2')==='bubbles')current.pairArena='bubbles'}catch{}current.pairStart=performance.now();current.pairMistakes=0;current.matched=0;current.pairCombo=0;current.pairBestCombo=0;
  $('counter').textContent='0 / '+w.length+' пар';$('bar').style.width='0%';$('timer').textContent='';
- p.replaceChildren();const arena=pairElement('section','pair-arena');arena.dataset.mode='magic';p.append(arena);
- const scoreFilter=x=>x.pairs===w.length&&(x.arena||'magic')==='magic';
- const best=pairScores().filter(scoreFilter)[0];
+ p.replaceChildren();const arena=pairElement('section','pair-arena');arena.dataset.mode=current.pairArena;p.append(arena);
+ const scoreFilter=x=>x.pairs===w.length&&(x.arena||'magic')===current.pairArena;
+ const bestText=()=>{const best=pairScores().filter(scoreFilter)[0];return best?'Рекорд: '+best.seconds+' с':'Твой первый рекорд!'};
+ const styles=pairElement('div','pair-style-picker');styles.setAttribute('role','group');styles.setAttribute('aria-label','Стиль игры');
+ const choices=[['magic','Карточки','▦'],['bubbles','Пузырьки','◉']];
+ for(const [id,title,icon] of choices){const b=pairElement('button','pair-style-option');b.type='button';b.dataset.pairMode=id;b.setAttribute('aria-pressed',String(id===current.pairArena));const symbol=pairElement('span','pair-style-symbol',icon);symbol.setAttribute('aria-hidden','true');b.append(symbol,pairElement('span','',title));styles.append(b);
+  b.onclick=()=>{if(game!==current||current.pairStyleLocked||id===current.pairArena)return;current.pairArena=id;arena.dataset.mode=id;try{localStorage.setItem('lexigo_pair_style_v2',id)}catch{}for(const option of styles.children)option.setAttribute('aria-pressed',String(option.dataset.pairMode===id));current.pairStart=performance.now();clockLabel.textContent='0.0 с';recordLabel.textContent=bestText();status.textContent=id==='bubbles'?'Лови пары!':'Найди пару!';fitPairBoard(grid);const records=p.querySelector('.pair-leaderboard');records?.remove();renderPairLeaderboard(p,pairScores().filter(scoreFilter));p.querySelector('.pair-leaderboard').hidden=true};
+ }arena.append(styles);
  const hud=pairElement('div','pair-hud');
  const timing=pairElement('div','pair-time-block');const clockLabel=pairElement('strong','pair-clock','0.0 с');clockLabel.id='pairTime';timing.append(pairElement('span','pair-hud-label','ВРЕМЯ'),clockLabel);
- const feedback=pairElement('div','pair-feedback');const mascot=pairElement('img','pair-lexi');mascot.src='assets/lexi-head.webp';mascot.alt='';const status=pairElement('span','pair-cheer','Найди пару!');status.setAttribute('role','status');feedback.append(mascot,status);
+ const feedback=pairElement('div','pair-feedback');const mascot=pairElement('img','pair-lexi');mascot.src='assets/lexi-head.webp';mascot.alt='';const status=pairElement('span','pair-cheer',current.pairArena==='bubbles'?'Лови пары!':'Найди пару!');status.setAttribute('role','status');feedback.append(mascot,status);
  const progressBlock=pairElement('div','pair-progress-block');const progressLabel=pairElement('strong','', '0 / '+w.length);progressLabel.id='pairProgress';progressBlock.append(pairElement('span','pair-hud-label','ПАРЫ'),progressLabel);
  hud.append(timing,feedback,progressBlock);arena.append(hud);
- const progressRow=pairElement('div','pair-progress-row'),track=pairElement('div','pair-progress-track'),fill=pairElement('i');track.setAttribute('role','progressbar');track.setAttribute('aria-label','Найдено пар');track.setAttribute('aria-valuemin','0');track.setAttribute('aria-valuemax',String(w.length));track.setAttribute('aria-valuenow','0');track.append(fill);progressRow.append(track,pairElement('span','pair-personal-best',best?'Рекорд: '+best.seconds+' с':'Твой первый рекорд!'),pairFullscreenButton(arena));arena.append(progressRow);
+ const progressRow=pairElement('div','pair-progress-row'),track=pairElement('div','pair-progress-track'),fill=pairElement('i');track.setAttribute('role','progressbar');track.setAttribute('aria-label','Найдено пар');track.setAttribute('aria-valuemin','0');track.setAttribute('aria-valuemax',String(w.length));track.setAttribute('aria-valuenow','0');track.append(fill);const recordLabel=pairElement('span','pair-personal-best',bestText());progressRow.append(track,recordLabel,pairFullscreenButton(arena));arena.append(progressRow);
  const grid=pairElement('div','pairs pair-grid');grid.setAttribute('role','group');grid.setAttribute('aria-label','Перемешанные английские слова и переводы');grid.style.setProperty('--pair-columns',items.length>=16?'6':items.length>=10?'5':items.length>=8?'4':items.length>=6?'3':'2');arena.append(grid);
  const clock=setInterval(()=>{if(game!==current||!clockLabel.isConnected){clearInterval(clock);return}clockLabel.textContent=((performance.now()-current.pairStart)/1000).toFixed(1)+' с'},100);current.pairClock=clock;
- current.pairEngine=LexigoGameEngine.pairs(grid,{tiles:items.map(x=>({...x,wordId:x.id,id:x.id+':'+x.side,label:(x.side==='en'?'Английское слово: ':'Перевод: ')+x.text})),onPair:(first,x)=>{
+ current.pairEngine=LexigoGameEngine.pairs(grid,{tiles:items.map(x=>({...x,wordId:x.id,id:x.id+':'+x.side,label:(x.side==='en'?'Английское слово: ':'Перевод: ')+x.text})),onSelect:()=>{if(!current.pairStyleLocked){current.pairStyleLocked=true;for(const b of styles.children)b.disabled=true;styles.title='Другой стиль можно выбрать в начале следующего раунда'}},onPair:(first,x)=>{
   if(game!==current)return {correct:false,complete:true};
   const correct=localGameAdapter.pairCorrect(first,x);
   if(correct){
@@ -204,7 +210,7 @@ function renderPairs(){
    pairChime(combo);
    $('counter').textContent=current.matched+' / '+w.length+' пар';progressLabel.textContent=current.matched+' / '+w.length;fill.style.width=(current.matched/w.length*100)+'%';track.setAttribute('aria-valuenow',String(current.matched));$('bar').style.width=fill.style.width;
    if(current.matched===w.length){
-    saveLearningAttempt(current,true);clearInterval(clock);const elapsed=Math.round((performance.now()-current.pairStart)/100)/10;const scores=savePairScore({arena:'magic',pairs:w.length,seconds:elapsed,mistakes:current.pairMistakes});p.querySelector('.pair-leaderboard')?.remove();$('timer').textContent='⏱ '+elapsed+' с';
+    saveLearningAttempt(current,true);clearInterval(clock);const elapsed=Math.round((performance.now()-current.pairStart)/100)/10;const scores=savePairScore({arena:current.pairArena,pairs:w.length,seconds:elapsed,mistakes:current.pairMistakes});p.querySelector('.pair-leaderboard')?.remove();$('timer').textContent='⏱ '+elapsed+' с';
     const done=pairElement('div','pair-finish');done.append(pairElement('h3','','🎉 Все пары найдены!'),pairElement('p','','Время: '+elapsed+' с · Ошибок: '+current.pairMistakes+' · Лучшее комбо: ×'+current.pairBestCombo));p.append(done);
     renderPairLeaderboard(p,scores.filter(scoreFilter));p.append(...againActions(current,'Сыграть ещё','btn good'));closePairFullscreen();window.LexigoResults?.decorate(current,elapsed,true);arena.hidden=true;
    }
@@ -214,7 +220,7 @@ function renderPairs(){
   }
   return {correct,complete:current.matched===w.length};
  }});
- for(const tile of items){const button=current.pairEngine.buttons.get(tile.id+':'+tile.side);button.dataset.side=tile.side;button.replaceChildren(pairElement('span','pair-label',tile.text))}
+ items.forEach((tile,i)=>{const button=current.pairEngine.buttons.get(tile.id+':'+tile.side);button.dataset.side=tile.side;button.dataset.tone=String(i%4);button.style.setProperty('--bubble-phase',(-i*0.73)+'s');button.style.setProperty('--bubble-period',(5.8+(i%5)*0.63)+'s');button.replaceChildren(pairElement('span','pair-label',tile.text))});
  watchPairBoard(grid,arena);
  renderPairLeaderboard(p,pairScores().filter(scoreFilter));p.querySelector('.pair-leaderboard').hidden=true;
 }

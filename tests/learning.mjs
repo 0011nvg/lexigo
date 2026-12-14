@@ -111,6 +111,12 @@ async function run(viewport){
  await page.locator('[data-pair-mode="bubbles"]').click();
  assert.equal(await page.locator('.pair-arena').getAttribute('data-mode'),'bubbles');
  assert.equal(await page.locator('.pair-grid .pair').count(),8);
+ await page.locator('.pair-grid.pair-floating').waitFor();
+ assert.ok(await page.locator('.pair-grid .pair').evaluateAll(nodes=>nodes.every(e=>{const r=e.getBoundingClientRect();return Math.abs(r.width-r.height)<1})), 'Bubbles are true circles');
+ await page.emulateMedia({reducedMotion:'no-preference'});
+ const bubblePosition=await page.locator('.pair-grid .pair').first().evaluate(e=>e.style.left+','+e.style.top);
+ await page.waitForFunction(old=>{const e=document.querySelector('.pair-grid .pair');return e.style.left+','+e.style.top!==old},bubblePosition);
+ await page.emulateMedia({reducedMotion:'reduce'});
  const bubbleWord=await page.evaluate(()=>game.words[0]);
  await page.getByRole('button',{name:'Английское слово: '+bubbleWord.en,exact:true}).click();
  await page.getByRole('button',{name:'Перевод: '+bubbleWord.ru,exact:true}).click();

@@ -168,13 +168,76 @@ function fitPairBoard(grid){
  for(const item of measured)item.card.style.setProperty('--pair-width',Math.min(width,Math.max(base,item.need))+'px');
  for(const {card,label} of measured){if(!label)continue;const cs=getComputedStyle(card),available=card.clientWidth-(parseFloat(cs.paddingLeft)||0)-(parseFloat(cs.paddingRight)||0)-2;const actual=label.getBoundingClientRect().width;if(actual>available&&available>0){const size=parseFloat(getComputedStyle(label).fontSize);label.style.fontSize=Math.max(1,Math.floor(size*available/actual*10)/10)+'px';}}
 }
+/* Circular moving bubbles: independent trajectories, wall bounce and soft collisions. */
+function floatPairBubbles(grid){
+ const cards=[...grid.querySelectorAll('.pair')],W=grid.clientWidth;
+ if(!cards.length||W<80)return null;
+ const narrow=W<500,gap=narrow?10:14,edge=6;
+ const cols=Math.max(2,Math.min(6,Math.floor(W/(narrow?94:126))));
+ const base=Math.max(58,Math.min(narrow?98:132,Math.floor((W-2*edge-(cols-1)*gap)/cols)));
+ const maxDiameter=Math.min(W-2*edge,narrow?Math.max(base,Math.min(145,W*.48)):Math.max(base,Math.min(190,W*.27)));
+ const bodies=[];
+ let x=edge,y=edge,rowHeight=0;
+ grid.classList.add('pair-floating');
+ for(const [i,card] of cards.entries()){
+  const label=card.querySelector('.pair-label');label.style.fontSize='';
+  const fullWidth=label.getBoundingClientRect().width;
+  const diameter=Math.round(Math.min(maxDiameter,Math.max(base,fullWidth+26)));
+  card.style.setProperty('--bubble-diameter',diameter+'px');
+  if(x+diameter>W-edge+.1&&x>edge){x=edge;y+=rowHeight+gap;rowHeight=0}
+  const angle=(i*2.399963+Math.random()*.7),speed=22+(i%5)*4;
+  bodies.push({card,r:diameter/2,x:x+diameter/2,y:y+diameter/2,vx:Math.cos(angle)*speed,vy:Math.sin(angle)*speed,speed,held:false});
+  x+=diameter+gap;rowHeight=Math.max(rowHeight,diameter);
+  const available=diameter-22,actual=label.getBoundingClientRect().width;
+  if(actual>available){const size=parseFloat(getComputedStyle(label).fontSize);label.style.fontSize=Math.max(1,Math.floor(size*available/actual*10)/10)+'px'}
+ }
+ const packed=y+rowHeight+edge;
+ const arena=grid.closest('.pair-arena');
+ const remaining=arena?.classList.contains('pair-expanded')?arena.clientHeight-(grid.getBoundingClientRect().top-arena.getBoundingClientRect().top)-12:0;
+ const H=Math.ceil(Math.max(packed+Math.max(28,base*.42),remaining,Math.min(narrow?410:500,base*2.8)));
+ grid.style.height=H+'px';
+ const motion=matchMedia('(prefers-reduced-motion: reduce)');
+ const hover=matchMedia('(hover: hover) and (pointer: fine)');
+ const frozen=b=>b.held||b.card.disabled||b.card.classList.contains('selected')||b.card.matches(':focus-visible')||(hover.matches&&b.card.matches(':hover'));
+ const clamp=b=>{const left=b.r+edge,right=W-b.r-edge,top=b.r+edge,bottom=H-b.r-edge;
+  if(b.x<left){b.x=left;b.vx=Math.abs(b.vx)}else if(b.x>right){b.x=right;b.vx=-Math.abs(b.vx)}
+  if(b.y<top){b.y=top;b.vy=Math.abs(b.vy)}else if(b.y>bottom){b.y=bottom;b.vy=-Math.abs(b.vy)}
+ };
+ const draw=()=>{for(const b of bodies){b.card.style.left=(b.x-b.r).toFixed(2)+'px';b.card.style.top=(b.y-b.r).toFixed(2)+'px'}};
+ const hit=e=>bodies.find(b=>b.card===e.target.closest?.('.pair'));
+ const down=e=>{const b=hit(e);if(b)b.held=true};
+ const up=()=>{for(const b of bodies)b.held=false};
+ grid.addEventListener('pointerdown',down);window.addEventListener('pointerup',up);window.addEventListener('pointercancel',up);
+ let frame=0,last=0,dead=false;
+ const step=now=>{
+  if(dead||!grid.isConnected||arena.hidden||arena.dataset.mode!=='bubbles'||motion.matches){last=0;frame=0;return}
+  const dt=last?Math.min(.04,(now-last)/1000):0;last=now;
+  const fixed=bodies.map(frozen);
+  for(let i=0;i<bodies.length;i++){const b=bodies[i];if(fixed[i])continue;b.x+=b.vx*dt;b.y+=b.vy*dt;clamp(b)}
+  for(let pass=0;pass<3;pass++)for(let i=0;i<bodies.length;i++)for(let j=i+1;j<bodies.length;j++){
+   const a=bodies[i],b=bodies[j];if(fixed[i]&&fixed[j])continue;
+   let dx=b.x-a.x,dy=b.y-a.y,d=Math.hypot(dx,dy);const min=a.r+b.r+3;if(d>=min)continue;
+   if(d<.001){dx=1;dy=0;d=1}
+   const nx=dx/d,ny=dy/d,overlap=min-d,wa=fixed[i]?0:fixed[j]?1:.5,wb=fixed[j]?0:fixed[i]?1:.5;
+   a.x-=nx*overlap*wa;a.y-=ny*overlap*wa;b.x+=nx*overlap*wb;b.y+=ny*overlap*wb;
+   const approach=(a.vx-b.vx)*nx+(a.vy-b.vy)*ny;
+   if(approach>0){const impulse=approach*2;a.vx-=impulse*wa*nx;a.vy-=impulse*wa*ny;b.vx+=impulse*wb*nx;b.vy+=impulse*wb*ny}
+   if(!fixed[i])clamp(a);if(!fixed[j])clamp(b);
+  }
+  for(let i=0;i<bodies.length;i++){const b=bodies[i];if(fixed[i])continue;const v=Math.hypot(b.vx,b.vy);if(v<1){b.vx=b.speed;b.vy=0}else{const k=Math.max(.85,Math.min(1.15,b.speed/v));b.vx*=k;b.vy*=k}}
+  draw();frame=requestAnimationFrame(step);
+ };
+ const sync=()=>{if(frame)cancelAnimationFrame(frame);frame=0;last=0;if(!dead&&!motion.matches)frame=requestAnimationFrame(step)};
+ motion.addEventListener?.('change',sync);draw();sync();
+ return ()=>{dead=true;cancelAnimationFrame(frame);motion.removeEventListener?.('change',sync);grid.removeEventListener('pointerdown',down);window.removeEventListener('pointerup',up);window.removeEventListener('pointercancel',up);grid.classList.remove('pair-floating');grid.style.height='';for(const b of bodies){b.card.style.left='';b.card.style.top='';b.card.style.removeProperty('--bubble-diameter');b.card.querySelector('.pair-label').style.fontSize=''}};
+}
 function watchPairBoard(grid,arena){
- let frame=0,lastWidth=-1,lastFont='',lastMode='';
- const refresh=()=>{if(!grid.isConnected)return;const width=grid.clientWidth,font=grid.querySelector('.pair')?getComputedStyle(grid.querySelector('.pair')).fontSize:'';const mode=arena.dataset.mode;if(width===lastWidth&&font===lastFont&&mode===lastMode)return;lastWidth=width;lastFont=font;lastMode=mode;fitPairBoard(grid)};
+ let frame=0,lastWidth=-1,lastFont='',lastMode='',lastViewport=-1,stopFloating=null;
+ const refresh=()=>{if(!grid.isConnected)return;const width=grid.clientWidth,font=grid.querySelector('.pair')?getComputedStyle(grid.querySelector('.pair')).fontSize:'';const mode=arena.dataset.mode,viewport=arena.classList.contains('pair-expanded')?arena.clientHeight:0;if(width===lastWidth&&font===lastFont&&mode===lastMode&&viewport===lastViewport)return;lastWidth=width;lastFont=font;lastMode=mode;lastViewport=viewport;stopFloating?.();stopFloating=null;if(mode==='bubbles')stopFloating=floatPairBubbles(grid);else fitPairBoard(grid)};
  const schedule=()=>{cancelAnimationFrame(frame);frame=requestAnimationFrame(refresh)};
  const observer=typeof ResizeObserver==='function'?new ResizeObserver(schedule):null;observer?.observe(grid);
  window.addEventListener('resize',schedule);document.fonts?.ready.then(()=>{lastWidth=-1;schedule()});
- const mutation=new MutationObserver(()=>{if(!grid.isConnected){observer?.disconnect();mutation.disconnect();window.removeEventListener('resize',schedule);cancelAnimationFrame(frame)}else if(arena.hidden){observer?.disconnect();mutation.disconnect();window.removeEventListener('resize',schedule);cancelAnimationFrame(frame)}else schedule()});
+ const mutation=new MutationObserver(()=>{if(!grid.isConnected||arena.hidden){stopFloating?.();stopFloating=null;observer?.disconnect();mutation.disconnect();window.removeEventListener('resize',schedule);cancelAnimationFrame(frame)}else schedule()});
  mutation.observe($('play'),{childList:true,subtree:true});mutation.observe(arena,{attributes:true,attributeFilter:['class','hidden','data-mode']});
  refresh();
 }
@@ -190,7 +253,7 @@ function renderPairs(){
  const styles=pairElement('div','pair-style-picker');styles.setAttribute('role','group');styles.setAttribute('aria-label','Стиль игры');
  const choices=[['magic','Карточки','▦'],['bubbles','Пузырьки','◉']];
  for(const [id,title,icon] of choices){const b=pairElement('button','pair-style-option');b.type='button';b.dataset.pairMode=id;b.setAttribute('aria-pressed',String(id===current.pairArena));const symbol=pairElement('span','pair-style-symbol',icon);symbol.setAttribute('aria-hidden','true');b.append(symbol,pairElement('span','',title));styles.append(b);
-  b.onclick=()=>{if(game!==current||current.pairStyleLocked||id===current.pairArena)return;current.pairArena=id;arena.dataset.mode=id;try{localStorage.setItem('lexigo_pair_style_v2',id)}catch{}for(const option of styles.children)option.setAttribute('aria-pressed',String(option.dataset.pairMode===id));current.pairStart=performance.now();clockLabel.textContent='0.0 с';recordLabel.textContent=bestText();status.textContent=id==='bubbles'?'Лови пары!':'Найди пару!';fitPairBoard(grid);const records=p.querySelector('.pair-leaderboard');records?.remove();renderPairLeaderboard(p,pairScores().filter(scoreFilter));p.querySelector('.pair-leaderboard').hidden=true};
+  b.onclick=()=>{if(game!==current||current.pairStyleLocked||id===current.pairArena)return;current.pairArena=id;arena.dataset.mode=id;try{localStorage.setItem('lexigo_pair_style_v2',id)}catch{}for(const option of styles.children)option.setAttribute('aria-pressed',String(option.dataset.pairMode===id));current.pairStart=performance.now();clockLabel.textContent='0.0 с';recordLabel.textContent=bestText();status.textContent=id==='bubbles'?'Лови пары!':'Найди пару!';const records=p.querySelector('.pair-leaderboard');records?.remove();renderPairLeaderboard(p,pairScores().filter(scoreFilter));p.querySelector('.pair-leaderboard').hidden=true};
  }arena.append(styles);
  const hud=pairElement('div','pair-hud');
  const timing=pairElement('div','pair-time-block');const clockLabel=pairElement('strong','pair-clock','0.0 с');clockLabel.id='pairTime';timing.append(pairElement('span','pair-hud-label','ВРЕМЯ'),clockLabel);

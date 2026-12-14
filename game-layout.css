@@ -268,27 +268,35 @@ body[data-page="play"] #play .pair-arena .pair-grid .pair{white-space:nowrap!imp
 #play .pair-arena[data-mode="bubbles"] .pair-grid.pair-floating{background:transparent}
 #play .pair-arena[data-mode="bubbles"] .pair-grid.pair-floating .pair:not(.matched):not(.pair-error){
  --pearl-d:252,219,179;
- border:1px solid rgba(var(--pearl-a),.54);
- background:radial-gradient(ellipse 52% 25% at 29% 15%,rgba(255,255,255,.98),rgba(255,255,255,.62) 45%,transparent 100%),radial-gradient(ellipse 31% 29% at 82% 70%,rgba(var(--pearl-d),.75),transparent 100%),radial-gradient(ellipse 45% 43% at 17% 69%,rgba(var(--pearl-c),.80),transparent 100%),radial-gradient(ellipse 47% 42% at 79% 23%,rgba(var(--pearl-b),.68),transparent 100%),radial-gradient(ellipse 56% 45% at 47% 41%,rgba(255,255,255,.91),rgba(255,255,255,.70) 59%,transparent 100%),radial-gradient(circle at 50% 50%,rgba(255,255,255,.18),rgba(var(--pearl-a),.36) 53%,rgba(var(--pearl-b),.65) 76%,rgba(var(--pearl-c),.90) 91%,rgba(255,255,255,.96) 98%,rgba(var(--pearl-a),.74) 100%);
+ border:1px solid rgba(var(--pearl-a),.36);
+ /* One broad upper-left key light; a colored lower-right half-tone and
+    a subtle reflected light along the far rim. Soap film stays translucent. */
+ background:
+ radial-gradient(ellipse 51% 33% at 29% 21%,#fffF 0%,#ffffffa8 39%,transparent 100%),
+ radial-gradient(ellipse 53% 46% at 71% 67%,rgba(83,83,151,.17) 0%,rgba(var(--pearl-b),.22) 46%,transparent 100%),
+ radial-gradient(ellipse 42% 24% at 69% 86%,rgba(var(--pearl-c),.73) 0%,rgba(255,255,255,.32) 42%,transparent 100%),
+ radial-gradient(ellipse 35% 35% at 84% 38%,rgba(var(--pearl-b),.48),transparent 100%),
+ radial-gradient(ellipse 42% 39% at 17% 69%,rgba(var(--pearl-c),.48),transparent 100%),
+ radial-gradient(circle at 38% 34%,rgba(255,255,255,.82) 0%,rgba(255,255,255,.64) 34%,rgba(var(--pearl-a),.28) 60%,rgba(var(--pearl-b),.58) 84%,rgba(var(--pearl-c),.66) 95%,rgba(255,255,255,.86) 100%);
  background-clip:border-box;
- box-shadow:inset 0 0 0 1px #ffffffc9,inset 0 0 8px rgba(var(--pearl-a),.28),inset -4px -6px 12px rgba(var(--pearl-b),.19),0 0 0 1px rgba(255,255,255,.64),0 4px 12px #6472a81e;
+ box-shadow:inset 1px 2px 3px #ffffffc9,inset -3px -4px 8px rgba(84,84,144,.12),0 0 0 1px rgba(255,255,255,.50),3px 6px 12px -4px rgba(91,91,145,.20),7px 12px 24px -8px rgba(91,103,154,.16);
 }
 #play .pair-arena[data-mode="bubbles"] .pair-grid.pair-floating .pair:not(.matched):not(.pair-error)::before{
  inset:0;border-radius:50%;
  background:radial-gradient(ellipse at 24% 14%,#fff9,transparent 45%),conic-gradient(from var(--pearl-angle),#fff1c8 0%,rgba(var(--pearl-b),.96) 11%,#f8c3e9 23%,#d6ccff 35%,#9fddfb 48%,#b1efde 62%,#fff0c1 75%,rgba(var(--pearl-a),.96) 87%,#fff1c8 100%);
  -webkit-mask:radial-gradient(circle,transparent 48%,#0002 57%,#0009 69%,#000e 82%,#000 94%,#0007 100%);
  mask:radial-gradient(circle,transparent 48%,#0002 57%,#0009 69%,#000e 82%,#000 94%,#0007 100%);
- opacity:.92;
+ opacity:.73;
 }
 #play .pair-arena[data-mode="bubbles"] .pair-grid.pair-floating .pair:not(.matched):not(.pair-error)::after{
- background:radial-gradient(ellipse 24% 7% at 30% 16%,#fff 0%,#fffffff5 35%,transparent 100%),radial-gradient(ellipse 8% 3% at 55% 9%,#fff 0%,transparent 92%),radial-gradient(ellipse 30% 4% at 57% 91%,#ffffffea 0%,transparent 100%),radial-gradient(ellipse 5% 21% at 93% 46%,#ffffffa8 0%,transparent 100%);
- transform:rotate(-30deg);
+ background:radial-gradient(ellipse 22% 8% at 30% 17%,#fff 0%,#fffffff2 35%,transparent 100%),radial-gradient(ellipse 7% 3% at 48% 11%,#ffffffdf 0%,transparent 92%),radial-gradient(ellipse 23% 4% at 68% 89%,#ffffff9c 0%,transparent 100%);
+ transform:rotate(-24deg);
 }
 #play .pair-arena[data-mode="bubbles"] .pair-grid.pair-floating .pair:not(.matched):not(.pair-error).selected{
  border-color:#547dcb;box-shadow:0 0 0 3px #789de6a8,0 0 21px #8caef3b0,inset 0 0 9px #fff;
 }
 #play .pair-arena[data-mode="bubbles"] .pair-grid.pair-floating .pair-label{
- color:inherit;text-shadow:0 0 3px #fff,0 0 6px #fff,0 1px 1px #fffd;font-weight:750;
+ color:inherit;text-shadow:0 1px 2px #ffffffb8,0 0 3px #ffffff99;font-weight:750;
 }
 #play .pair-arena .pair-stage{display:none;align-items:center;justify-content:center;gap:6px;color:#625b87;font-size:12px;font-weight:700;letter-spacing:.015em;text-align:center;min-height:20px;flex:none}
 #play .pair-arena[data-mode="bubbles"] .pair-stage{display:flex}

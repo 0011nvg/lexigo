@@ -83,23 +83,18 @@ async function run(viewport){
  await page.getByRole('button',{name:'Английское слово: '+first.en,exact:true}).click();
  await page.getByRole('button',{name:'Перевод: '+first.ru,exact:true}).click();
  assert.equal(await page.evaluate(()=>game.matched),1);
- // The three arenas use the same pairs and reveal real rewards.
- await page.evaluate(()=>start('pairs'));
- await page.locator('[data-pair-mode="puzzle"]').click();
- assert.equal(await page.locator('.pair-picture-cover').count(),8/2);
- const puzzleWord=await page.evaluate(()=>game.words[0]);
- await page.getByRole('button',{name:'Английское слово: '+puzzleWord.en,exact:true}).click();
- await page.getByRole('button',{name:'Перевод: '+puzzleWord.ru,exact:true}).click();
- assert.equal(await page.locator('.pair-picture-cover.revealed').count(),1);
- assert.equal(await page.locator('[data-pair-mode="magic"]').isDisabled(),true);
- await page.evaluate(()=>start('pairs'));
- await page.locator('[data-pair-mode="treasure"]').click();
- assert.equal(await page.locator('.pair-column-heading').count(),2);
- const treasureWord=await page.evaluate(()=>game.words[0]);
- await page.getByRole('button',{name:'Английское слово: '+treasureWord.en,exact:true}).click();
- await page.getByRole('button',{name:'Перевод: '+treasureWord.ru,exact:true}).click();
- assert.equal(await page.locator('.pair-treasure-gem.collected').count(),1);
- await page.evaluate(()=>{localStorage.removeItem('lexigo_pair_arena');start('pairs')});
+ // Single mixed-language board: matched tiles remain in place and disabled.
+ assert.equal(await page.locator('.pair-grid').count(),1);
+ assert.equal(await page.locator('.pair-grid .pair[data-side="en"]').count(),4);
+ assert.equal(await page.locator('.pair-grid .pair[data-side="ru"]').count(),4);
+ assert.equal(await page.locator('.pair-grid .pair.matched:disabled').count(),2);
+ assert.equal(await page.locator('.pair-grid .pair').count(),8);
+ assert.equal(await page.locator('[data-pair-mode]').count(),0);
+ assert.equal(await page.locator('.pair-leaderboard').isVisible(),false);
+ assert.equal(await page.locator('.pair-progress-track').getAttribute('aria-valuenow'),'1');
+ await page.evaluate(()=>{localStorage.setItem('lexigo_pair_arena','treasure');start('pairs')});
+ assert.equal(await page.locator('.pair-grid .pair').count(),8,'Old theme preference does not change the board');
+ assert.equal(await page.locator('.pair-arena').getAttribute('data-mode'),'magic');
  // A restarted round must not be affected by stale callbacks from the previous round.
  await page.evaluate(()=>start('pairs'));
  assert.equal(await page.locator('#play .pair-leaderboard').count(),1,'Only one active leaderboard');

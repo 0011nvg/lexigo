@@ -89,3 +89,49 @@
 /* Большое поле кристаллов на телефоне и компьютере. */
 @media screen {body[data-page="play"] .cq-simple{max-width:none!important}body[data-page="play"] .cq-simple .cq-stage{width:min(100%,max(280px,calc(100dvh - 120px)))!important;max-width:none!important}}
 @media screen and (max-width:600px){body[data-page="play"] #game:has(.cq-simple){padding-left:6px!important;padding-right:6px!important}}
+
+/* Lexi Match: three compact game arenas; no layout shift after a correct pair. */
+#play .pair-arena{display:grid;gap:8px;padding:10px;border:1px solid #d5def4;border-radius:20px;background:linear-gradient(145deg,#f6f4ff,#eaf5ff);color:#26365a;min-width:0}
+#play .pair-arena[hidden],#play .pair-leaderboard[hidden]{display:none!important}
+#play .pair-mode-picker{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:5px}
+#play .pair-mode-choice{border:1px solid #cdd8f0;border-radius:12px;padding:7px 5px;background:#fff;color:#34466c;font-size:clamp(11px,1.3vw,14px);line-height:1.2;font-weight:750;min-height:37px}
+#play .pair-mode-choice[aria-pressed=true]{background:#e8e2ff;border-color:#9685de;color:#4a369e;box-shadow:0 2px 0 #b6a8ee}
+#play .pair-mode-choice:disabled:not([aria-pressed=true]){opacity:.6;cursor:default}
+#play .pair-hud{display:grid;grid-template-columns:auto minmax(0,1fr) auto;gap:8px;background:#ffffffb8;border:1px solid #dce5f7;min-height:36px}
+#play .pair-hud strong{font-size:clamp(13px,1.7vw,18px)}
+#play #pairProgress{white-space:nowrap;font-size:12px;font-weight:750}
+#play .pair-cheer{font-size:clamp(11px,1.4vw,14px);font-weight:750;line-height:1.2;text-align:center}
+#play .pair-cheer-win{color:#23734c}#play .pair-cheer-miss{color:#9a522a}
+#play .pair-arena-stage{display:grid;gap:9px;min-width:0}
+#play .pair-grid{margin:0!important;align-content:start}
+#play .pair-grid .pair{position:relative;min-width:0;min-height:50px!important;border-radius:13px;border:2px solid #ced8f1;background:linear-gradient(145deg,#fff,#edf1ff);box-shadow:0 3px 0 #c7d1ed;color:#26375e;font-size:clamp(12px,1.6vw,16px)!important;overflow-wrap:anywhere;line-height:1.22!important}
+#play .pair-grid .pair.selected{border-color:#8c6ce5;background:linear-gradient(145deg,#f1e8ff,#dad0ff);box-shadow:0 0 0 2px #b6a6f2,0 3px 0 #a899df;color:#49368b}
+#play .pair-grid .pair.pair-error{border-color:#e5a0ae;background:#fff0f2}
+#play .pair-grid .pair.matched{pointer-events:none;box-shadow:none;background:#d4f4e3;color:#23734c;border-color:#8ed1ab;opacity:.22;transform:scale(.92)}
+#play .pair-arena-magic{background:radial-gradient(ellipse at 15% 0,#e9e1ff,transparent 58%),linear-gradient(145deg,#f4f1ff,#e6f4ff)}
+#play .pair-arena-magic .pair-grid .pair.matched{animation:pairMagicClear .48s ease both;opacity:0}
+@keyframes pairMagicClear{0%{opacity:1;transform:scale(1);box-shadow:0 0 22px #a986fa}35%{opacity:1;transform:scale(1.06);background:#d6ffda;box-shadow:0 0 28px #f4c968}100%{opacity:0;transform:scale(.65)}}
+#play .pair-arena-puzzle{background:linear-gradient(145deg,#fff5e3,#f1eafd)}
+#play .pair-reward{display:grid;justify-items:center;align-content:center;gap:6px;min-width:0;padding:8px;background:#ffffffb8;border-radius:14px;border:1px solid #ded5ee;color:#4d3e79}
+#play .pair-reward-label{font-size:12px;text-align:center;line-height:1.25}
+#play .pair-picture-board{position:relative;aspect-ratio:3/2;width:min(100%,210px);overflow:hidden;border-radius:10px;background:#cfc8ef}
+#play .pair-picture-board img{width:100%;height:100%;object-fit:cover;display:block}
+#play .pair-picture-cover{position:absolute;display:grid;place-items:center;background:linear-gradient(145deg,#8878c8,#6353a6);border:1px solid #aa9bdf;color:#f0e9ff;font-size:20px;transition:opacity .42s,transform .42s;transform-origin:center}
+#play .pair-picture-cover.revealed{opacity:0;transform:scale(.7);pointer-events:none}
+#play .pair-arena-treasure{background:linear-gradient(145deg,#e1f4ff,#eef8e8)}
+#play .pair-arena-treasure .pair-grid{grid-template-columns:repeat(2,minmax(0,1fr))!important}
+#play .pair-arena-treasure .pair-grid .pair:nth-child(odd):not(.matched):not(.selected):not(.pair-error){background:linear-gradient(145deg,#fff,#e3f1ff)}
+#play .pair-arena-treasure .pair-grid .pair:nth-child(even):not(.matched):not(.selected):not(.pair-error){background:linear-gradient(145deg,#fff,#fff1d8)}
+#play .pair-column-heading{text-align:center;color:#3b5277;font-size:12px}
+#play .pair-treasure{color:#76501a;border-color:#e0d1a5;background:linear-gradient(145deg,#fff9e6,#fff0cf)}
+#play .pair-chest{font-size:clamp(35px,6vw,62px);line-height:1.1}
+#play .pair-treasure-gems{display:flex;flex-wrap:wrap;justify-content:center;gap:5px}
+#play .pair-treasure-gem{font-size:18px;color:#cfc6ac;opacity:.45}
+#play .pair-treasure-gem.collected{color:#26a6c4;opacity:1;text-shadow:0 0 9px #a7f2ff;animation:pairGemPop .4s ease both}
+@keyframes pairGemPop{0%{transform:scale(.6)}55%{transform:scale(1.4)}100%{transform:scale(1)}}
+#play .pair-reward-finished{margin:8px auto;width:min(100%,340px)}
+#play .pair-reward-finished .pair-picture-board{width:min(100%,300px)}
+@media(min-width:700px){#play .pair-arena-puzzle .pair-arena-stage,#play .pair-arena-treasure .pair-arena-stage{grid-template-columns:minmax(130px,190px) minmax(0,1fr);align-items:start}}
+@media(max-width:600px){#play .pair-arena{padding:7px;gap:6px}#play .pair-grid{gap:6px!important}#play .pair-grid .pair{min-height:48px!important;padding:6px!important}#play .pair-picture-board{width:min(100%,145px)}#play .pair-treasure{grid-template-columns:auto auto 1fr;align-items:center;justify-items:start}#play .pair-chest{font-size:35px}}
+@media(max-width:360px){#play .pair-arena:not(.pair-arena-treasure) .pair-grid{grid-template-columns:repeat(2,minmax(0,1fr))!important}}
+@media(prefers-reduced-motion:reduce){#play .pair-arena *{animation:none!important;transition:none!important}}

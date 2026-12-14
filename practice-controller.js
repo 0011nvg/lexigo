@@ -135,20 +135,71 @@ function speak(s){if(window.LexiSpeech)return LexiSpeech.speak(s);if(!audioAvail
 function pairScores(){try{return LexigoLocalStorage.read('lexigo_pair_scores')}catch{return []}}
 function savePairScore(entry){const scores=[...pairScores(),entry].sort((a,b)=>a.seconds-b.seconds||a.mistakes-b.mistakes).slice(0,100);try{LexigoLocalStorage.write('lexigo_pair_scores',scores)}catch{}return scores}
 function renderPairLeaderboard(root,scores){const table=document.createElement('section');table.className='pair-leaderboard';const heading=document.createElement('h3');heading.textContent='🏅 Мои рекорды на этом устройстве (столько же пар)';table.append(heading);const list=document.createElement('ol');scores.slice(0,5).forEach(x=>{const li=document.createElement('li');li.textContent=x.pairs+' пар · '+x.seconds+' сек. · '+x.mistakes+' ошибок';list.append(li)});if(!scores.length){const p=document.createElement('p');p.textContent='Пока нет результатов. Твой первый рекорд ждёт!';table.append(p)}else table.append(list);root.append(table)}
-function renderPairs(){const current=game,w=current.words,items=shuffle(w.flatMap(x=>[{id:x.id,side:'en',text:x.en},{id:x.id,side:'ru',text:x.ru}]));game.pairStart=performance.now();game.pairMistakes=0;game.matched=0;
- $('counter').textContent='0 / '+w.length+' пар';$('bar').style.width='0%';const p=$('play');p.innerHTML='<p class="muted pair-instruction">Найди пары как можно быстрее. Ошибки не завершают игру — попробуй ещё!</p><div class="pair-hud"><strong id="pairTime">0.0 с</strong><span id="pairProgress">0 из '+w.length+' пар</span></div>';const grid=document.createElement('div');grid.className='pairs pair-grid';p.append(grid);let choice=null;
- const clock=setInterval(()=>{if(game!==current||!document.getElementById('pairTime')){clearInterval(clock);return}document.getElementById('pairTime').textContent=((performance.now()-game.pairStart)/1000).toFixed(1)+' с'},100);
- LexigoGameEngine.pairs(grid,{tiles:items.map(x=>({...x,wordId:x.id,id:x.id+':'+x.side,label:(x.side==='en'?'Английское слово: ':'Перевод: ')+x.text})),onPair:(first,x)=>{
- if(game!==current)return {correct:false,complete:true};
- const correct=localGameAdapter.pairCorrect(first,x);
- if(correct){
-  game.matched++;record(w.find(v=>v.id===x.wordId),true);$('counter').textContent=game.matched+' / '+w.length+' пар';$('pairProgress').textContent=game.matched+' из '+w.length+' пар';$('bar').style.width=(game.matched/w.length*100)+'%';
-  if(game.matched===w.length){saveLearningAttempt(game,true);clearInterval(clock);const elapsed=Math.round((performance.now()-game.pairStart)/100)/10;const scores=savePairScore({pairs:w.length,seconds:elapsed,mistakes:game.pairMistakes});p.querySelector('.pair-leaderboard')?.remove();clearInterval(tick);$('timer').textContent='⏱ '+elapsed+' с';const done=document.createElement('div');done.className='pair-finish';done.innerHTML='<h3>🎉 Все пары найдены!</h3><p>Время: <strong>'+elapsed+' с</strong> · Ошибок: <strong>'+game.pairMistakes+'</strong></p>';p.append(done);renderPairLeaderboard(p,scores.filter(x=>x.pairs===w.length).sort((a,b)=>a.seconds-b.seconds||a.mistakes-b.mistakes));p.append(...againActions(game,'Сыграть ещё','btn good'));window.LexigoResults?.decorate(game,elapsed,true)}
- }else{game.pairMistakes++;if(game.assignmentId)game.events.push({wordId:null,mode:'pairs',correct:false,hinted:false,retry:false,pairError:true})}
- return {correct,complete:game.matched===w.length};
+/* Three distinct pair arenas share the existing learning and assignment pipeline. */
+const PAIR_MODES={magic:{name:'Магические пары',icon:'✦',hint:'Соединяй слова и создавай комбо!'},puzzle:{name:'Пазл с Лекси',icon:'🧩',hint:'Открывай картинку по одному фрагменту.'},treasure:{name:'Сокровища',icon:'💎',hint:'Соединяй английское слово и перевод, чтобы открыть сундук.'}};
+const PAIR_ART=['assets/lexi-travel-5-v2.webp','assets/lexi-travel-6-v2.webp','assets/lexi-travel-7-v2.webp','assets/lexi-travel-8-v2.webp','assets/lexi-travel-9-v2.webp','assets/lexi-travel-10-v2.webp','assets/lexi-travel-11-v2.webp'];
+function pairModePreference(){try{const mode=localStorage.getItem('lexigo_pair_arena');return Object.hasOwn(PAIR_MODES,mode)?mode:'magic'}catch{return 'magic'}}
+function pairCollection(){try{const a=JSON.parse(localStorage.getItem('lexigo_pair_pictures')||'[]');return Array.isArray(a)?a.filter(x=>PAIR_ART.includes(x)):[]}catch{return []}}
+function pairElement(tag,cls,text){const n=document.createElement(tag);if(cls)n.className=cls;if(text!==undefined)n.textContent=text;return n}
+function renderPairs(mode=pairModePreference()){
+ const current=game,w=current.words,p=$('play');if(!Object.hasOwn(PAIR_MODES,mode))mode='magic';
+ clearInterval(current.pairClock);current.pairEngine?.dispose();clearInterval(tick);tick=null;
+ const tiles=w.flatMap(x=>[{id:x.id,side:'en',text:x.en},{id:x.id,side:'ru',text:x.ru}]);
+ let items=shuffle(tiles);
+ if(mode==='treasure'){const en=shuffle(tiles.filter(x=>x.side==='en')),ru=shuffle(tiles.filter(x=>x.side==='ru'));items=en.flatMap((x,i)=>[x,ru[i]])}
+ current.pairArena=mode;current.pairStart=null;current.pairMistakes=0;current.matched=0;current.pairCombo=0;current.pairBestCombo=0;
+ try{localStorage.setItem('lexigo_pair_arena',mode)}catch{}
+ $('counter').textContent='0 / '+w.length+' пар';$('bar').style.width='0%';$('timer').textContent='';
+ p.replaceChildren();const arena=pairElement('section','pair-arena pair-arena-'+mode);arena.dataset.mode=mode;p.append(arena);
+ const selector=pairElement('div','pair-mode-picker');selector.setAttribute('role','group');selector.setAttribute('aria-label','Вариант игры');
+ for(const [id,info] of Object.entries(PAIR_MODES)){const b=pairElement('button','pair-mode-choice',info.icon+' '+info.name);b.type='button';b.dataset.pairMode=id;b.setAttribute('aria-pressed',String(id===mode));b.onclick=()=>{if(id!==mode&&game===current&&!current.matched&&!current.pairMistakes)renderPairs(id)};selector.append(b)}
+ arena.append(selector);
+ const hud=pairElement('div','pair-hud');const clockLabel=pairElement('strong','', '0.0 с');clockLabel.id='pairTime';const status=pairElement('span','pair-cheer',PAIR_MODES[mode].hint);status.setAttribute('role','status');const progressLabel=pairElement('span','', '0 из '+w.length+' пар');progressLabel.id='pairProgress';hud.append(clockLabel,status,progressLabel);arena.append(hud);
+ const stage=pairElement('div','pair-arena-stage');arena.append(stage);
+ let reward=null,cover=[],art=null,treasures=[];
+ if(mode==='puzzle'){
+  const collected=pairCollection(),unseen=PAIR_ART.filter(x=>!collected.includes(x));art=shuffle(unseen.length?unseen:PAIR_ART.slice())[0];
+  reward=pairElement('div','pair-reward pair-picture');const title=pairElement('b','pair-reward-label','Секретная картинка · '+collected.length+'/'+PAIR_ART.length+' в коллекции');const board=pairElement('div','pair-picture-board');board.setAttribute('role','img');board.setAttribute('aria-label','Скрытая картинка с Лекси');
+  const img=pairElement('img');img.src=art;img.alt='';board.append(img);
+  const rows=Math.ceil(w.length/3);let index=0;
+  for(let row=0;row<rows;row++){const cols=Math.min(3,w.length-index);for(let col=0;col<cols;col++){const tile=pairElement('span','pair-picture-cover','✧');tile.style.cssText='left:'+col/cols*100+'%;top:'+row/rows*100+'%;width:'+100/cols+'%;height:'+100/rows+'%';tile.setAttribute('aria-hidden','true');cover.push(tile);board.append(tile);index++}}
+  cover=shuffle(cover);reward.append(title,board);stage.append(reward);
+ }
+ if(mode==='treasure'){
+  reward=pairElement('div','pair-reward pair-treasure');const title=pairElement('b','pair-reward-label','Сундук Лекси');const chest=pairElement('div','pair-chest','🧰');chest.setAttribute('aria-hidden','true');const gems=pairElement('div','pair-treasure-gems');for(let i=0;i<w.length;i++){const gem=pairElement('span','pair-treasure-gem','◆');gem.setAttribute('aria-hidden','true');gems.append(gem);treasures.push(gem)}reward.append(title,chest,gems);stage.append(reward);
+ }
+ const grid=pairElement('div','pairs pair-grid');stage.append(grid);
+ if(mode==='treasure'){grid.append(pairElement('b','pair-column-heading','English'),pairElement('b','pair-column-heading','Русский'))}
+ const clock=setInterval(()=>{if(game!==current||!clockLabel.isConnected){clearInterval(clock);return}if(current.pairStart!==null)clockLabel.textContent=((performance.now()-current.pairStart)/1000).toFixed(1)+' с'},100);current.pairClock=clock;
+ const scoreFilter=x=>x.pairs===w.length&&(x.arena||'magic')===mode;
+ current.pairEngine=LexigoGameEngine.pairs(grid,{tiles:items.map(x=>({...x,wordId:x.id,id:x.id+':'+x.side,label:(x.side==='en'?'Английское слово: ':'Перевод: ')+x.text})),onSelect:()=>{if(current.pairStart===null)current.pairStart=performance.now()},onPair:(first,x)=>{
+  if(game!==current)return {correct:false,complete:true};
+  if(current.pairStart===null)current.pairStart=performance.now();
+  selector.querySelectorAll('button').forEach(b=>b.disabled=true);
+  const correct=localGameAdapter.pairCorrect(first,x);
+  if(correct){
+   current.matched++;current.pairCombo++;current.pairBestCombo=Math.max(current.pairBestCombo,current.pairCombo);
+   const word=w.find(v=>v.id===x.wordId);record(word,true);
+   const combo=current.pairCombo;status.textContent=combo>=2?'✦ Комбо ×'+combo+'!': '✓ Well done!';status.classList.remove('pair-cheer-miss');status.classList.add('pair-cheer-win');
+   if(mode==='puzzle'){cover[current.matched-1]?.classList.add('revealed');reward.querySelector('.pair-picture-board').setAttribute('aria-label','Открыто '+current.matched+' из '+w.length+' фрагментов')}
+   if(mode==='treasure'){treasures[current.matched-1]?.classList.add('collected');reward.querySelector('.pair-reward-label').textContent='Сокровища: '+current.matched+' / '+w.length}
+   $('counter').textContent=current.matched+' / '+w.length+' пар';progressLabel.textContent=current.matched+' из '+w.length+' пар';$('bar').style.width=(current.matched/w.length*100)+'%';
+   if(current.matched===w.length){
+    if(mode==='puzzle'){const gallery=[...new Set([...pairCollection(),art])];try{localStorage.setItem('lexigo_pair_pictures',JSON.stringify(gallery))}catch{}reward.querySelector('.pair-reward-label').textContent='Картинка открыта! · '+gallery.length+'/'+PAIR_ART.length+' в коллекции';reward.querySelector('.pair-picture-board').setAttribute('aria-label','Картинка с Лекси полностью открыта')}
+    if(mode==='treasure'){reward.querySelector('.pair-chest').textContent='🏆';reward.querySelector('.pair-reward-label').textContent='Сундук открыт!'}
+    saveLearningAttempt(current,true);clearInterval(clock);const elapsed=Math.round((performance.now()-current.pairStart)/100)/10;const scores=savePairScore({arena:mode,pairs:w.length,seconds:elapsed,mistakes:current.pairMistakes});p.querySelector('.pair-leaderboard')?.remove();$('timer').textContent='⏱ '+elapsed+' с';
+    const done=pairElement('div','pair-finish');done.append(pairElement('h3','','🎉 Все пары найдены!'),pairElement('p','','Время: '+elapsed+' с · Ошибок: '+current.pairMistakes+' · Лучшее комбо: ×'+current.pairBestCombo));p.append(done);
+    renderPairLeaderboard(p,scores.filter(scoreFilter));p.append(...againActions(current,'Сыграть ещё','btn good'));window.LexigoResults?.decorate(current,elapsed,true);
+    if(reward){const result=p.querySelector('.lesson-result');if(result){result.insertBefore(reward,result.querySelector('.result-actions'));reward.classList.add('pair-reward-finished')}}
+    arena.hidden=true;
+   }
+  }else{
+   current.pairMistakes++;current.pairCombo=0;status.textContent='Try again!';status.classList.remove('pair-cheer-win');status.classList.add('pair-cheer-miss');
+   if(current.assignmentId)current.events.push({wordId:null,mode:'pairs',correct:false,hinted:false,retry:false,pairError:true});
+  }
+  return {correct,complete:current.matched===w.length};
  }});
-
- renderPairLeaderboard(p,pairScores().filter(x=>x.pairs===w.length).sort((a,b)=>a.seconds-b.seconds||a.mistakes-b.mistakes))
+ renderPairLeaderboard(p,pairScores().filter(scoreFilter));p.querySelector('.pair-leaderboard').hidden=true;
 }
 const localGameAdapter=LexigoLocalGameAdapter.create({getState:()=>game,shuffle,normalize,audioAvailable,speak,record,renderQuestion,answerUI,textAnswerHints});
 init();if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',launchAssignment,{once:true});else launchAssignment();

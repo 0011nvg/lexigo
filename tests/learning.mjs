@@ -114,6 +114,12 @@ async function run(viewport){
  await page.locator('.pair-grid.pair-floating').waitFor();
  assert.ok(await page.locator('.pair-grid .pair').evaluateAll(nodes=>nodes.every(e=>{const r=e.getBoundingClientRect();return Math.abs(r.width-r.height)<1})), 'Bubbles are true circles');
  await page.emulateMedia({reducedMotion:'no-preference'});
+ const aurora=await page.locator('.pair-grid.pair-floating').evaluate(grid=>{const style=getComputedStyle(grid,'::before');return {name:style.animationName,duration:style.animationDuration,background:style.backgroundImage}});
+ assert.equal(aurora.name,'lexiAuroraWaveA','Aurora runs on the actual playing field');
+ assert.equal(aurora.duration,'8s');
+ assert.ok(aurora.background.includes('radial-gradient'));
+ const initialAurora=await page.locator('.pair-grid.pair-floating').evaluate(grid=>Number(getComputedStyle(grid,'::before').opacity));
+ await page.waitForFunction(old=>Math.abs(Number(getComputedStyle(document.querySelector('.pair-grid.pair-floating'),'::before').opacity)-old)>.035,initialAurora,{timeout:5000});
  const bubblePositions=await page.locator('.pair-grid .pair').evaluateAll(nodes=>nodes.map(e=>({x:parseFloat(e.style.left),y:parseFloat(e.style.top)})));
  await page.waitForFunction(old=>[...document.querySelectorAll('.pair-grid .pair')].some((e,i)=>Math.hypot(parseFloat(e.style.left)-old[i].x,parseFloat(e.style.top)-old[i].y)>35),bubblePositions,{timeout:6000});
  await page.emulateMedia({reducedMotion:'reduce'});

@@ -258,7 +258,7 @@ body[data-page="play"] #play .pair-arena .pair-grid .pair{white-space:nowrap!imp
  background-image:radial-gradient(ellipse at 18% 22%,#fff5ffb8,transparent 55%),radial-gradient(ellipse at 82% 15%,#c9e8f4aa,transparent 58%),radial-gradient(ellipse at 78% 86%,#d1efe5a8,transparent 57%),radial-gradient(ellipse at 8% 85%,#ead4f5b0,transparent 59%),linear-gradient(125deg,#dce5fc,#fff4f8 32%,#e0f3f1 65%,#e9def9);
  background-size:160% 150%,155% 150%,155% 150%,150% 160%,250% 250%;
  background-position:0% 0%,100% 0%,100% 100%,0% 100%,0% 50%;
- animation:lexiPearlAurora 24s ease-in-out infinite alternate;
+ animation:none;
 }
 @keyframes lexiPearlAurora{
  0%{background-position:0% 0%,100% 0%,100% 100%,0% 100%,0% 50%}
@@ -296,3 +296,41 @@ body[data-page="play"] #play .pair-arena .pair-grid .pair{white-space:nowrap!imp
 #play .pair-stage[data-stage="1"] i:nth-child(1),#play .pair-stage[data-stage="2"] i:nth-child(-n+2),#play .pair-stage[data-stage="3"] i{background:#8876c3;box-shadow:0 0 6px #a597d580}
 #play .pair-arena[data-stage="3"] .pair-stage{color:#694ba1}
 @media(prefers-reduced-motion:reduce){#play .pair-arena[data-mode="bubbles"]{animation:none!important}}
+
+/* Visible aurora: a separate composited layer inside the playfield, including fullscreen.
+   A colorful static base is retained when reduced motion is requested. */
+#play .pair-arena[data-mode="bubbles"] .pair-grid.pair-floating{
+ background:linear-gradient(130deg,#e3d6fa 0%,#f8e4ed 35%,#cde9f7 65%,#d1f1e7 100%);
+ isolation:isolate;
+}
+#play .pair-arena[data-mode="bubbles"] .pair-grid.pair-floating::before,
+#play .pair-arena[data-mode="bubbles"] .pair-grid.pair-floating::after{
+ content:'';position:absolute;inset:-28%;display:block;z-index:-1;pointer-events:none;
+ border-radius:0;transform-origin:center;will-change:transform,opacity;
+}
+#play .pair-arena[data-mode="bubbles"] .pair-grid.pair-floating::before{
+ background:radial-gradient(ellipse at 23% 30%,#c3a9eddf,transparent 48%),radial-gradient(ellipse at 77% 21%,#f3bde4df,transparent 49%),radial-gradient(ellipse at 69% 80%,#a8e8d8df,transparent 53%),radial-gradient(ellipse at 14% 82%,#b5d8f6df,transparent 51%);
+ opacity:.86;transform:translate(-8%,-6%) rotate(-12deg);
+}
+#play .pair-arena[data-mode="bubbles"] .pair-grid.pair-floating::after{
+ background:radial-gradient(ellipse at 18% 21%,#a8d7f4e0,transparent 53%),radial-gradient(ellipse at 79% 26%,#b7b0f3df,transparent 48%),radial-gradient(ellipse at 70% 82%,#f6c6dce0,transparent 51%),radial-gradient(ellipse at 16% 78%,#b9efdde0,transparent 51%);
+ opacity:.14;transform:translate(8%,6%) rotate(9deg);
+}
+@media(prefers-reduced-motion:no-preference){
+ #play .pair-arena[data-mode="bubbles"] .pair-grid.pair-floating::before{animation:lexiAuroraWaveA 8s ease-in-out infinite alternate!important}
+ #play .pair-arena[data-mode="bubbles"] .pair-grid.pair-floating::after{animation:lexiAuroraWaveB 8s ease-in-out infinite alternate!important}
+}
+@keyframes lexiAuroraWaveA{
+ 0%{opacity:.9;transform:translate(-8%,-6%) rotate(-12deg)}
+ 50%{opacity:.55;transform:translate(2%,5%) rotate(3deg)}
+ 100%{opacity:.12;transform:translate(12%,9%) rotate(17deg)}
+}
+@keyframes lexiAuroraWaveB{
+ 0%{opacity:.12;transform:translate(8%,6%) rotate(9deg)}
+ 50%{opacity:.55;transform:translate(-3%,-1%) rotate(-4deg)}
+ 100%{opacity:.9;transform:translate(-11%,-8%) rotate(-19deg)}
+}
+@media(prefers-reduced-motion:reduce){
+ #play .pair-arena[data-mode="bubbles"] .pair-grid.pair-floating::before,
+ #play .pair-arena[data-mode="bubbles"] .pair-grid.pair-floating::after{animation:none!important;will-change:auto}
+}

@@ -88,6 +88,8 @@ async function run(viewport){
  assert.equal(await page.locator('.pair-grid .pair[data-side="en"]').count(),4);
  assert.equal(await page.locator('.pair-grid .pair[data-side="ru"]').count(),4);
  assert.equal(await page.locator('.pair-grid .pair.matched:disabled').count(),2);
+ const tileShape=await page.locator('.pair-grid .pair').first().evaluate(e=>{const r=e.getBoundingClientRect();return r.width/r.height});
+ assert.ok(tileShape>=0.6&&tileShape<=1.5,'Clean Match tiles remain approximately square: '+tileShape);
  assert.equal(await page.locator('.pair-grid .pair').count(),8);
  assert.equal(await page.locator('[data-pair-mode]').count(),0);
  assert.equal(await page.locator('.pair-leaderboard').isVisible(),false);

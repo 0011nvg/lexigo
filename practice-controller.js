@@ -156,7 +156,7 @@ function renderPairs(){
  const progressBlock=pairElement('div','pair-progress-block');const progressLabel=pairElement('strong','', '0 / '+w.length);progressLabel.id='pairProgress';progressBlock.append(pairElement('span','pair-hud-label','ПАРЫ'),progressLabel);
  hud.append(timing,feedback,progressBlock);arena.append(hud);
  const progressRow=pairElement('div','pair-progress-row'),track=pairElement('div','pair-progress-track'),fill=pairElement('i');track.setAttribute('role','progressbar');track.setAttribute('aria-label','Найдено пар');track.setAttribute('aria-valuemin','0');track.setAttribute('aria-valuemax',String(w.length));track.setAttribute('aria-valuenow','0');track.append(fill);progressRow.append(track,pairElement('span','pair-personal-best',best?'Рекорд: '+best.seconds+' с':'Твой первый рекорд!'));arena.append(progressRow);
- const grid=pairElement('div','pairs pair-grid');grid.setAttribute('role','group');grid.setAttribute('aria-label','Перемешанные английские слова и переводы');arena.append(grid);
+ const grid=pairElement('div','pairs pair-grid');grid.setAttribute('role','group');grid.setAttribute('aria-label','Перемешанные английские слова и переводы');grid.style.setProperty('--pair-columns',items.length>12?'6':items.length<=6?'3':'4');arena.append(grid);
  const clock=setInterval(()=>{if(game!==current||!clockLabel.isConnected){clearInterval(clock);return}clockLabel.textContent=((performance.now()-current.pairStart)/1000).toFixed(1)+' с'},100);current.pairClock=clock;
  current.pairEngine=LexigoGameEngine.pairs(grid,{tiles:items.map(x=>({...x,wordId:x.id,id:x.id+':'+x.side,label:(x.side==='en'?'Английское слово: ':'Перевод: ')+x.text})),onPair:(first,x)=>{
   if(game!==current)return {correct:false,complete:true};
@@ -167,8 +167,6 @@ function renderPairs(){
    const combo=current.pairCombo;status.textContent=combo>=2?'Комбо ×'+combo+'!':['Well done!','Great!','Nice!','Excellent!'][current.matched%4];status.classList.remove('pair-cheer-miss');status.classList.add('pair-cheer-win');
    mascot.classList.remove('pair-lexi-happy');void mascot.offsetWidth;mascot.classList.add('pair-lexi-happy');
    pairChime(combo);
-   const a=current.pairEngine.buttons.get(first.id),b=current.pairEngine.buttons.get(x.id);
-   if(a&&b&&!matchMedia('(prefers-reduced-motion: reduce)').matches){const r=grid.getBoundingClientRect(),ar=a.getBoundingClientRect(),br=b.getBoundingClientRect(),line=pairElement('span','pair-link');const ax=ar.left+ar.width/2-r.left,ay=ar.top+ar.height/2-r.top,bx=br.left+br.width/2-r.left,by=br.top+br.height/2-r.top;line.style.cssText='left:'+ax+'px;top:'+ay+'px;width:'+Math.hypot(bx-ax,by-ay)+'px;transform:rotate('+Math.atan2(by-ay,bx-ax)+'rad)';line.setAttribute('aria-hidden','true');grid.append(line);setTimeout(()=>line.remove(),300)}
    $('counter').textContent=current.matched+' / '+w.length+' пар';progressLabel.textContent=current.matched+' / '+w.length;fill.style.width=(current.matched/w.length*100)+'%';track.setAttribute('aria-valuenow',String(current.matched));$('bar').style.width=fill.style.width;
    if(current.matched===w.length){
     saveLearningAttempt(current,true);clearInterval(clock);const elapsed=Math.round((performance.now()-current.pairStart)/100)/10;const scores=savePairScore({arena:'magic',pairs:w.length,seconds:elapsed,mistakes:current.pairMistakes});p.querySelector('.pair-leaderboard')?.remove();$('timer').textContent='⏱ '+elapsed+' с';

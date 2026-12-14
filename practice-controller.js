@@ -303,7 +303,7 @@ function renderPairs(){
   }
   return {correct,complete:current.matched===w.length};
  }});
- items.forEach((tile,i)=>{const button=current.pairEngine.buttons.get(tile.id+':'+tile.side);button.dataset.side=tile.side;button.dataset.tone=String(i%4);button.style.setProperty('--bubble-phase',(-i*0.73)+'s');button.style.setProperty('--bubble-period',(5.8+(i%5)*0.63)+'s');button.replaceChildren(pairElement('span','pair-label',tile.text))});
+ items.forEach((tile,i)=>{const button=current.pairEngine.buttons.get(tile.id+':'+tile.side);button.dataset.side=tile.side;button.dataset.tone=String(i%8);button.style.setProperty('--bubble-phase',(-i*0.73)+'s');button.style.setProperty('--bubble-period',(5.8+(i%5)*0.63)+'s');button.replaceChildren(pairElement('span','pair-label',tile.text))});
  watchPairBoard(grid,arena);
  renderPairLeaderboard(p,pairScores().filter(scoreFilter));p.querySelector('.pair-leaderboard').hidden=true;
 }

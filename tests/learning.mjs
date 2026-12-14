@@ -117,6 +117,8 @@ async function run(viewport){
  const bubblePositions=await page.locator('.pair-grid .pair').evaluateAll(nodes=>nodes.map(e=>({x:parseFloat(e.style.left),y:parseFloat(e.style.top)})));
  await page.waitForFunction(old=>[...document.querySelectorAll('.pair-grid .pair')].some((e,i)=>Math.hypot(parseFloat(e.style.left)-old[i].x,parseFloat(e.style.top)-old[i].y)>35),bubblePositions,{timeout:6000});
  await page.emulateMedia({reducedMotion:'reduce'});
+ assert.equal(await page.locator('.pair-grid .pair[data-tone="7"]').count(),1,'Eight pearl tones');
+ assert.ok(await page.locator('.pair-grid .pair').first().evaluate(e=>getComputedStyle(e).backgroundImage.includes('radial-gradient')),'Layered pearl film');
  const bubbleWord=await page.evaluate(()=>game.words[0]);
  await page.getByRole('button',{name:'Английское слово: '+bubbleWord.en,exact:true}).click();
  await page.getByRole('button',{name:'Перевод: '+bubbleWord.ru,exact:true}).click();

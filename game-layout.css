@@ -194,3 +194,60 @@ body[data-page="play"] #play .pair-arena .pair-grid .pair{white-space:nowrap!imp
 #play .pair-arena[data-mode="bubbles"] .pair-grid .pair.pair-popped{display:none!important;visibility:hidden!important}
 @keyframes lexiBubblePop{0%{scale:1;opacity:1;box-shadow:0 0 0 2px #9ae5bf,0 0 16px #a1e2bd}35%{scale:1.08;opacity:1;box-shadow:0 0 0 3px #a6e8c1,0 0 24px #a1e2bd}100%{scale:.1;opacity:0;visibility:hidden}}
 @media(prefers-reduced-motion:reduce){#play .pair-arena[data-mode="bubbles"] .pair-grid .pair.matched{visibility:hidden!important;animation:none!important}}
+
+/* Pearl Bubble — iridescent soap film, transparent core, optical reflections.
+   The palette affects appearance only; color never indicates which words match. */
+#play .pair-arena[data-mode="bubbles"]{
+ background:linear-gradient(145deg,#f8f9ff,#edf4fa 57%,#f7f5fc);
+ border-color:#e0e5f1;
+}
+#play .pair-arena[data-mode="bubbles"] .pair-grid.pair-floating{
+ background:radial-gradient(ellipse at 18% 18%,#fff9,transparent 58%),radial-gradient(ellipse at 85% 85%,#dcebf044,transparent 65%);
+}
+#play .pair-arena[data-mode="bubbles"] .pair-grid.pair-floating .pair{
+ --pearl-a:132,188,242;--pearl-b:217,157,236;--pearl-c:154,225,222;--pearl-angle:132deg;
+ border:1.5px solid transparent;
+ background:
+ radial-gradient(ellipse at 29% 20%,rgba(255,255,255,.97) 0%,rgba(255,255,255,.48) 14%,transparent 34%),
+ radial-gradient(ellipse at 78% 79%,rgba(var(--pearl-b),.40),transparent 47%),
+ radial-gradient(ellipse at 19% 73%,rgba(var(--pearl-c),.40),transparent 51%),
+ radial-gradient(circle at 46% 43%,rgba(255,255,255,.94) 0%,rgba(255,255,255,.73) 45%,rgba(var(--pearl-a),.22) 70%,rgba(var(--pearl-b),.56) 87%,rgba(var(--pearl-a),.65) 96%,rgba(255,255,255,.82) 100%);
+ background-clip:padding-box;
+ box-shadow:inset 0 0 0 1px rgba(255,255,255,.88),inset 2px 3px 8px rgba(255,255,255,.72),inset -3px -5px 10px rgba(var(--pearl-a),.17),0 0 0 1px rgba(var(--pearl-a),.42),0 5px 14px rgba(95,117,166,.14);
+ color:#293a59;
+}
+#play .pair-arena[data-mode="bubbles"] .pair-grid.pair-floating .pair[data-tone="1"]{--pearl-a:185,158,239;--pearl-b:238,169,211;--pearl-c:151,210,243;--pearl-angle:202deg}
+#play .pair-arena[data-mode="bubbles"] .pair-grid.pair-floating .pair[data-tone="2"]{--pearl-a:241,170,205;--pearl-b:248,209,171;--pearl-c:188,173,239;--pearl-angle:64deg}
+#play .pair-arena[data-mode="bubbles"] .pair-grid.pair-floating .pair[data-tone="3"]{--pearl-a:121,210,198;--pearl-b:164,196,246;--pearl-c:242,203,183;--pearl-angle:290deg}
+#play .pair-arena[data-mode="bubbles"] .pair-grid.pair-floating .pair[data-tone="4"]{--pearl-a:244,199,155;--pearl-b:240,166,210;--pearl-c:167,223,227;--pearl-angle:110deg}
+#play .pair-arena[data-mode="bubbles"] .pair-grid.pair-floating .pair[data-tone="5"]{--pearl-a:162,177,242;--pearl-b:155,222,230;--pearl-c:225,178,232;--pearl-angle:246deg}
+#play .pair-arena[data-mode="bubbles"] .pair-grid.pair-floating .pair[data-tone="6"]{--pearl-a:165,218,237;--pearl-b:190,159,235;--pearl-c:245,194,194;--pearl-angle:18deg}
+#play .pair-arena[data-mode="bubbles"] .pair-grid.pair-floating .pair[data-tone="7"]{--pearl-a:216,169,235;--pearl-b:155,222,200;--pearl-c:249,215,173;--pearl-angle:322deg}
+#play .pair-arena[data-mode="bubbles"] .pair-grid.pair-floating .pair:not(.matched)::before{
+ content:'';position:absolute;inset:1px;width:auto;height:auto;border-radius:50%;pointer-events:none;transform:none;
+ background:conic-gradient(from var(--pearl-angle),rgba(255,255,255,.88),rgba(var(--pearl-a),.85) 13%,rgba(var(--pearl-b),.83) 31%,rgba(255,255,255,.95) 44%,rgba(var(--pearl-c),.85) 61%,rgba(var(--pearl-b),.72) 78%,rgba(var(--pearl-a),.88) 91%,rgba(255,255,255,.88));
+ -webkit-mask:radial-gradient(circle,transparent 65%,#000 73%,#000 96%,transparent 100%);
+ mask:radial-gradient(circle,transparent 65%,#000 73%,#000 96%,transparent 100%);
+ opacity:.86;
+}
+#play .pair-arena[data-mode="bubbles"] .pair-grid.pair-floating .pair:not(.matched)::after{
+ content:'';display:block;position:absolute;inset:0;border-radius:50%;pointer-events:none;
+ background:radial-gradient(ellipse 20% 8% at 29% 19%,#fff 0%,#fffffff2 48%,transparent 80%),radial-gradient(ellipse 8% 4% at 47% 12%,#ffffffdf 0%,transparent 85%),radial-gradient(ellipse 27% 6% at 66% 85%,#ffffffd9 0%,transparent 86%);
+ transform:rotate(-25deg);
+}
+#play .pair-arena[data-mode="bubbles"] .pair-grid.pair-floating .pair-label{
+ color:inherit;font-weight:750;text-shadow:0 1px 2px #fff,0 0 5px #fff;
+}
+#play .pair-arena[data-mode="bubbles"] .pair-grid.pair-floating .pair.selected{
+ border-color:#779be7;box-shadow:0 0 0 3px #8daef077,0 0 20px #9fb9f59e,inset 0 0 12px #fff9;color:#244783;
+}
+#play .pair-arena[data-mode="bubbles"] .pair-grid.pair-floating .pair.matched{
+ background:radial-gradient(circle at 33% 24%,#ffffffed,#dcfae9 42%,#9ee3c3 79%,#76cba9 95%,#f7fff9);
+ border-color:#8ad6b3;color:#205d46;animation:lexiBubblePop .36s ease-out both;
+}
+#play .pair-arena[data-mode="bubbles"] .pair-grid.pair-floating .pair.matched::before,
+#play .pair-arena[data-mode="bubbles"] .pair-grid.pair-floating .pair.matched::after{content:none!important;display:none!important}
+#play .pair-arena[data-mode="bubbles"] .pair-grid.pair-floating .pair.pair-error{
+ background:radial-gradient(circle at 33% 24%,#fff,#fde6ed 55%,#f2b9cb);
+ border-color:#e3a1b5;color:#8e4056;box-shadow:0 0 0 2px #e5a5b366;
+}

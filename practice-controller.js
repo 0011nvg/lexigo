@@ -170,7 +170,7 @@ function fitPairBoard(grid){
 }
 /* Circular moving bubbles: independent trajectories, wall bounce and soft collisions. */
 function floatPairBubbles(grid){
- const cards=[...grid.querySelectorAll('.pair')],W=grid.clientWidth;
+ const cards=[...grid.querySelectorAll('.pair:not(.matched)')],W=grid.clientWidth;
  if(!cards.length||W<80)return null;
  const narrow=W<500,gap=narrow?10:14,edge=6;
  const cols=Math.max(2,Math.min(6,Math.floor(W/(narrow?94:126))));
@@ -230,7 +230,7 @@ function floatPairBubbles(grid){
    b.x+=b.vx*dt;b.y+=b.vy*dt;clamp(b);
   }
   for(let pass=0;pass<3;pass++)for(let i=0;i<bodies.length;i++)for(let j=i+1;j<bodies.length;j++){
-   const a=bodies[i],b=bodies[j];if(fixed[i]&&fixed[j])continue;
+   const a=bodies[i],b=bodies[j];if(a.card.classList.contains('matched')||b.card.classList.contains('matched')||(fixed[i]&&fixed[j]))continue;
    let dx=b.x-a.x,dy=b.y-a.y,d=Math.hypot(dx,dy);const min=a.r+b.r+3;if(d>=min)continue;
    if(d<.001){dx=1;dy=0;d=1}
    const nx=dx/d,ny=dy/d,overlap=min-d,wa=fixed[i]?0:fixed[j]?1:.5,wb=fixed[j]?0:fixed[i]?1:.5;
@@ -287,11 +287,15 @@ function renderPairs(){
    const combo=current.pairCombo;status.textContent=combo>=2?'Комбо ×'+combo+'!':['Well done!','Great!','Nice!','Excellent!'][current.matched%4];status.classList.remove('pair-cheer-miss');status.classList.add('pair-cheer-win');
    mascot.classList.remove('pair-lexi-happy');void mascot.offsetWidth;mascot.classList.add('pair-lexi-happy');
    pairChime(combo);
+   const popping=current.pairArena==='bubbles';
+   if(popping){const caught=[current.pairEngine.buttons.get(first.id),current.pairEngine.buttons.get(x.id)];setTimeout(()=>{for(const button of caught)if(button?.classList.contains('matched'))button.classList.add('pair-popped')},360)}
    $('counter').textContent=current.matched+' / '+w.length+' пар';progressLabel.textContent=current.matched+' / '+w.length;fill.style.width=(current.matched/w.length*100)+'%';track.setAttribute('aria-valuenow',String(current.matched));$('bar').style.width=fill.style.width;
    if(current.matched===w.length){
     saveLearningAttempt(current,true);clearInterval(clock);const elapsed=Math.round((performance.now()-current.pairStart)/100)/10;const scores=savePairScore({arena:current.pairArena,pairs:w.length,seconds:elapsed,mistakes:current.pairMistakes});p.querySelector('.pair-leaderboard')?.remove();$('timer').textContent='⏱ '+elapsed+' с';
+    const showResult=()=>{if(game!==current||!arena.isConnected||arena.hidden)return;
     const done=pairElement('div','pair-finish');done.append(pairElement('h3','','🎉 Все пары найдены!'),pairElement('p','','Время: '+elapsed+' с · Ошибок: '+current.pairMistakes+' · Лучшее комбо: ×'+current.pairBestCombo));p.append(done);
     renderPairLeaderboard(p,scores.filter(scoreFilter));p.append(...againActions(current,'Сыграть ещё','btn good'));closePairFullscreen();window.LexigoResults?.decorate(current,elapsed,true);arena.hidden=true;
+    };if(popping&&!matchMedia('(prefers-reduced-motion: reduce)').matches)setTimeout(showResult,380);else showResult();
    }
   }else{
    current.pairMistakes++;current.pairCombo=0;status.textContent='Try again!';status.classList.remove('pair-cheer-win');status.classList.add('pair-cheer-miss');mascot.classList.remove('pair-lexi-happy');

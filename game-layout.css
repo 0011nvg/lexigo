@@ -187,3 +187,10 @@ body[data-page="play"] #play .pair-arena .pair-grid .pair{white-space:nowrap!imp
 #play .pair-arena[data-mode="bubbles"] .pair-grid.pair-floating .pair.matched{background:radial-gradient(circle at 32% 20%,#e0ffec,#b8efd4 66%,#a1dfbd);border-color:#81cfaa;box-shadow:inset 0 2px 6px #eafff3,0 2px 7px #89c9a8;animation:lexiPairGreen .45s ease both}
 #play .pair-arena[data-mode="bubbles"] .pair-grid.pair-floating .pair.pair-error{background:#fff0f2;border-color:#e1a3b1;box-shadow:0 0 0 2px #e5a5b3}
 @media(prefers-reduced-motion:reduce){#play .pair-arena[data-mode="bubbles"] .pair-grid.pair-floating .pair{animation:none!important}}
+
+/* Found bubbles pop and leave the field; matched Signature cards remain visible. */
+#play .pair-arena[data-mode="bubbles"] .pair-grid .pair.matched{pointer-events:none;animation:lexiBubblePop .36s ease-out both}
+#play .pair-arena[data-mode="bubbles"] .pair-grid.pair-floating .pair.matched{animation:lexiBubblePop .36s ease-out both}
+#play .pair-arena[data-mode="bubbles"] .pair-grid .pair.pair-popped{display:none!important;visibility:hidden!important}
+@keyframes lexiBubblePop{0%{scale:1;opacity:1;box-shadow:0 0 0 2px #9ae5bf,0 0 16px #a1e2bd}35%{scale:1.08;opacity:1;box-shadow:0 0 0 3px #a6e8c1,0 0 24px #a1e2bd}100%{scale:.1;opacity:0;visibility:hidden}}
+@media(prefers-reduced-motion:reduce){#play .pair-arena[data-mode="bubbles"] .pair-grid .pair.matched{visibility:hidden!important;animation:none!important}}

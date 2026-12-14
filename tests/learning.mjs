@@ -121,6 +121,9 @@ async function run(viewport){
  await page.getByRole('button',{name:'Английское слово: '+bubbleWord.en,exact:true}).click();
  await page.getByRole('button',{name:'Перевод: '+bubbleWord.ru,exact:true}).click();
  assert.equal(await page.locator('.pair-grid .pair.matched:disabled').count(),2);
+ await page.waitForFunction(()=>document.querySelectorAll('.pair-grid .pair.pair-popped').length===2);
+ assert.equal(await page.locator('.pair-grid .pair:visible').count(),6,'Matched bubbles disappear from play');
+ assert.equal(await page.evaluate(()=>game.matched),1,'Popping retains learning progress');
  assert.equal(await page.locator('.pair-grid .pair.matched').first().evaluate(e=>getComputedStyle(e,'::after').content),'none');
  await page.evaluate(()=>{localStorage.removeItem('lexigo_pair_style_v2');start('pairs')});
  // A restarted round must not be affected by stale callbacks from the previous round.

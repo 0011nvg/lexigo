@@ -653,3 +653,12 @@ body[data-page="play"] #play.cq-expanded[data-cq-theme]{
 }
 @media(min-aspect-ratio:4/3){body[data-page="play"] #play.cq-expanded[data-cq-theme]{background-size:cover,cover!important}}
 body[data-page="play"] #play.cq-expanded[data-cq-theme] .cq-board{background-color:#0b142be8!important}
+
+/* Short, accessible level-up celebration in every crystal theme. */
+#play .cq-victory .cq-result-lexi{object-fit:contain;filter:drop-shadow(0 5px 8px #f4bc4a55)}
+#play .cq-victory .cq-res-stars{color:#d7900c;text-shadow:0 2px 6px #ffc83a80}
+#play .cq-victory .cq-result-details h2{color:#237139}
+@media(prefers-reduced-motion:no-preference){#play .cq-victory .cq-result-lexi{animation:cqVictoryBounce .65s ease-out 2}#play .cq-victory .cq-res-stars{animation:cqVictoryStars .65s ease-out both}}
+@keyframes cqVictoryBounce{0%,100%{transform:translateY(0)}40%{transform:translateY(-8px) rotate(-5deg)}70%{transform:translateY(-3px) rotate(4deg)}}
+@keyframes cqVictoryStars{0%{transform:scale(.8);opacity:.5}65%{transform:scale(1.12)}100%{transform:scale(1);opacity:1}}
+#play .cq-victory-calm .cq-result-lexi,#play .cq-victory-calm .cq-res-stars{animation:none!important}

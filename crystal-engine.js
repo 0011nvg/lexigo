@@ -1,8 +1,8 @@
 /* LEXI Crystal v4. Straight horizontal/vertical runs only; deterministic and DOM-free. */
 (function(root,factory){const api=factory();if(typeof module==='object'&&module.exports)module.exports=api;else root.LexiCrystalEngine=api;})(typeof self!=='undefined'?self:this,function(){
 'use strict';
-const WORD_POINTS=20,ROUND_MOVES=25,MIN_MOVES=20;
-const wordCount=id=>id<=3?6:id<=9?8:10;
+const WORD_POINTS=20,ROUND_MOVES=16,MIN_MOVES=10;
+const wordCount=id=>id<=3?6:8;
 const wordSteps=(count,min=MIN_MOVES)=>Array.from({length:count},(_,i)=>Math.round((i+1)*min/count));
 const COLORS=['сапфир','аметист','изумруд','рубин','топаз','бирюза','красный рубин','белый бриллиант'];
 const WORLDS=Object.freeze([
@@ -15,7 +15,7 @@ const WORLDS=Object.freeze([
 const names=['Первые кристаллы','Цепная реакция','Цветная россыпь','Новые сокровища','Тайное сокровище','Сверкающая тропа','Хрустальный лабиринт','Морозные грани','Звёздный путь','Корона Лекси'];
 const LEVELS=Array.from({length:15},(_,i)=>{
  const world=Math.floor(i/3),stage=i%3+1,words=wordCount(i+1);
- const target=[1800,2100,2400,2700,1450,1550,1650,1750,1850,1200,1300,1400,1300,1400,1500][i],minMoves=i<5?20:i<9?21:i<12?22:23;
+ const target=[450,500,550,600,520,550,580,600,630,500,530,560,580,610,640][i],minMoves=i<3?10:i<6?11:i<9?12:13;
  const ice=i<4?[]:i<12?[{index:24,layers:4}]:[{index:17,layers:4},{index:31,layers:4}];
  return Object.freeze({id:i+1,world:world+1,stage,name:i===14?'Корона Лекси':names[i%9],size:7,colors:i<4?4:i<9?5:6,moves:ROUND_MOVES,minMoves,target,words,wordSteps:Object.freeze(wordSteps(words,minMoves)),ice:Object.freeze(ice.map(Object.freeze)),rocks:Object.freeze([]),stars:Object.freeze([target,target+200,target+400])});
 });

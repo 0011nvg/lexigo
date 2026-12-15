@@ -41,9 +41,9 @@ const key=()=> 'lexigo_crystal_v4'+(window.LexigoAccountHint?.uid()?':'+window.L
 function load(){try{data=JSON.parse(localStorage.getItem(key())||'null');}catch{}if(!data||typeof data!=='object')data={};if(!data.levels||typeof data.levels!=='object')data.levels={};data.calm=data.calm===true;const oldTheme=data.theme;data.theme=currentTheme();if(oldTheme!==data.theme)persist();}
 function persist(){try{localStorage.setItem(key(),JSON.stringify(data));}catch{}}
 const reduced=()=>data.calm||matchMedia('(prefers-reduced-motion: reduce)').matches;
-const alive=g=>G===g&&game===g.game&&!g.dead;
+const alive=g=>G===g&&game===g.game&&!g.dead&&!g.timedOut;
 const open=id=>id===1||data.levels[id-1]?.won===true;
-function begin(game){end();load();sprite();G={game,st:null,busy:false,sel:null,focus:0,revision:0};startLevel(1);}
+function begin(game){end();load();sprite();G={game,st:null,busy:false,sel:null,focus:0,revision:0};const p=readClock();if(p){G.timedOut=true;G.busy=true;timeoutResult(G,p,Date.now()<p.deadline&&!p.expired);}else startLevel(1);}
 // Keep the entire game (including word dialogs) inside the fullscreen root.
 let nativeExpanded=false,fullscreenWanted=false,fullscreenEpoch=0;
 function expanded(){return !!$('play')?.classList.contains('cq-expanded');}
@@ -55,10 +55,10 @@ async function toggleExpanded(){const root=$('play');if(!G||!root)return;if(full
 function fullscreenButton(){const b=btn(expanded()?'⤡ Свернуть':'⛶ На весь экран','btn secondary cq-fullscreen',toggleExpanded);b.setAttribute('aria-pressed',String(expanded()));b.title=expanded()?'Выйти из полноэкранного режима':'Развернуть игру на весь экран';b.setAttribute('aria-label',b.title);return b;}
 document.addEventListener('fullscreenchange',()=>{if(document.fullscreenElement===$('play')){if(G&&fullscreenWanted){nativeExpanded=true;syncExpanded(true);}else exitExpanded();}else if(nativeExpanded){nativeExpanded=false;fullscreenWanted=false;fullscreenEpoch++;syncExpanded(false);}});
 document.addEventListener('keydown',e=>{if(e.key==='Escape'&&expanded()&&!document.fullscreenElement&&!$('play')?.querySelector('.cq-word,.cq-pause,.cq-theme-dialog')){e.preventDefault();e.stopPropagation();exitExpanded();}},true);
-function end(){if(G){G.dead=true;G=null;}if(fullscreenWanted||expanded()||document.fullscreenElement===$('play'))exitExpanded();const root=$('play');if(root){delete root.dataset.cqView;delete root.dataset.cqTheme;}}
+function end(){if(G){G.dead=true;stopClock(G,false);clearTimeout(G.blastTimer);G=null;}if(fullscreenWanted||expanded()||document.fullscreenElement===$('play'))exitExpanded();const root=$('play');if(root){delete root.dataset.cqView;delete root.dataset.cqTheme;}}
 function heading(text){$('gameTitle').textContent=text;$('timer').textContent='';}
 function showMap(){
- if(!G)return;if(G.st&&G.answers?.length&&!G.attemptSaved){saveLearningAttempt(G.game,false);G.attemptSaved=true;}G.revision++;G.st=null;G.busy=false;heading('💎 Кристалл');$('counter').textContent='Пять миров · '+E.LEVELS.length+' уровней';$('bar').style.width='0%';
+ if(!G||G.clock||G.timedOut)return;if(G.st&&G.answers?.length&&!G.attemptSaved){saveLearningAttempt(G.game,false);G.attemptSaved=true;}G.revision++;G.st=null;G.busy=false;heading('💎 Кристалл');$('counter').textContent='Пять миров · '+E.LEVELS.length+' уровней';$('bar').style.width='0%';
  const map=el('section','cq-map');map.innerHTML='<div class="cq-map-head"><img class="cq-map-lexi" src="assets/lexi-head.webp" alt=""><div><h2>Собери три в ряд</h2><p>Меняй соседние кристаллы местами. Ряд из трёх и более одинаковых по горизонтали или вертикали взрывается: за 3 кристалла — 30 очков, за 4 — 60, за 5 — 100, за 6 — 150, за 7 — 210. Каждый правильный ответ по английскому добавляет 20 очков. Набери цель за 16 ходов. В зависимости от уровня нужно сделать минимум 10–13 удачных ходов. Лекси предложит 6–8 заданий по английскому. Вспоминай перевод и пиши слова самостоятельно. На уровнях 5 и 10 открываются новые фигурки.</p></div></div>';
  const rules=el('p','cq-rules','Без ряда кристаллы возвращаются обратно, ход сохраняется. Новые кристаллы падают сверху; новые ряды взрываются автоматически. Диагонали не считаются. Чем длиннее ряд, тем больше очков. Все правильные ответы на уровне дают автоматическую бонусную бомбу. Цепные реакции умножают очки до ×3.');map.append(rules);
  const list=el('div','cq-levels');let group;
@@ -70,9 +70,9 @@ function showMap(){
  mountCrystal('map',map);map.querySelector('h2').tabIndex=-1;map.querySelector('h2').focus({preventScroll:true});
 }
 function startLevel(id){
- if(!G||!open(id))return;const L=E.level(id);if(!L)return;
+ if(!G||G.clock||G.timedOut||!open(id))return;const L=E.level(id);if(!L)return;
  document.querySelectorAll('.cq-win-confetti').forEach(n=>n.remove());
- if(G.st&&G.answers?.length&&!G.attemptSaved)saveLearningAttempt(G.game,false);G.attemptSaved=false;G.revision++;G.st=E.create(id,E.dailySeed(id,new Date().toLocaleDateString('sv-SE'))+'|'+Date.now()+'|'+Math.random());const now=Date.now(),rank=w=>{const p=progress[w.id]||{};return (p.wrong||0)>(p.right||0)?0:!p.last?1:p.due<=now?2:3;};const available=shuffle(G.game.words.filter((w,i,a)=>a.findIndex(x=>x.id===w.id)===i)).sort((a,b)=>rank(a)-rank(b));G.words=available.length?Array.from({length:L.words},(_,i)=>available[i%available.length]):[];G.answers=[];G.earned=0;G.wordsDone=!G.words.length;G.st.wordCount=G.words.length;G.rescueWords=available.length?Array.from({length:3},(_,i)=>available[(i+G.words.length)%available.length]):[];G.askedWords=G.words.slice();G.game.score=0;G.game.firstCorrect=0;G.game.misses=0;G.game.savedAttempt=false;if(G.game.events)G.game.events=[];window.LexigoCloudSession?.restartRound?.(G.game);G.busy=false;G.sel=null;G.focus=0;heading(E.WORLDS[L.world-1].icon+' Уровень '+L.id+' из '+E.LEVELS.length+' · '+L.name);
+ if(G.st&&G.answers?.length&&!G.attemptSaved)saveLearningAttempt(G.game,false);G.attemptSaved=false;G.revision++;G.st=E.create(id,E.dailySeed(id,new Date().toLocaleDateString('sv-SE'))+'|'+Date.now()+'|'+Math.random());const now=Date.now(),rank=w=>{const p=progress[w.id]||{};return (p.wrong||0)>(p.right||0)?0:!p.last?1:p.due<=now?2:3;};const available=shuffle(G.game.words.filter((w,i,a)=>a.findIndex(x=>x.id===w.id)===i)).sort((a,b)=>rank(a)-rank(b));G.words=available.length?Array.from({length:L.words},(_,i)=>available[i%available.length]):[];G.answers=[];G.correctTasks=0;G.earned=0;G.wordsDone=!G.words.length;G.st.wordCount=G.words.length;G.rescueWords=available.length?Array.from({length:3},(_,i)=>available[(i+G.words.length)%available.length]):[];G.askedWords=G.words.slice();G.game.score=0;G.game.firstCorrect=0;G.game.misses=0;G.game.savedAttempt=false;if(G.game.events)G.game.events=[];window.LexigoCloudSession?.restartRound?.(G.game);G.busy=false;G.sel=null;G.focus=0;heading(E.WORLDS[L.world-1].icon+' Уровень '+L.id+' из '+E.LEVELS.length+' · '+L.name);
  const play=el('section','cq-play cq-simple cq-world-'+E.WORLDS[L.world-1].theme+(reduced()?' calm':''));
  play.innerHTML='<div class="cq-hud"><strong class="cq-level-count" id="cqLevelCount"></strong><div class="cq-moves"><b id="cqMoves"></b><small id="cqMovesLabel">ходов</small></div><div class="cq-scorebox"><b id="cqScore">0</b><small id="cqTarget"></small><small id="cqFocusTarget" class="cq-focus-target" aria-hidden="true"></small><small class="cq-world-label" id="cqWorld"></small><div class="cq-starbar"><i id="cqStarFill"></i></div></div><div class="cq-hud-end"><img class="cq-friend" src="assets/lexi-head.webp" alt="Лекси"></div></div><div class="cq-stage"><div class="cq-board" id="cqBoard" role="group" tabindex="0"></div></div><p id="cqMessage" class="cq-message" role="status" aria-live="polite"></p><p class="cq-help">Перетащи фигурку к соседней или нажми два соседних. Клавиатура: стрелки — выбор, Enter — взять, стрелка — сдвиг. '+'Собери три или больше одинаковых в ряд.'+'</p><div class="cq-tools"></div>';
  const info=btn('ⓘ','btn secondary cq-legend-toggle',()=>showLegend());info.title='Правила начисления очков';info.setAttribute('aria-label',info.title);
@@ -177,22 +177,28 @@ function askWord(g,w,index){return new Promise(resolve=>{
   model={mode:'quiz',kind:'quiz',instruction:reverse?'Найди английское слово':'Выбери правильный перевод',prompt:reverse?w.ru:w.en,choices};
  }
  g.game.activeQuestionMode=recall?'spell':kind==='reverse'?'quiz':kind;g.game.answered=false;g.game.hinted=false;g.game.retryActive=false;
+ let missed=false;
  function answer(value,label){
-  if(g.game.answered)return;g.game.answered=true;
+  if(!alive(g)||g.game.answered||!g.clock||checkClock(g))return;
   const ok=recall?normalize(value)===normalize(w.en):value===correct;
   const expected=recall?w.en:kind==='truefalse'?(correct?'✓ Верно':'✕ Неверно'):kind==='reverse'?w.en:w.ru;
   g.game.answerDetail={wordId:w.id,answer:String(label).slice(0,200),expected:String(expected).slice(0,200),answered_at:new Date().toISOString()};
-  const before=window.LexigoProgress.summarize(DB.books,progress).crystals;
-  recordLearningEvent(w,ok,false,false,g.game.activeQuestionMode);record(w,ok,recall?'recall':'recognition');
+  if(!ok){
+ if(!missed){recordLearningEvent(w,false,false,false,g.game.activeQuestionMode);record(w,false,recall?'recall':'recognition');missed=true;}
+ q.querySelector('.feedback')?.remove();const retry=el('div','feedback','Try again! Попробуй ещё раз — время идёт.');retry.dataset.result='miss';retry.setAttribute('role','status');q.append(retry);sound('soft');return;
+ }
+ g.game.answered=true;stopClock(g,true);q.querySelector('.feedback')?.remove();
+ const before=window.LexigoProgress.summarize(DB.books,progress).crystals;
+  recordLearningEvent(w,ok,false,missed,g.game.activeQuestionMode);record(w,ok,recall?'recall':'recognition');
   const after=window.LexigoProgress.summarize(DB.books,progress).crystals;g.earned+=Math.max(0,after-before);
-  if(ok)g.game.firstCorrect++;g.answers.push(ok);const bonus=E.awardWord(g.st,index,ok);hud();
+  if(!missed)g.game.firstCorrect++;g.correctTasks++;g.answers.push(!missed);const bonus=E.awardWord(g.st,index,ok);hud();
   q.querySelectorAll('button,input').forEach(b=>b.disabled=true);
   const feedback=el('div','feedback',ok?'✓ Well done! +'+bonus+' points':'Keep trying! '+w.en+' — '+w.ru+' · +0 points');feedback.dataset.result=ok?'ok':'miss';feedback.setAttribute('role','status');q.append(feedback);if(ok)q.append(el('div','cq-word-points','+'+bonus+' · Total: '+g.st.score+(!rescue&&index===g.words.length-1&&g.answers.slice(0,g.words.length).every(Boolean)?' · Fantastic! Bonus blast!':'')));
   document.dispatchEvent(new CustomEvent('lexigo:answer',{detail:{word:w,correct:ok,hinted:false,skill:recall?'recall':'recognition',mode:g.game.activeQuestionMode,gameMode:'crystals',retry:false,feedback}}));sound(ok?'word':'soft');if(!data.muted)window.LexiSpeech?.speak?.(ok?'Well done!':'Keep trying!',{silent:true});
   const next=btn((!rescue||position===total)?'Продолжить игру':'Дальше','btn good cq-continue',()=>{box.remove();resolve();});q.append(next);next.focus({preventScroll:true});
  }
  const actions={answer:value=>answer(value,model.choices?.find(x=>x.value===value)?.label??value),submit:(input)=>{if(input.value.trim())answer(input.value,input.value)}};
- LexigoGameEngine.question(q,model,actions);q.querySelector('button,input')?.focus({preventScroll:true});
+ LexigoGameEngine.question(q,model,actions);startClock(g,head,box,resolve);q.querySelector('button,input')?.focus({preventScroll:true});
 });}
 
 function showPoints(board,step){
@@ -220,7 +226,47 @@ function showLegend(){
  const ok=btn('Понятно','btn good',close);card.append(ok);overlay.append(card);$('play').append(overlay);overlay.addEventListener('keydown',e=>{if(e.key==='Escape'){e.preventDefault();e.stopPropagation();close();}});ok.focus({preventScroll:true});
 }
 function pause(){if(!G?.st||G.busy)return;G.busy=true;const overlay=el('div','cq-pause');const card=el('div','cq-pause-card');card.append(el('h2',null,'Пауза'),btn('Продолжить','btn',()=>{overlay.remove();G.busy=false;$('cqBoard')?.focus({preventScroll:true});}),btn('Карта уровней','btn secondary',showMap),btn('↻ Начать сначала','btn secondary',()=>startLevel(1)));overlay.append(card);$('play').append(overlay);card.querySelector('button').focus();}
-const LEVEL_CHEERS=['Amazing!','Fantastic!','Brilliant!','Awesome!','Wonderful!','Superb!','Excellent!','Incredible!','Great work!','You rock!','Outstanding!','Well done!','Keep shining!','Almost a champion!'];
+// Absolute deadline per question, including when a tab is hidden.
+ const CLOCK_MS=121000;
+ const clockKey=()=>key()+':active-question';
+ function readClock(){try{const p=JSON.parse(localStorage.getItem(clockKey())||'null');return p&&Number.isFinite(p.deadline)&&Number.isInteger(p.level)?p:null;}catch{return null;}}
+ function writeClock(p){try{if(p)localStorage.setItem(clockKey(),JSON.stringify(p));else localStorage.removeItem(clockKey());}catch{}}
+ function stopClock(g,clear){const c=g.clock;if(c){clearInterval(c.interval);clearTimeout(c.timeout);g.clock=null;if(!clear)c.resolve();}if(clear)writeClock(null);}
+ function startClock(g,head,box,resolve){
+ const timer=el('span','cq-question-timer','02:00');timer.id='cqQuestionTimer';timer.setAttribute('role','timer');timer.setAttribute('aria-label','Осталось времени');head.append(timer);
+ const started=Date.now(),snapshot={deadline:started+CLOCK_MS,level:g.st.level,score:g.st.score,correct:g.correctTasks||0};
+ const c=g.clock={snapshot,started,mono:performance.now(),timer,box,resolve,last:120};writeClock(snapshot);
+ c.interval=setInterval(()=>checkClock(g),100);c.timeout=setTimeout(()=>checkClock(g),CLOCK_MS);checkClock(g);
+ }
+ function checkClock(g){
+ const c=g?.clock;if(!c||!alive(g))return true;
+ const elapsed=Math.max(Date.now()-c.started,performance.now()-c.mono);
+ if(elapsed>=CLOCK_MS){timeoutGame(g,c);return true;}
+ const sec=Math.max(0,120-Math.floor(elapsed/1000));
+ if(sec!==c.last){c.last=sec;c.timer.textContent=String(Math.floor(sec/60)).padStart(2,'0')+':'+String(sec%60).padStart(2,'0');c.timer.classList.toggle('cq-clock-warning',sec<=30);c.timer.classList.toggle('cq-clock-danger',sec<=10);if(sec>0&&sec<=5&&!document.hidden)sound('tick');}
+ return false;
+ }
+ document.addEventListener('visibilitychange',()=>{if(G?.clock)checkClock(G);});
+ window.addEventListener('pageshow',()=>{if(G?.clock)checkClock(G);});
+ window.addEventListener('focus',()=>{if(G?.clock)checkClock(G);});
+ function timeoutGame(g,c){
+ if(g.timedOut||G!==g)return;g.timedOut=true;g.busy=true;g.revision++;g.st.over=true;
+ const p={...c.snapshot,expired:true,score:g.st.score,correct:g.correctTasks||0};writeClock(p);stopClock(g,false);c.box.remove();
+ if(!g.attemptSaved&&(g.answers.length||g.game.events?.length)){const original=g.game.words;try{g.game.words=g.askedWords.slice();saveLearningAttempt(g.game,false);g.attemptSaved=true;}catch{}finally{g.game.words=original;}}
+ const board=$('cqBoard');if(board){board.setAttribute('aria-busy','true');board.querySelectorAll('button').forEach(b=>b.disabled=true);board.classList.add('cq-timeout-board');
+ if(!reduced()){const theme=currentTheme(),colors=THEMES[theme].colors,shapes={crystal:'polygon(50% 0,100% 45%,60% 100%,0 60%)',cats:'circle(45%)',space:'polygon(50% 0,65% 35%,100% 38%,72% 62%,80% 100%,50% 78%,20% 100%,28% 62%,0 38%,35% 35%)',sweets:'inset(5% round 35%)',ocean:'ellipse(46% 35%)',christmas:'polygon(50% 0,100% 100%,0 100%)'};
+ const layer=el('div','cq-timeout-particles');layer.setAttribute('aria-hidden','true');const n=g.st.size;
+ for(let i=0;i<g.st.n;i++){const x=(i%n+.5)/n*100,y=(Math.floor(i/n)+.5)/n*100;
+ for(let k=0;k<4;k++){const s=el('i','cq-timeout-shard'),a=k*Math.PI/2+Math.random(),reach=35+Math.random()*115;s.style.cssText='left:'+x+'%;top:'+y+'%;--dx:'+Math.cos(a)*reach+'px;--dy:'+Math.sin(a)*reach+'px;--rot:'+(Math.random()*720-360)+'deg;--piece:'+colors[(i+k)%colors.length]+';clip-path:'+shapes[theme];if(k===0){s.style.backgroundImage='url("'+themeAsset(theme,g.st.cells[i].c)+'")';s.classList.add('cq-timeout-art');}layer.append(s);}}
+ layer.append(el('i','cq-timeout-wave'));board.append(layer);}}
+ message('Time’s up!');sound('timeout');g.blastTimer=setTimeout(()=>{if(G===g&&!g.dead)timeoutResult(g,p,false);},reduced()?250:2400);
+ }
+ function timeoutResult(g,p,interrupted){
+ const card=el('section','lesson-result crystal-result lost cq-timeout-result'),details=el('div','cq-result-details'),img=el('img','cq-result-lexi');img.src='assets/lexi-head.webp';img.alt='Лекси';
+ details.append(img,el('h2',null,'GAME OVER'),el('p','cq-timeout-subtitle',interrupted?'Game interrupted!':'Time’s up!'),el('p',null,interrupted?'Задание было прервано. Начни новую игру!':'Время вышло! Попробуй ещё раз!'),el('p','cq-level-result','Уровень '+p.level+' из '+E.LEVELS.length),el('p',null,'Очки: '+p.score+' · Верных ответов: '+p.correct));
+ const actions=el('div','cq-result-actions');actions.append(btn('Играть заново','btn good',()=>{writeClock(null);g.timedOut=false;g.busy=false;g.attemptSaved=true;startLevel(1);}),btn('Выход','btn secondary',()=>{writeClock(null);stop();}),fullscreenButton());card.append(details,actions);mountCrystal('result',card);actions.querySelector('button')?.focus({preventScroll:true});if(!data.muted)window.LexiSpeech?.speak?.(interrupted?'Try again!':'Game over! Time’s up!',{silent:true});
+ }
+ const LEVEL_CHEERS=['Amazing!','Fantastic!','Brilliant!','Awesome!','Wonderful!','Superb!','Excellent!','Incredible!','Great work!','You rock!','Outstanding!','Well done!','Keep shining!','Almost a champion!'];
 function result(){const st=G.st,f=st.finished;if(!f)return;const originalWords=G.game.words;G.game.words=G.askedWords.slice();saveLearningAttempt(G.game,true);G.attemptSaved=true;G.game.words=originalWords;sound(f.won?'win':'soft');G.busy=false;const prev=data.levels[st.level]||{};data.levels[st.level]={won:prev.won||f.won,best:Math.max(prev.best||0,f.score),stars:Math.max(prev.stars||0,f.stars)};persist();
  const champion=f.won&&st.level===E.LEVELS.length;const card=el('section','lesson-result crystal-result'+(f.won?'':' lost')+(champion?' cq-champion':''));const details=el('div','cq-result-details');if(f.won){card.classList.add('cq-victory');if(reduced())card.classList.add('cq-victory-calm');}details.innerHTML='<img class="cq-result-lexi" src="'+(f.won?'assets/lexi-hero.webp':'assets/lexi-head.webp')+'" alt="Лекси"><h2 tabindex="-1">'+(champion?'You did it!':f.won?LEVEL_CHEERS[st.level-1]:'No moves left!')+'</h2><p>'+(champion?'You completed all 15 levels. You are a Crystal Champion!':f.won?'Level complete! Ура! Уровень пройден!' :'You’re '+Math.max(0,st.target-st.score)+' points away. Let’s try again!')+'</p><p class="cq-level-result">Уровень '+st.level+' из '+E.LEVELS.length+'</p><p class="cq-res-stars">'+(f.won?'★'.repeat(f.stars):'☆')+'</p><p>'+st.score+' из '+st.target+' очков · использовано ходов: '+st.movesUsed+'</p><p>За кристаллы: <strong>'+(st.score-st.wordPoints)+'</strong> · За английский: <strong>'+st.wordPoints+'</strong></p><p>Верных ответов: <strong>'+G.answers.filter(x=>x).length+' из '+G.askedWords.length+'</strong> · 💎 Получено кристаллов: <strong>'+G.earned+'</strong></p><p>Рекорд на этом устройстве: '+data.levels[st.level].best+'</p>';
  const actions=el('div','cq-result-actions');if(f.won&&E.level(st.level+1)){const next=E.level(st.level+1),newWorld=next.world!==E.level(st.level).world; if(newWorld)details.append(el('p','cq-world-unlocked','New world unlocked!'));if(next.colors>st.colors){const unlock=el('div','cq-unlocked-gem'),img=el('img');img.src=themeAsset(currentTheme(),next.colors-1);img.alt=THEMES[currentTheme()].names[next.colors-1];unlock.append(img,el('div',null,'New piece unlocked!'),el('strong',null,THEMES[currentTheme()].names[next.colors-1]+' · уровень '+next.id));details.append(unlock);sound('special');}actions.append(btn('Следующий уровень →','btn good',()=>startLevel(st.level+1)));}if(f.won&&st.level===E.LEVELS.length){const trophy=el('div','cq-champion-award');trophy.setAttribute('aria-label','Certificate of achievement: Crystal Champion, 15 of 15 levels');trophy.innerHTML='<img class="cq-champion-poster" src="assets/crystal-themes/hd/champion.webp" width="1122" height="1402" alt="My Lexi — Crystal Champion! All 15 levels completed! Congratulations! Лекси вручает золотой кубок." decoding="async">';details.append(trophy);actions.append(btn('↻ Новая экспедиция','btn good',()=>startLevel(1)));}
@@ -238,12 +284,12 @@ function result(){const st=G.st,f=st.finished;if(!f)return;const originalWords=G
     try {
       const A = window.AudioContext || window.webkitAudioContext; if (!A) return;
       if (!audio || audio.state === 'closed') audio = new A(); if (audio.state === 'suspended') audio.resume();
-      const notes = { swap: [330], bad: [240, 200], match: [523, 659, 784], special: [784, 988, 1175], word: [660, 880, 1046], win: [523, 659, 784, 988, 784, 1047], soft: [392, 349] }[kind] || [440];
+      const notes = { tick:[740], timeout:[130,92,55], swap: [330], bad: [240, 200], match: [523, 659, 784], special: [784, 988, 1175], word: [660, 880, 1046], win: [523, 659, 784, 988, 784, 1047], soft: [392, 349] }[kind] || [440];
       const now = audio.currentTime, up = Math.min(level - 1, 6) * 45;
       notes.forEach((hz, i) => {
         const o = audio.createOscillator(), g = audio.createGain(), t = now + i * (kind === 'win' ? 0.11 : 0.07);
-        o.type = kind === 'swap' ? 'sine' : 'triangle'; o.frequency.setValueAtTime(hz + up, t);
-        g.gain.setValueAtTime(0.0001, t); g.gain.exponentialRampToValueAtTime(kind === 'swap' ? 0.04 : 0.08, t + 0.012); g.gain.exponentialRampToValueAtTime(0.0001, t + 0.25);
+        o.type = kind === 'timeout' ? 'sawtooth' : kind === 'swap'||kind==='tick' ? 'sine' : 'triangle'; o.frequency.setValueAtTime(hz + up, t);
+        g.gain.setValueAtTime(0.0001, t); g.gain.exponentialRampToValueAtTime(kind === 'tick' ? 0.025 : kind === 'swap' ? 0.04 : 0.08, t + 0.012); g.gain.exponentialRampToValueAtTime(0.0001, t + 0.25);
         o.connect(g); g.connect(audio.destination); o.start(t); o.stop(t + 0.27);
       });
     } catch { /* звук необязателен */ }

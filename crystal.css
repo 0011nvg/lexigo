@@ -662,3 +662,24 @@ body[data-page="play"] #play.cq-expanded[data-cq-theme] .cq-board{background-col
 @keyframes cqVictoryBounce{0%,100%{transform:translateY(0)}40%{transform:translateY(-8px) rotate(-5deg)}70%{transform:translateY(-3px) rotate(4deg)}}
 @keyframes cqVictoryStars{0%{transform:scale(.8);opacity:.5}65%{transform:scale(1.12)}100%{transform:scale(1);opacity:1}}
 #play .cq-victory-calm .cq-result-lexi,#play .cq-victory-calm .cq-res-stars{animation:none!important}
+
+/* Crystal timed challenge */
+.cq-question-timer{margin-inline-start:auto;flex:none;display:inline-flex;justify-content:center;min-width:4.15em;padding:.35em .55em;border-radius:12px;background:#edf2fa;color:#263c65;font-size:1rem;font-weight:800;font-variant-numeric:tabular-nums;white-space:nowrap}
+.cq-word-head{flex-wrap:wrap}
+.cq-question-timer.cq-clock-warning{background:#fff0d6;color:#994900}
+.cq-question-timer.cq-clock-danger{background:#ffe5e5;color:#aa2525;animation:cq-clock-pulse 1s ease-in-out infinite}
+@keyframes cq-clock-pulse{50%{box-shadow:0 0 0 4px #dc262622}}
+.cq-timeout-board{pointer-events:none;animation:cq-timeout-shake .42s ease-out}
+.cq-timeout-board .cq-gem{animation:cq-timeout-piece .48s ease-out forwards}
+.cq-timeout-particles{position:absolute;inset:0;pointer-events:none;z-index:20;overflow:hidden}
+.cq-timeout-shard{position:absolute;width:9px;height:9px;background:var(--piece);box-shadow:0 0 6px var(--piece);animation:cq-timeout-flight 1.65s cubic-bezier(.15,.55,.3,1) both}
+.cq-timeout-art{width:26px;height:26px;background-size:contain;background-repeat:no-repeat;background-color:transparent}
+.cq-timeout-wave{position:absolute;inset:36%;border:3px solid #fff9;border-radius:50%;animation:cq-timeout-wave .85s ease-out forwards}
+@keyframes cq-timeout-piece{to{opacity:0;scale:.15;filter:brightness(1.5)}}
+@keyframes cq-timeout-flight{0%{transform:translate(-50%,-50%) scale(.6);opacity:1}25%{opacity:1}100%{transform:translate(var(--dx),var(--dy)) rotate(var(--rot)) scale(.1);opacity:0}}
+@keyframes cq-timeout-wave{to{transform:scale(4);opacity:0}}
+@keyframes cq-timeout-shake{20%,60%{transform:translateX(-3px)}40%,80%{transform:translateX(3px)}}
+.cq-timeout-result .cq-result-actions{display:flex;flex-wrap:wrap;justify-content:center;gap:12px}
+.cq-timeout-subtitle{font-weight:800;color:#b43e48}
+@media(prefers-reduced-motion:reduce){.cq-question-timer,.cq-timeout-board,.cq-timeout-board .cq-gem{animation:none!important}}
+.cq-play.calm .cq-question-timer,.cq-play.calm .cq-timeout-board,.cq-play.calm .cq-timeout-board .cq-gem{animation:none!important}

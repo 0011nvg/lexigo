@@ -94,7 +94,7 @@ try {
   await signUp(cp, { role: 'student', name: 'Тест', email: crystalEmail });
   await cp.goto(SITE + 'index.html#/lesson/2/3/play/crystals');
   await cp.locator('#cqBoard').waitFor();
-  assert.equal(await cp.locator('#cqMoves').innerText(),'25');await cp.evaluate(()=>LexiCrystalQuest.state().target=1e9);
+  assert.equal(await cp.locator('#cqMoves').innerText(),'16','current 16-move round');await cp.evaluate(()=>LexiCrystalQuest.state().target=1e9);
   const wordId = await cp.evaluate(() => LexiCrystalQuest.debug().words[0].id);
   const wordCount=await cp.evaluate(()=>LexiCrystalQuest.debug().words.length);
   assert.equal(wordCount,6,'six vocabulary tasks on the first level');

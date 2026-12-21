@@ -94,7 +94,7 @@ try {
   await signUp(cp, { role: 'student', name: 'Тест', email: crystalEmail });
   await cp.goto(SITE + 'index.html#/lesson/2/3/play/crystals');
   await cp.locator('#cqBoard').waitFor();
-  assert.equal(await cp.locator('#cqMoves').innerText(),'25');await cp.evaluate(()=>LexiCrystalQuest.state().target=1e9);
+  assert.equal(await cp.locator('#cqMoves').innerText(),'16','current 16-move round');await cp.evaluate(()=>LexiCrystalQuest.state().target=1e9);
   const wordId = await cp.evaluate(() => LexiCrystalQuest.debug().words[0].id);
   const wordCount=await cp.evaluate(()=>LexiCrystalQuest.debug().words.length);
   assert.equal(wordCount,6,'six vocabulary tasks on the first level');
@@ -170,22 +170,22 @@ try {
   await t.locator('.mode-opt[data-mode="pairs"]').click();      // deselect pairs → quiz + spell
   await t.locator('textarea[maxlength="500"]').fill('Повторите к пятнице');
   await t.getByRole('button', { name: 'Назначить' }).click();
-  await t.locator('.group-card', { hasText: 'Spotlight 3' }).waitFor();
+  await t.locator('.group-card', { hasText: '3 класс' }).waitFor();
   await t.getByRole('tab', { name: /Мои уроки/ }).click();
   await t.locator('.ml-card', { hasText: 'Фрукты' }).getByRole('button', { name: /^Назначить/ }).click();
-  assert.match(await t.locator('.mode-count').innerText(), /Выбрано: 12 из 12/);   // the lesson's own games are pre-selected
+  const assignableCount=await t.evaluate(()=>LexigoCloud.ASSIGNABLE.length); assert.equal(await t.locator('.mode-count').innerText(), `Выбрано: ${assignableCount} из ${assignableCount}`); assert.equal(await t.locator('.mode-opt[aria-pressed="true"]').count(),assignableCount);   // the lesson's own games are pre-selected
   await t.locator('.mode-pick .btn-link', { hasText: 'Снять все' }).click();
   await t.locator('.mode-opt[data-mode="quiz"]').click(); await t.locator('.mode-opt[data-mode="pairs"]').click();     // → quiz + pairs
   await t.getByRole('button', { name: 'Назначить' }).click();
   await t.locator('.group-card', { hasText: 'Фрукты' }).waitFor();
   assert.equal(await t.locator('article.group-card').count(), 2);
-  ok('teacher: two assignments (Spotlight 3 lesson: quiz+spell, own lesson: quiz+pairs) in a few clicks');
+  ok('teacher: two assignments (grade 3 lesson: quiz+spell, own lesson: quiz+pairs) in a few clicks');
 
   /* 4. Student sees tasks, completes the Spotlight one */
   await s.reload(); await s.locator('#lessons .tl-card').first().waitFor();
   assert.equal(await s.locator('#lessons .tl-card').count(), 2);
-  assert.match(await s.locator('#lessons .tl-card', { hasText: 'Spotlight 3' }).innerText(), /Повторите к пятнице/);
-  await s.locator('#lessons .tl-card', { hasText: 'Spotlight 3' }).getByRole('link', { name: /Открыть урок/ }).click();
+  assert.match(await s.locator('#lessons .tl-card', { hasText: '3 класс' }).innerText(), /Повторите к пятнице/);
+  await s.locator('#lessons .tl-card', { hasText: '3 класс' }).getByRole('link', { name: /Открыть урок/ }).click();
   await s.locator('#myLessonPage .my-modes').waitFor();
   await s.locator('#myLessonPage .mode[data-mode="quiz"]').click();
   await playToEnd(s, { mistakes: 1 });
@@ -222,9 +222,9 @@ try {
 
   /* 6. Cabinet shows progress, history, task status */
   await s.goto(SITE + 'me.html'); await s.locator('#lessons .tl-card').first().waitFor();
-  assert.match(await s.locator('#lessons .tl-card', { hasText: 'Spotlight 3' }).innerText(), /Завершён/);
+  assert.match(await s.locator('#lessons .tl-card', { hasText: '3 класс' }).innerText(), /Завершён/);
   assert.ok(await s.locator('.hist .row').count() >= 3);
-  assert.match(await s.locator('.book-row').first().innerText(), /Spotlight 3/);
+  assert.match(await s.locator('.book-row').first().innerText(), /3 класс/);
   ok('student cabinet: task «Выполнено», history, book progress');
 
   /* 7. Another device: same account, progress follows */
@@ -252,7 +252,7 @@ try {
 
   /* 9. Teacher sees results and difficult words */
   await t.goto(SITE + 'me.html'); await t.getByRole('tab', { name: 'Задания' }).click();
-  await t.locator('article.group-card', { hasText: 'Spotlight 3' }).getByRole('button', { name: 'Результаты' }).click();
+  await t.locator('article.group-card', { hasText: '3 класс' }).getByRole('button', { name: 'Результаты' }).click();
   const dlg = t.locator('.dialog');
   await dlg.locator('.chip.ok', { hasText: 'Выполнено' }).waitFor();
   assert.match(await dlg.innerText(), /Маша/);

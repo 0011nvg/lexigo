@@ -124,3 +124,9 @@ body:not([data-page=lesson]) .lw-more{display:none}
  #lexigoPrint .lw-print-table tbody tr:nth-child(even){background:#f7f8fc}
  #lexigoPrint .lw-print-footer{margin:4mm 0 0;border-top:1pt solid #2c56f5;padding-top:2mm;text-align:right;font-size:8pt;color:#4b5577;break-inside:avoid}
 }
+
+/* Shared print controls on course and teacher-created lesson materials. */
+.vocab-print-actions{display:flex;flex-wrap:wrap;align-items:stretch;gap:10px;margin-top:12px}
+.vocab-print-actions>.btn{flex:1 1 220px;min-height:44px;white-space:normal;line-height:1.3;text-align:center}
+.vocab-print-hint{margin:8px 0 0;color:#6c7593;font-size:12.5px;line-height:1.45}
+@media(max-width:520px){.vocab-print-actions>.btn{flex-basis:100%}}

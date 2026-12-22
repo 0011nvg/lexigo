@@ -199,16 +199,20 @@
     count.value = saved.amount && [...count.options].some(o => o.value === saved.amount) ? saved.amount : 'all';
     const checks = h('div', { class: 'ws-types', role: 'group', 'aria-label': 'Типы заданий' }, Object.entries(names).map(([k, t]) => h('label', null, h('input', { type: 'checkbox', value: k, checked: chosen.has(k) }), ' ' + t)));
     const msg = h('p', { class: 'ws-msg', role: 'status' });
-    const go = h('button', { type: 'button', class: 'btn good', text: '🖨 Подготовить PDF / распечатать', onclick: () => {
+    const go = h('button', { type: 'button', class: 'btn good ws-print-test', text: 'Подготовить PDF / распечатать рабочий лист', onclick: () => {
       const types = [...checks.querySelectorAll('input:checked')].map(i => i.value);
       if (!types.length) { msg.textContent = 'Выберите хотя бы один тип заданий.'; return; }
       msg.textContent = '';
       try { localStorage.setItem(WS_KEY, JSON.stringify({ types, amount: count.value })); } catch { /* private mode */ }
       if (typeof printTeacherTest === 'function') printTeacherTest({ words: x.words, types, amount: count.value, subtitle: 'Урок учителя · ' + x.title });
     } });
-    return h('details', { class: 'panel ws-panel' }, h('summary', null, h('b', { text: 'Рабочий лист A4' }), h('span', { text: 'самостоятельная работа по словам урока' })),
+    const vocab = h('button', { type: 'button', class: 'btn secondary ws-print-vocab', text: 'Распечатать слова урока', disabled: !x.words.length, onclick: () => {
+      if (typeof window.LexigoPrintVocabulary === 'function') window.LexigoPrintVocabulary({ entries: x.words, title: x.title, detail: 'Урок учителя · ' + fmt(x.words.length, 'слово', 'слова', 'слов') });
+      else msg.textContent = 'Не удалось открыть печать. Обновите страницу.';
+    } });
+    return h('details', { class: 'panel ws-panel' }, h('summary', null, h('b', { text: 'Рабочий лист A4 и словарь' }), h('span', { text: 'печатные материалы к уроку' })),
       h('div', { class: 'ws-body' }, h('label', { class: 'ws-field' }, h('span', { text: 'Количество заданий' }), count), h('p', { class: 'ws-label', text: 'Типы заданий' }), checks,
-        h('p', { class: 'ws-note', text: 'До 20 заданий на странице. Критерии, шкала и ключи — на отдельном листе для учителя (шкалу можно поменять в «Материалах для учителя» любого урока учебника).' }), go, msg));
+        h('p', { class: 'ws-note', text: 'До 20 заданий на странице. Критерии, шкала и ключи — на отдельном листе для учителя (шкалу можно поменять в «Материалах для учителя» любого урока учебника).' }), h('div', { class: 'vocab-print-actions' }, go, vocab), h('p', { class: 'vocab-print-hint', text: 'Словарь: все слова урока, транскрипция IPA (если доступна) и перевод.' }), msg));
   }
   function renderPage(x, opts = {}) {
     const { grid, note } = gameGrid(x);

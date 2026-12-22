@@ -90,13 +90,13 @@ async function context({ teacher = false, clipboard = true } = {}) {
   // 3. Рабочий лист A4 по своему уроку
   await page.evaluate(() => { window.print = () => { window.__printed = document.getElementById('lexigoPrint')?.innerText || ''; }; });
   await page.locator('.ws-panel summary').click();
-  await page.locator('.ws-panel button', { hasText: 'распечатать' }).click();
+  await page.locator('.ws-print-test').click();
   const printed = await page.evaluate(() => window.__printed);
   assert.match(printed, /Урок учителя · Food and drinks — extra words/);
   assert.match(printed, /Критерии оценивания для учителя/);
   assert.equal(await page.evaluate(() => document.querySelectorAll('#lexigoPrint .print-question').length), words.length);
   await page.locator('.ws-types input[value=quiz]').uncheck(); await page.locator('.ws-types input[value=truefalse]').uncheck(); await page.locator('.ws-types input[value=spell]').uncheck();
-  await page.locator('.ws-panel button', { hasText: 'распечатать' }).click();
+  await page.locator('.ws-print-test').click();
   assert.match(await page.locator('.ws-msg').innerText(), /хотя бы один тип/);
   ok('worksheet A4 for the teacher\'s own lesson: all words, teacher sheet with the lesson title; no types → explained');
 

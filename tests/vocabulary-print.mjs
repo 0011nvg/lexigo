@@ -1,7 +1,7 @@
 // Independent print test: guest/student/teacher, full source list, IPA and A4 PDF.
 import assert from 'node:assert/strict';
 import { chromium } from './browser-runtime.mjs';
-import { useFakeCloud } from './fake-cloud.mjs';
+import { useFakeCloud, IDS, WORDS } from './fake-cloud.mjs';
 import { PDFDocument } from 'pdf-lib';
 import { mkdir, writeFile } from 'node:fs/promises';
 const BASE='http://127.0.0.1:4173/index.html';
@@ -11,19 +11,25 @@ try {
   for (const [role,viewport,route] of [
     ['guest',{width:390,height:844},'/lesson/5/0'],
     ['student',{width:390,height:844},'/lesson/5/m1'],
-    ['teacher',{width:1280,height:720},'/lesson/2/m0']
+    ['teacher',{width:1280,height:720},'/lesson/2/m0/teacher']
   ]) {
     const page=await browser.newPage({viewport,reducedMotion:'reduce'});
     if(role!=='guest') await useFakeCloud(page,{role});
     const errors=[];page.on('pageerror',e=>errors.push(e.message));
     await page.goto(BASE+'#'+route);
-    await page.waitForFunction(()=>document.body.dataset.page==='lesson' && typeof scope!=='undefined' && scope.length>0 && !document.getElementById('lwPrint')?.disabled && !!window.LexiVocabularyIPA);
+    await page.waitForFunction(()=>['lesson','teacher'].includes(document.body.dataset.page) && typeof scope!=='undefined' && scope.length>0 && !document.getElementById(document.body.dataset.page==='teacher'?'printLessonWords':'lwPrint')?.disabled && !!window.LexiVocabularyIPA);
     const expected=await page.evaluate(()=>scope.map(w=>[w.en,w.ru]));
     const count=expected.length;
-    await page.locator('#none').click();
+    if(role==='teacher') await page.locator('#teacherPickWords').click();
+    if(await page.locator('#none').isEnabled()) await page.locator('#none').click();
     if(await page.locator('#search').isVisible())await page.locator('#search').fill('zzzzunknown');
     await page.evaluate(()=>{window.__printCalls=0;window.print=()=>window.__printCalls++;});
-    await page.locator('#lwPrint').click();
+    if(role==='teacher') {
+      await page.locator('#teacherPickWords').click();
+      assert.equal(await page.locator('#printTest').isVisible(),true);
+      assert.equal(await page.locator('#printLessonWords').evaluate(n=>n.parentElement.contains(document.getElementById('printTest'))),true);
+    }
+    await page.locator(role==='teacher'?'#printLessonWords':'#lwPrint').click();
     assert.equal(await page.evaluate(()=>window.__printCalls),1);
     assert.deepEqual(await page.locator('#lexigoPrint tbody tr').evaluateAll(rows=>rows.map(r=>[r.cells[1].textContent,r.cells[3].textContent])),expected);
     assert.equal(await page.locator('#lexigoPrint thead th').count(),4);
@@ -49,4 +55,28 @@ try {
     console.log('PASS '+role+': '+count+' words, '+pages.length+' A4 pages, IPA, cleanup');
     await page.close();
   }
+  // A custom lesson must use its own words and title, not the last textbook scope.
+  const page=await browser.newPage({viewport:{width:390,height:844},reducedMotion:'reduce'});
+  await useFakeCloud(page,{role:'teacher'});
+  await page.goto(BASE+'#/my/t-'+IDS.lesson);
+  await page.locator('.ws-panel summary').waitFor();
+  await page.locator('.ws-panel summary').click();
+  assert.equal(await page.locator('.ws-print-test').isVisible(),true);
+  assert.equal(await page.locator('.ws-print-vocab').evaluate(n=>n.parentElement.contains(document.querySelector('.ws-print-test'))),true);
+  await page.locator('.ws-types input:checked').evaluateAll(nodes=>nodes.forEach(n=>n.click()));
+  await page.evaluate(()=>{window.__printCalls=0;window.print=()=>window.__printCalls++;});
+  await page.locator('.ws-print-vocab').click();
+  assert.equal(await page.evaluate(()=>window.__printCalls),1);
+  assert.equal(await page.locator('#lexigoPrint .lw-print-topic').textContent(),'Food and drinks — extra words');
+  assert.deepEqual(await page.locator('#lexigoPrint tbody tr').evaluateAll(rows=>rows.map(r=>[r.cells[1].textContent,r.cells[3].textContent])),WORDS.map(w=>[w.en,w.ru]));
+  assert.equal(await page.locator('#lexigoPrint .lw-print-ipa').count(),WORDS.length);
+  await page.emulateMedia({media:'print'});
+  const customPdf=await page.pdf({format:'A4',printBackground:true,preferCSSPageSize:true});
+  assert.equal((await PDFDocument.load(customPdf)).getPageCount(),1);
+  await writeFile('test-results/vocabulary-custom.pdf',customPdf);
+  await page.emulateMedia({media:'screen'});
+  await page.evaluate(()=>window.dispatchEvent(new Event('afterprint')));
+  assert.equal(await page.locator('#lexigoPrint').count(),0);
+  await page.close();
+  console.log('PASS custom lesson: own title and words, same IPA and print layout, independent of worksheet options');
 } finally { await browser.close(); }

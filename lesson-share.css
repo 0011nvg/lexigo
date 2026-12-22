@@ -47,13 +47,13 @@
 /* ---------- рабочий лист A4 по своему уроку ---------- */
 .my-tools{display:flex;flex-direction:column;gap:0;margin:0 0 14px}
 .ws-panel{padding:0!important;overflow:hidden}
-.ws-panel>summary{display:flex;flex-wrap:wrap;align-items:baseline;gap:4px 10px;padding:14px 18px;cursor:pointer;list-style:none}
-.ws-panel>summary::-webkit-details-marker{display:none}
-.ws-panel>summary::before{content:"🖨";margin-right:2px}
-.ws-panel>summary::after{content:"▾";margin-left:auto;color:#6c7593}
-.ws-panel[open]>summary::after{content:"▴"}
-.ws-panel>summary b{font-size:16px;color:var(--w-ink,#141b3d)}
-.ws-panel>summary span{font-size:13.5px;color:#6c7593}
+.ws-settings>summary{display:flex;flex-wrap:wrap;align-items:baseline;gap:4px 10px;padding:14px 18px;cursor:pointer;list-style:none}
+.ws-settings>summary::-webkit-details-marker{display:none}
+.ws-settings>summary::before{content:"🖨";margin-right:2px}
+.ws-settings>summary::after{content:"▾";margin-left:auto;color:#6c7593}
+.ws-settings[open]>summary::after{content:"▴"}
+.ws-settings>summary b{font-size:16px;color:var(--w-ink,#141b3d)}
+.ws-settings>summary span{font-size:13.5px;color:#6c7593}
 .ws-body{padding:0 18px 16px}
 .ws-field{display:flex;flex-direction:column;gap:4px;max-width:320px;font-size:13.5px;font-weight:700;color:#4b5677}
 .ws-field select{min-height:44px;border-radius:12px;padding:8px 10px}
@@ -64,3 +64,5 @@
 .ws-note{margin:8px 0 12px;font-size:12.5px;color:#6c7593;line-height:1.45}
 .ws-msg{margin:8px 0 0;color:#b3402f;font-size:13.5px;font-weight:700}
 @media print{.my-tools,.tl-teacher-home{display:none!important}}
+
+.ws-actions{padding:0 18px 16px}.ws-actions .vocab-print-actions{margin-top:0}.ws-settings[open] .ws-body{padding-bottom:10px}

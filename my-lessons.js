@@ -201,7 +201,7 @@
     const msg = h('p', { class: 'ws-msg', role: 'status' });
     const go = h('button', { type: 'button', class: 'btn good ws-print-test', text: 'Подготовить PDF / распечатать рабочий лист', onclick: () => {
       const types = [...checks.querySelectorAll('input:checked')].map(i => i.value);
-      if (!types.length) { msg.textContent = 'Выберите хотя бы один тип заданий.'; return; }
+      if (!types.length) { msg.textContent = 'Выберите хотя бы один тип заданий.'; msg.closest('.ws-panel')?.querySelector('.ws-settings')?.setAttribute('open', ''); return; }
       msg.textContent = '';
       try { localStorage.setItem(WS_KEY, JSON.stringify({ types, amount: count.value })); } catch { /* private mode */ }
       if (typeof printTeacherTest === 'function') printTeacherTest({ words: x.words, types, amount: count.value, subtitle: 'Урок учителя · ' + x.title });
@@ -210,9 +210,9 @@
       if (typeof window.LexigoPrintVocabulary === 'function') window.LexigoPrintVocabulary({ entries: x.words, title: x.title, detail: 'Урок учителя · ' + fmt(x.words.length, 'слово', 'слова', 'слов') });
       else msg.textContent = 'Не удалось открыть печать. Обновите страницу.';
     } });
-    return h('details', { class: 'panel ws-panel' }, h('summary', null, h('b', { text: 'Рабочий лист A4 и словарь' }), h('span', { text: 'печатные материалы к уроку' })),
+    return h('section', { class: 'panel ws-panel' }, h('details', { class: 'ws-settings' }, h('summary', null, h('b', { text: 'Рабочий лист A4 и словарь' }), h('span', { text: 'настройки рабочего листа' })),
       h('div', { class: 'ws-body' }, h('label', { class: 'ws-field' }, h('span', { text: 'Количество заданий' }), count), h('p', { class: 'ws-label', text: 'Типы заданий' }), checks,
-        h('p', { class: 'ws-note', text: 'До 20 заданий на странице. Критерии, шкала и ключи — на отдельном листе для учителя (шкалу можно поменять в «Материалах для учителя» любого урока учебника).' }), h('div', { class: 'vocab-print-actions' }, go, vocab), h('p', { class: 'vocab-print-hint', text: 'Словарь: все слова урока, транскрипция IPA (если доступна) и перевод.' }), msg));
+        h('p', { class: 'ws-note', text: 'До 20 заданий на странице. Критерии, шкала и ключи — на отдельном листе для учителя (шкалу можно поменять в «Материалах для учителя» любого урока учебника).' }))), h('div', { class: 'ws-actions' }, h('div', { class: 'vocab-print-actions' }, go, vocab), h('p', { class: 'vocab-print-hint', text: 'Словарь: все слова урока, транскрипция IPA (если доступна) и перевод.' }), msg));
   }
   function renderPage(x, opts = {}) {
     const { grid, note } = gameGrid(x);

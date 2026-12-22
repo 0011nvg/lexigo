@@ -60,8 +60,9 @@ try {
   await useFakeCloud(page,{role:'teacher'});
   await page.goto(BASE+'#/my/t-'+IDS.lesson);
   await page.locator('.ws-panel summary').waitFor();
-  await page.locator('.ws-panel summary').click();
   assert.equal(await page.locator('.ws-print-test').isVisible(),true);
+  assert.equal(await page.locator('.ws-print-vocab').isVisible(),true);
+  await page.locator('.ws-panel summary').click();
   assert.equal(await page.locator('.ws-print-vocab').evaluate(n=>n.parentElement.contains(document.querySelector('.ws-print-test'))),true);
   await page.locator('.ws-types input:checked').evaluateAll(nodes=>nodes.forEach(n=>n.click()));
   await page.evaluate(()=>{window.__printCalls=0;window.print=()=>window.__printCalls++;});

@@ -100,22 +100,25 @@ body:not([data-page=lesson]) .lw-more{display:none}
 #lessonWords .lw-print-button svg{flex:none}
 @media print{
  #lexigoPrint.lw-vocab-print{font:11pt/1.35 Arial,Helvetica,sans-serif!important;color:#141b3d!important;overflow:visible!important}
- #lexigoPrint .lw-print-head{display:flex;align-items:center;justify-content:space-between;gap:4mm;border-bottom:1.4pt solid #2c56f5;padding:0 0 3mm;margin:0 0 5mm;break-after:avoid}
+ #lexigoPrint .lw-print-head{display:flex;align-items:center;justify-content:space-between;gap:4mm;border-bottom:2pt solid #22346b;padding:0 0 3mm;margin:0 0 6mm;break-after:avoid}
  #lexigoPrint .lw-print-brand{display:flex;align-items:center;gap:2mm;color:#1b2a6b;font-size:19pt;font-weight:900;letter-spacing:-.7pt}
  #lexigoPrint .lw-print-brand .lexi-mark{display:block;width:9mm;height:9mm}
  #lexigoPrint .lw-print-caption{font-size:8pt;letter-spacing:1.2pt;font-weight:700;color:#4b5577;text-align:right}
- #lexigoPrint .lw-print-title{font:700 24pt/1.1 Arial,Helvetica,sans-serif!important;color:#141b3d;margin:0 0 2mm!important;break-after:avoid}
- #lexigoPrint .lw-print-topic{font-size:14pt;font-weight:700;color:#2a45c4;margin:0 0 1mm;overflow-wrap:anywhere;break-after:avoid}
+ #lexigoPrint .lw-print-title{font:700 27pt/1.1 Arial,Helvetica,sans-serif!important;color:#141b3d;margin:0 0 2mm!important;break-after:avoid}
+ #lexigoPrint .lw-print-topic{font-size:13pt;font-weight:700;color:#2a45c4;margin:0 0 1mm;overflow-wrap:anywhere;break-after:avoid}
  #lexigoPrint .lw-print-details{font-size:10pt;color:#4b5577;margin:0 0 3mm;break-after:avoid}
  #lexigoPrint .lw-print-info{display:flex;justify-content:space-between;flex-wrap:wrap;gap:2mm;font-size:10pt;margin:0 0 5mm;break-after:avoid}
  #lexigoPrint .lw-print-table{display:table!important;width:100%!important;border-collapse:collapse;table-layout:fixed;margin:0;border:0}
  #lexigoPrint .lw-print-table thead{display:table-header-group}
  #lexigoPrint .lw-print-table tbody{display:table-row-group}
  #lexigoPrint .lw-print-table tr{display:table-row;break-inside:avoid;page-break-inside:avoid}
- #lexigoPrint .lw-print-table th,#lexigoPrint .lw-print-table td{display:table-cell;text-align:left;vertical-align:top;padding:2.1mm 3mm;border-bottom:.65pt solid #c9cfdf;overflow-wrap:anywhere;white-space:normal}
- #lexigoPrint .lw-print-table th{color:#141b3d;background:#edf2ff;font-weight:700;border-top:1pt solid #141b3d;border-bottom:1pt solid #141b3d}
- #lexigoPrint .lw-print-table th:first-child,#lexigoPrint .lw-print-number{width:12mm;text-align:center;color:#4b5577}
- #lexigoPrint .lw-print-table th:nth-child(2){width:43%}
+ #lexigoPrint .lw-print-table th,#lexigoPrint .lw-print-table td{display:table-cell;text-align:left;vertical-align:top;padding:2mm 2.4mm;border-bottom:.55pt solid #c9cfdf;overflow-wrap:anywhere;white-space:normal}
+ #lexigoPrint .lw-print-table th{color:#141b3d;background:#edf1f8;font-size:9pt;letter-spacing:.1pt;font-weight:700;border-top:1pt solid #141b3d;border-bottom:1pt solid #141b3d}
+ #lexigoPrint .lw-print-table th:first-child,#lexigoPrint .lw-print-number{width:10mm;text-align:center;color:#4b5577}
+ #lexigoPrint .lw-print-table th:nth-child(2){width:29%}
+ #lexigoPrint .lw-print-table th:nth-child(3){width:32%}
+ #lexigoPrint .lw-print-ipa{font-family:Arial,'DejaVu Sans','Noto Sans',sans-serif;font-size:10pt;color:#405274;overflow-wrap:anywhere}
+ #lexigoPrint .lw-print-note{font-size:8pt;line-height:1.35;color:#4b5577;margin:4mm 0 0;break-inside:avoid}
  #lexigoPrint .lw-print-en{font-weight:700;color:#141b3d}
  #lexigoPrint .lw-print-ru{color:#242b3d}
  #lexigoPrint .lw-print-table tbody tr:nth-child(even){background:#f7f8fc}

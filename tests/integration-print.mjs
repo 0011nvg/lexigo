@@ -15,8 +15,13 @@ try{
  await page.locator('#search').fill('bird');
  await page.evaluate(()=>{window.print=()=>{};});
  await page.locator('#lwPrint').click();
- assert.deepEqual(await page.locator('#lexigoPrint .lw-print-table tbody tr').evaluateAll(rows=>rows.map(r=>[r.cells[1].textContent,r.cells[2].textContent])),expected);
+ assert.deepEqual(await page.locator('#lexigoPrint .lw-print-table tbody tr').evaluateAll(rows=>rows.map(r=>[r.cells[1].textContent,r.cells[3].textContent])),expected);
  assert.equal(await page.locator('#lexigoPrint .lw-print-title').textContent(),'Vocabulary List');
+ assert.equal(await page.locator('#lexigoPrint .lw-print-table th').count(),4);
+ assert.equal(await page.locator('#lexigoPrint tbody tr').filter({has:page.locator('td.lw-print-en',{hasText:/^bird$/})}).locator('.lw-print-ipa').first().textContent(),'/bɜːd/');
+ assert.equal(await page.evaluate(()=>window.LexiVocabularyIPA.lookup('zzzzunknown')),null);
+ assert.equal(await page.evaluate(()=>window.LexiVocabularyIPA.lookup('read').kind),'dictionary');
+ assert.ok(await page.locator('#lexigoPrint .lw-print-ipa[data-kind]').count()>0);
  await page.emulateMedia({media:'print'});
  const vocabPdf=await page.pdf({format:'A4',printBackground:true,preferCSSPageSize:true});
  assert.ok((await PDFDocument.load(vocabPdf)).getPageCount()>1,'Long vocabulary spans multiple pages');

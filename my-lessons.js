@@ -206,8 +206,8 @@
       try { localStorage.setItem(WS_KEY, JSON.stringify({ types, amount: count.value })); } catch { /* private mode */ }
       if (typeof printTeacherTest === 'function') printTeacherTest({ words: x.words, types, amount: count.value, subtitle: 'Урок учителя · ' + x.title });
     } });
-    const vocab = h('button', { type: 'button', class: 'btn secondary ws-print-vocab', text: 'Распечатать слова урока', disabled: !x.words.length, onclick: () => {
-      if (typeof window.LexigoPrintVocabulary === 'function') window.LexigoPrintVocabulary({ entries: x.words, title: x.title, detail: 'Урок учителя · ' + fmt(x.words.length, 'слово', 'слова', 'слов') });
+    const vocab = h('button', { type: 'button', class: 'btn secondary ws-print-vocab', text: 'Распечатать слова урока', disabled: !x.words.length, onclick: event => {
+      if (typeof window.LexigoPrintVocabulary === 'function') window.LexigoPrintVocabulary({ entries: x.words, title: x.title, detail: 'Урок учителя · ' + fmt(x.words.length, 'слово', 'слова', 'слов'), trigger: event.currentTarget });
       else msg.textContent = 'Не удалось открыть печать. Обновите страницу.';
     } });
     return h('section', { class: 'panel ws-panel' }, h('details', { class: 'ws-settings' }, h('summary', null, h('b', { text: 'Рабочий лист A4 и словарь' }), h('span', { text: 'настройки рабочего листа' })),

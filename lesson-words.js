@@ -30,8 +30,25 @@
   printButton.innerHTML = '<svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 9V3h12v6M6 18H4a2 2 0 0 1-2-2v-5a2 2 0 0 1 2-2h16a2 2 0 0 1 2 2v5a2 2 0 0 1-2 2h-2"/><path d="M6 14h12v7H6zM17 12h1"/></svg> Распечатать слова';
   printButton.disabled = true;
   root.querySelector('.lw-head').append(printButton);
-  function printVocabulary({ entries, title, detail } = {}) {
-    if (!Array.isArray(entries) || !entries.length) return false;
+  let printingVocabulary = false;
+  async function printVocabulary({ entries, title, detail, trigger } = {}) {
+    if (!Array.isArray(entries) || !entries.length || printingVocabulary) return false;
+    printingVocabulary = true;
+    const snapshot = entries.map(w => ({ en: w.en, ru: w.ru }));
+    const api = window.LexiVocabularyIPA;
+    let pronunciations = snapshot.map(w => api?.lookup(w.en, w.ru) || null);
+    const original = trigger?.innerHTML;
+    try {
+      if (pronunciations.some(p => !p) && api?.resolveAll) {
+        if (trigger) { trigger.disabled = true; trigger.textContent = 'Готовим транскрипцию…'; trigger.setAttribute('aria-busy','true'); }
+        pronunciations = await api.resolveAll(snapshot);
+      }
+    } finally {
+      if (trigger) { trigger.innerHTML = original; trigger.disabled = false; trigger.removeAttribute('aria-busy'); }
+      printingVocabulary = false;
+    }
+    const missing = pronunciations.filter(p => !p).length;
+    if (missing && !window.confirm('Не удалось получить транскрипцию для ' + missing + ' слов. Распечатать доступные данные?')) return false;
     const host = document.createElement('div');
     host.id = 'lexigoPrint';
     host.className = 'lw-vocab-print';
@@ -60,16 +77,16 @@
     const headings = make('tr', '', null, head);
     for (const label of ['№', 'English', 'Pronunciation (IPA)', 'Перевод']) make('th', '', label, headings).scope = 'col';
     const body = make('tbody', '', null, table);
-    entries.forEach((word, i) => {
+    snapshot.forEach((word, i) => {
       const row = make('tr', '', null, body);
       make('td', 'lw-print-number', i + 1, row);
       make('td', 'lw-print-en', word.en, row).lang = 'en';
-      const pronunciation = window.LexiVocabularyIPA?.lookup(word.en, word.ru);
-      const ipaCell = make('td', 'lw-print-ipa', pronunciation ? pronunciation.text + (pronunciation.kind === 'phrase' ? ' *' : '') : '—', row);
+      const pronunciation = pronunciations[i];
+      const ipaCell = make('td', 'lw-print-ipa', pronunciation ? pronunciation.text + (pronunciation.kind === 'phrase' ? ' *' : pronunciation.kind === 'automatic' ? ' ≈' : '') : '—', row);
       if (pronunciation) ipaCell.dataset.kind = pronunciation.kind;
       make('td', 'lw-print-ru', word.ru, row).lang = 'ru';
     });
-    make('p', 'lw-print-note', 'IPA: британский вариант (Britfone и дополнительные словарные формы). * Для фраз — произношение отдельных слов, без учёта связной речи. — Нет надёжной словарной записи. Несколько вариантов могут соответствовать разным значениям.', host);
+    make('p', 'lw-print-note', 'IPA: British English. * Словарные формы отдельных слов фразы. ≈ Автоматическая транскрипция (eSpeak NG), возможны неточности. — Не удалось получить IPA. Несколько вариантов могут соответствовать разным значениям.', host);
     make('p', 'lw-print-footer', 'MYLEXI.RU  /  ENGLISH VOCABULARY', host);
     document.getElementById('lexigoPrint')?.remove();
     document.body.append(host);
@@ -80,9 +97,9 @@
   }
   window.LexigoPrintVocabulary = printVocabulary;
   const teacherPrint = $('printLessonWords');
-  function printCurrent() {
+  function printCurrent(event) {
     if (!['lesson','teacher'].includes(document.body.dataset.page)) return;
-    return printVocabulary({ entries: scope, title: $('currentLesson').textContent, detail: $('currentLessonDetail').textContent });
+    return printVocabulary({ entries: scope, title: $('currentLesson').textContent, detail: $('currentLessonDetail').textContent, trigger: event?.currentTarget });
   }
   printButton.addEventListener('click', printCurrent);
   teacherPrint?.addEventListener('click', printCurrent);

@@ -64,12 +64,12 @@
       const row = make('tr', '', null, body);
       make('td', 'lw-print-number', i + 1, row);
       make('td', 'lw-print-en', word.en, row).lang = 'en';
-      const pronunciation = window.LexiVocabularyIPA?.lookup(word.en);
+      const pronunciation = window.LexiVocabularyIPA?.lookup(word.en, word.ru);
       const ipaCell = make('td', 'lw-print-ipa', pronunciation ? pronunciation.text + (pronunciation.kind === 'phrase' ? ' *' : '') : '—', row);
       if (pronunciation) ipaCell.dataset.kind = pronunciation.kind;
       make('td', 'lw-print-ru', word.ru, row).lang = 'ru';
     });
-    make('p', 'lw-print-note', 'IPA: британский вариант (Britfone и дополнительные словарные формы). * Для фраз — произношение отдельных слов, без учёта связной речи. — Нет надёжной словарной записи.', host);
+    make('p', 'lw-print-note', 'IPA: британский вариант (Britfone и дополнительные словарные формы). * Для фраз — произношение отдельных слов, без учёта связной речи. — Нет надёжной словарной записи. Несколько вариантов могут соответствовать разным значениям.', host);
     make('p', 'lw-print-footer', 'MYLEXI.RU  /  ENGLISH VOCABULARY', host);
     document.getElementById('lexigoPrint')?.remove();
     document.body.append(host);

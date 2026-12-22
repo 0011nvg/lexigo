@@ -6,28 +6,6 @@ const browser=await chromium.launch({headless:true});
 const page=await browser.newPage();await useFakeCloud(page, { role: 'teacher' });
 const errors=[];page.on('pageerror',e=>errors.push(e.message));
 try{
- // A student can print every word of a long module even with no selected words and a search filter.
- await page.goto('http://127.0.0.1:4173/index.html#/lesson/5/0');
- await page.locator('#lwPrint').waitFor();
- await page.waitForFunction(()=>scope.length>100 && !document.getElementById('lwPrint').disabled);
- const expected=await page.evaluate(()=>scope.map(w=>[w.en,w.ru]));
- await page.locator('#none').click();
- await page.locator('#search').fill('bird');
- await page.evaluate(()=>{window.print=()=>{};});
- await page.locator('#lwPrint').click();
- assert.deepEqual(await page.locator('#lexigoPrint .lw-print-table tbody tr').evaluateAll(rows=>rows.map(r=>[r.cells[1].textContent,r.cells[3].textContent])),expected);
- assert.equal(await page.locator('#lexigoPrint .lw-print-title').textContent(),'Vocabulary List');
- assert.equal(await page.locator('#lexigoPrint .lw-print-table th').count(),4);
- assert.equal(await page.locator('#lexigoPrint tbody tr').filter({has:page.locator('td.lw-print-en',{hasText:/^bird$/})}).locator('.lw-print-ipa').first().textContent(),'/bɜːd/');
- assert.equal(await page.evaluate(()=>window.LexiVocabularyIPA.lookup('zzzzunknown')),null);
- assert.equal(await page.evaluate(()=>window.LexiVocabularyIPA.lookup('read').kind),'dictionary');
- assert.ok(await page.locator('#lexigoPrint .lw-print-ipa[data-kind]').count()>0);
- await page.emulateMedia({media:'print'});
- const vocabPdf=await page.pdf({format:'A4',printBackground:true,preferCSSPageSize:true});
- assert.ok((await PDFDocument.load(vocabPdf)).getPageCount()>1,'Long vocabulary spans multiple pages');
- await page.emulateMedia({media:'screen'});
- await page.evaluate(()=>window.dispatchEvent(new Event('afterprint')));
- assert.equal(await page.locator('#lexigoPrint').count(),0,'Print cleanup');
  await page.goto('http://127.0.0.1:4173/index.html#/lesson/2/m0/teacher');
  await page.locator('#book').waitFor();
  const largest=await page.evaluate(()=>DB.books.flatMap(b=>[...new Set(b.sections.map(x=>x.module))].map(m=>({grade:String(b.grade),module:m,count:uniquePairs(b.sections.filter(x=>x.module===m).flatMap(x=>x.words)).length}))).sort((a,b)=>b.count-a.count)[0]);

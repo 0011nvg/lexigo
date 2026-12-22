@@ -1,0 +1,26 @@
+name: LEXI vocabulary print
+on:
+  push:
+    branches: [main]
+  pull_request:
+permissions:
+  contents: read
+jobs:
+  vocabulary-print:
+    runs-on: ubuntu-latest
+    timeout-minutes: 8
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - run: npm install --no-save playwright pdf-lib
+      - run: npx playwright install --with-deps chromium
+      - run: python3 -m http.server 4173 --bind 127.0.0.1 &
+      - run: node tests/vocabulary-print.mjs
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: vocabulary-print-a4
+          path: test-results/vocabulary-*.pdf
+          if-no-files-found: ignore

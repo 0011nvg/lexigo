@@ -21,6 +21,59 @@
   const words = n => n + ' ' + plural(n, 'слово', 'слова', 'слов');
   let expanded = false, lessonKey = '';
 
+
+  /* Printable vocabulary: use the whole current scope, not the visible rows or game selection. */
+  const printButton = document.createElement('button');
+  printButton.type = 'button';
+  printButton.id = 'lwPrint';
+  printButton.className = 'btn secondary lw-print-button';
+  printButton.innerHTML = '<svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 9V3h12v6M6 18H4a2 2 0 0 1-2-2v-5a2 2 0 0 1 2-2h16a2 2 0 0 1 2 2v5a2 2 0 0 1-2 2h-2"/><path d="M6 14h12v7H6zM17 12h1"/></svg> Распечатать слова';
+  printButton.disabled = true;
+  root.querySelector('.lw-head').append(printButton);
+  printButton.addEventListener('click', () => {
+    if (document.body.dataset.page !== 'lesson' || !scope.length) return;
+    const host = document.createElement('div');
+    host.id = 'lexigoPrint';
+    host.className = 'lw-vocab-print';
+    const make = (tag, cls, value, parent) => {
+      const node = document.createElement(tag);
+      if (cls) node.className = cls;
+      if (value != null) node.textContent = value;
+      parent.append(node);
+      return node;
+    };
+    const header = make('header', 'lw-print-head', null, host);
+    const brand = make('div', 'lw-print-brand', null, header);
+    const logo = document.querySelector('.site-footer .lexi-mark');
+    if (logo) brand.append(logo.cloneNode(true));
+    make('span', '', 'LEXI', brand);
+    make('span', 'lw-print-caption', 'ENGLISH • VOCABULARY', header);
+    make('h1', 'lw-print-title', 'Vocabulary List', host);
+    make('p', 'lw-print-topic', $('currentLesson').textContent, host);
+    make('p', 'lw-print-details', $('currentLessonDetail').textContent, host);
+    const info = make('div', 'lw-print-info', null, host);
+    make('span', '', 'Имя: __________________________', info);
+    make('span', '', 'Дата: ______________', info);
+    const table = make('table', 'lw-print-table', null, host);
+    table.setAttribute('aria-label', 'Слова и переводы');
+    const head = make('thead', '', null, table);
+    const headings = make('tr', '', null, head);
+    for (const label of ['№', 'English', 'Русский перевод']) make('th', '', label, headings).scope = 'col';
+    const body = make('tbody', '', null, table);
+    scope.forEach((word, i) => {
+      const row = make('tr', '', null, body);
+      make('td', 'lw-print-number', i + 1, row);
+      make('td', 'lw-print-en', word.en, row).lang = 'en';
+      make('td', 'lw-print-ru', word.ru, row).lang = 'ru';
+    });
+    make('p', 'lw-print-footer', 'mylexi.ru • Learn a little every day!', host);
+    document.getElementById('lexigoPrint')?.remove();
+    document.body.append(host);
+    const cleanup = () => { host.remove(); window.removeEventListener('afterprint', cleanup); };
+    window.addEventListener('afterprint', cleanup);
+    try { window.print(); } catch (error) { cleanup(); throw error; }
+  });
+
   /* ---------- быстрые наборы: все · снять · мой выбор · сложные · с ошибками · повторить ---------- */
   tools.classList.add('lw-tools'); tools.setAttribute('role', 'group'); tools.setAttribute('aria-label', 'Какие слова тренировать');
   $('all').textContent = 'Выбрать все'; $('none').textContent = 'Снять выбор';
@@ -50,6 +103,7 @@
     const m = scope.length, n = scope.filter(w => selected.has(w.id)).length;
     const set = window.LexigoPlus?.wordSet ? window.LexigoPlus.wordSet() : { mode: n === m ? 'all' : 'chosen', chosen: 0, hard: 0 };
 
+    printButton.disabled = !m;
     $('lwCount').textContent = '· ' + words(m);
     const status = $('lwStatus');
     status.textContent = !m ? 'В этом уроке пока нет слов'

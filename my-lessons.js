@@ -307,7 +307,7 @@
     // 2026-11-03: большой урок — по порядку блоками (раунд 1 — первые слова, раунд 2 — следующие…), см. word-rounds.js
     const rounds = window.LexiRounds && !['review', 'crystals'].includes(mode) && ws.length > (mode === 'pairs' ? 9 : size);
     if (rounds) LexiRounds.launch({ key: ('T.' + x.key).replace(/[^A-Za-z0-9:_|.-]/g, '').slice(0, 70) + '|' + mode, pool: ws, mode, types, size: mode === 'pairs' ? 9 : size, pick: mode === 'pairs' ? uniquePairs : null, again: () => launch(mode) });
-    else start(mode, picked, types);
+    else start(mode, picked, types, mode === 'crystals' ? { key: x.key, words: ws } : null);
     if (!game) { S()?.setMeta(null); return false; }
     document.getElementById('myLessonBanner')?.remove();
     const banner = h('p', { id: 'myLessonBanner', class: 'task-banner' + (x.preview ? ' preview' : '') },
